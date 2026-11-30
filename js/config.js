@@ -27,7 +27,7 @@ const RKO_CONFIG = {
         // 1 место: Озон Банк (РКО + Регистрация ИП/ООО 0 ₽ + Эквайринг от 0,4%)
         ozon: {
             name: "Озон Банк (Ozon Бизнес)",
-            partnerUrl: "https://t.fincpanetwork.ru/click/61172/417?erid=2W5zFHbppTA",
+            partnerUrl: "https://rko-group.ru/s/LvKNg4EK",
             partnerRegUrl: "https://t.fincpanetwork.ru/click/61172/955?erid=2W5zFHPj8YH",
             partnerAcquiringUrl: "https://rko-group.ru/s/Q3hIOKH1",
             partnerInternetAcquiringUrl: "https://rko-group.ru/s/nAHRqPiZ",
@@ -40,7 +40,7 @@ const RKO_CONFIG = {
         // 2 место: Альфа-Банк (РКО + Регистрация ИП/ООО 0 ₽ + Эквайринг 1%)
         alfa: {
             name: "Альфа-Банк",
-            partnerUrl: "https://t.fincpanetwork.ru/click/61172/338?erid=2W5zFJhpPwv",
+            partnerUrl: "https://rko-group.ru/s/hjaq0Y7y",
             partnerRegUrl: "https://t.fincpanetwork.ru/click/61172/337?erid=2W5zFJerRPE",
             partnerAcquiringUrl: "https://trk.ppdu.ru/click/jJPHzSWC?erid=2SDnjcA5Pke&siteId=30797",
             partnerInternetAcquiringUrl: "https://t.fincpanetwork.ru/click/61172/413?erid=2W5zFGtZcRN", // Ссылка на интернет-эквайринг Альфа-Банка
