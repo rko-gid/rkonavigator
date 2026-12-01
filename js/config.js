@@ -55,7 +55,7 @@ const RKO_CONFIG = {
             name: "ВТБ Бизнес",
             partnerUrl: "https://rko-group.ru/s/DL6zDPSX",
             partnerRegUrl: "https://trk.ppdu.ru/click/yb31w90s?erid=Kra23bNL5&siteId=30797",
-            partnerAcquiringUrl: "https://leads.su/click/demo_vtb_acquiring",
+            partnerAcquiringUrl: "https://rko-group.ru/s/bYHLK2Kl",
             bonusText: "0 ₽ перевод на карту физлица без ограничений + бесплатная регистрация ИП/ООО без госпошлины и ЭДО на 1 год",
             monthlyFee: "0 ₽ на старте (3 мес без условий)",
             limitFreeCash: "0 ₽ без лимита на карту ВТБ",
