@@ -348,11 +348,11 @@ const BANK_TARIFF_MODELS = {
         badge: "№1 для маркетплейсов и e-commerce",
         perksText: "0 ₽ обслуживание навсегда + доход до 14,1% годовых и 5 бесплатных платежек на старте (до 25 на PRO)",
         hasAcquiring: true,
-        hasAccounting: false,
+        hasAccounting: true,
         calc: function (turnover, payments, cashout, currentPreset) {
             const fee = 0;
-            // Для селлеров расчеты внутри маркетплейса и 3 внешние платежки — 0 ₽
-            const payFee = currentPreset === "seller_mp" ? 0 : Math.max(0, payments - 3) * 49;
+            // Для селлеров расчеты внутри маркетплейса и 5 внешних платежек — 0 ₽
+            const payFee = currentPreset === "seller_mp" ? 0 : Math.max(0, payments - 5) * 49;
             let cashoutFee = 0;
             // Для селлеров маркетплейсов вывод на Ozon Карту физлица — 0% без ограничений!
             if (currentPreset === "seller_mp") {
@@ -555,7 +555,7 @@ const BANK_TARIFF_MODELS = {
         calc: function (turnover, payments, cashout) {
             const fee = 0;
             const payFee = Math.max(0, payments - 3) * 45;
-            let cashoutFee = cashout <= 100000 ? 0 : (cashout - 100000) * 0.015;
+            let cashoutFee = cashout <= 1000000 ? 0 : (cashout - 1000000) * 0.015;
             return {
                 fee,
                 payFee,
