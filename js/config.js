@@ -31,9 +31,9 @@ const RKO_CONFIG = {
             partnerRegUrl: "https://t.fincpanetwork.ru/click/61172/955?erid=2W5zFHPj8YH",
             partnerAcquiringUrl: "https://rko-group.ru/s/Q3hIOKH1",
             partnerInternetAcquiringUrl: "https://rko-group.ru/s/nAHRqPiZ",
-            bonusText: "0 ₽ обслуживание навсегда + эквайринг от 0,4%, до 14,1% на остаток и бесплатная бухгалтерия",
+            bonusText: "0 ₽ обслуживание навсегда + 5 платежей бесплатно на старте (до 25 на PRO), эквайринг от 0,4%, до 14,1% на остаток и онлайн-бухгалтерия 0 ₽",
             monthlyFee: "0 ₽ навсегда без условий",
-            limitFreeCash: "До 3 млн ₽ снятие наличных по бизнес-карте (до 150 000 ₽ СБП 0%)",
+            limitFreeCash: "До 150 000 ₽ / мес 0% СБП (до 3 млн ₽ по бизнес-карте)",
             rating: "4.9 / 5.0"
         },
 
@@ -107,9 +107,9 @@ const RKO_CONFIG = {
         psb: {
             name: "Промсвязьбанк (ПСБ)",
             partnerUrl: "https://rko-group.ru/s/4si7uLG3",
-            bonusText: "Переводы физлицам до 10 млн ₽ + эквайринг от 0,9% и кэшбэк до 10% по карте",
+            bonusText: "Вывод физлицам до 1 млн ₽ под 0% (акция «Легкий перевод» 6 мес. безлимит) + эквайринг от 0,9% и кэшбэк до 10%",
             monthlyFee: "От 0 ₽ (дистанционное открытие)",
-            limitFreeCash: "До 10 млн ₽ 0%",
+            limitFreeCash: "До 1 млн ₽ 0% (акция 6 мес. безлимит)",
             rating: "4.8 / 5.0"
         },
 
@@ -117,9 +117,9 @@ const RKO_CONFIG = {
         bspb: {
             name: "Банк «Санкт-Петербург» (БСПБ)",
             partnerUrl: "https://t.fincpanetwork.ru/click/61172/591?erid=2W5zFH4SETs",
-            bonusText: "Выездной сервис 0 ₽ + бизнес-карта 0 ₽ и спецтарифы по ВЭД (СПб и ЛО, Москва, Калининград, Новосибирск)",
+            bonusText: "Выездной сервис 0 ₽ + бизнес-карта 0 ₽ и вывод на карту БСПБ до 300 000 ₽/мес под 0%",
             monthlyFee: "0 ₽ первые месяцы",
-            limitFreeCash: "До 150 000 ₽ / мес 0%",
+            limitFreeCash: "До 300 000 ₽ / мес 0% на карту БСПБ",
             rating: "4.8 / 5.0"
         }
     },

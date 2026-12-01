@@ -346,7 +346,7 @@ const BANK_TARIFF_MODELS = {
         tariffName: "Тариф «Базовый»",
         logo: "images/banks/ozon.png",
         badge: "№1 для маркетплейсов и e-commerce",
-        perksText: "0 ₽ обслуживание навсегда + доход до 14,1% годовых и до 25 бесплатных платежек",
+        perksText: "0 ₽ обслуживание навсегда + доход до 14,1% годовых и 5 бесплатных платежек на старте (до 25 на PRO)",
         hasAcquiring: true,
         hasAccounting: false,
         calc: function (turnover, payments, cashout, currentPreset) {
@@ -532,7 +532,7 @@ const BANK_TARIFF_MODELS = {
         hasAccounting: true,
         calc: function (turnover, payments, cashout) {
             const fee = 0;
-            const payFee = Math.max(0, payments - 5) * 49;
+            const payFee = Math.max(0, payments - 5) * 150;
             const cashoutFee = 0; // 0 ₽ без лимитов на переводы со счёта ИП на личную дебетовую карту ВТБ
             return {
                 fee,
@@ -548,8 +548,8 @@ const BANK_TARIFF_MODELS = {
         name: "Промсвязьбанк (ПСБ)",
         tariffName: "Тариф «Бизнес Старт»",
         logo: "images/banks/psb.png",
-        badge: "Переводы физлицам до 10 млн ₽ + эквайринг от 0,9%",
-        perksText: "Переводы физлицам до 10 млн ₽ + эквайринг от 0,9% и кэшбэк до 10%",
+        badge: "Вывод до 1 млн ₽ 0% (акция 6 мес. безлимит) + эквайринг 0,9%",
+        perksText: "Вывод физлицам до 1 млн ₽ под 0% (акция «Легкий перевод» 6 мес.) + эквайринг от 0,9% и кэшбэк до 10%",
         hasAcquiring: true,
         hasAccounting: false,
         calc: function (turnover, payments, cashout) {
@@ -561,7 +561,7 @@ const BANK_TARIFF_MODELS = {
                 payFee,
                 cashoutFee,
                 total: Math.round(fee + payFee + cashoutFee),
-                desc: "Переводы физлицам до 10 млн ₽, эквайринг от 0,9% («Белый список» Минцифры) и спецсчета 44/223-ФЗ 0 ₽."
+                desc: "Переводы физлицам до 1 млн ₽ под 0% (акция 6 мес. безлимит), эквайринг от 0,9% («Белый список» Минцифры) и спецсчета 44/223-ФЗ 0 ₽."
             };
         }
     },
@@ -570,14 +570,14 @@ const BANK_TARIFF_MODELS = {
         name: "Банк «Санкт-Петербург» (БСПБ)",
         tariffName: "Тариф «Деловой старт»",
         logo: "images/banks/bspb.png",
-        badge: "СПб, Москва, Клд, Нск • ВЭД от 0.12%",
-        perksText: "Выездной сервис 0 ₽ + бизнес-карта 0 ₽ и спецтарифы по ВЭД (СПб, Москва, Клд, Нск)",
+        badge: "СПб, Москва, Клд, Нск • Вывод до 300к под 0%",
+        perksText: "Выездной сервис 0 ₽ + бизнес-карта 0 ₽ и вывод на карту БСПБ до 300 000 ₽ под 0%",
         hasAcquiring: false,
         hasAccounting: false,
         calc: function (turnover, payments, cashout) {
             const fee = 0;
             const payFee = payments * 25;
-            let cashoutFee = cashout <= 150000 ? 0 : (cashout - 150000) * 0.015;
+            let cashoutFee = cashout <= 300000 ? 0 : (cashout - 300000) * 0.018;
             return {
                 fee,
                 payFee,
