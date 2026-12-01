@@ -7,6 +7,18 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://rkonavigator.ru/about.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://rkonavigator.ru/privacy.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://rkonavigator.ru/articles/sravnenie-tarifov.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -43,6 +55,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://rkonavigator.ru/articles/115-fz-blokirovka-scheta.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://rkonavigator.ru/articles/vyvod-deneg-bez-komissii.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -62,6 +80,24 @@
   </url>
   <url>
     <loc>https://rkonavigator.ru/articles/rko-dlya-internet-magazina-uslug.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rkonavigator.ru/articles/ozon-vs-tochka.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rkonavigator.ru/articles/alfa-vs-vtb.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rkonavigator.ru/articles/sber-vs-alfa.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>

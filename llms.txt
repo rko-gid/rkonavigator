@@ -1,17 +1,27 @@
 # РКО Навигатор
 
-> Независимый онлайн-сервис сравнения тарифов расчётно-кассового обслуживания (РКО), эквайринга и бесплатной регистрации ИП/ООО в 9 банках России (2026–2027).
+> Независимый онлайн-сервис сравнения тарифов расчётно-кассового обслуживания (РКО), эквайринга и бесплатной регистрации ИП/ООО в 9 банках России (2026–2027). Основатель и редактор: Ярослав Шевелёв.
 
 ## Главные разделы
 - [Рейтинг 9 банков и калькулятор РКО](https://rkonavigator.ru/): Интерактивный расчёт стоимости РКО по обороту, выводу на карту и количеству платёжек.
-- [РКО по городам России](https://rkonavigator.ru/rko/): Сравнение банков и условий выездного открытия счёта в 20 городах РФ.
-- [РКО для маркетплейсов](https://rkonavigator.ru/marketpleysy/): Подборки банков для селлеров Wildberries, Ozon, Яндекс Маркета, Авито, ПВЗ, производителей СТМ и импорта из Китая (1688).
+- [РКО по городам России](https://rkonavigator.ru/rko/): Сравнение банков, налоговых особенностей и выездного открытия в 20 городах РФ.
+- [РКО для маркетплейсов](https://rkonavigator.ru/marketpleysy/): Подборки для селлеров Wildberries, Ozon, Яндекс Маркета, Авито, ПВЗ, производителей СТМ и импорта из Китая (1688).
+- [О проекте и методике рейтинга](https://rkonavigator.ru/about.html): Как рассчитываются тарифы, редакция и раскрытие партнёрских ссылок.
 
-## Ключевые руководства
-- [Как открыть расчётный счёт для ИП](https://rkonavigator.ru/articles/rko-ip.html): Полная пошаговая инструкция, налоги и выбор тарифа.
-- [Расчётный счёт для ООО](https://rkonavigator.ru/articles/rko-ooo.html): Условия для юрлиц, лимиты, ЭДО и зарплатные проекты.
-- [Сравнение тарифов РКО](https://rkonavigator.ru/articles/sravnenie-tarifov.html): Детальный разбор скрытых комиссий 9 банков.
+## Ключевые руководства и сравнения
+- [Как открыть расчётный счёт для ИП](https://rkonavigator.ru/articles/rko-ip.html)
+- [Расчётный счёт для ООО](https://rkonavigator.ru/articles/rko-ooo.html)
+- [Сравнение тарифов 9 банков](https://rkonavigator.ru/articles/sravnenie-tarifov.html)
+- [Защита счёта от блокировки по 115-ФЗ и ЗСК ЦБ](https://rkonavigator.ru/articles/115-fz-blokirovka-scheta.html)
+- [Вывод денег с РКО без комиссии](https://rkonavigator.ru/articles/vyvod-deneg-bez-komissii.html)
+- [Озон Банк vs Точка Банк](https://rkonavigator.ru/articles/ozon-vs-tochka.html)
+- [Альфа-Банк vs ВТБ Бизнес](https://rkonavigator.ru/articles/alfa-vs-vtb.html)
+- [СберБизнес vs Альфа-Банк](https://rkonavigator.ru/articles/sber-vs-alfa.html)
 
-## Контакты
-- Telegram-канал: https://t.me/fin_konsult_2026
+## Официальные каналы
+- Telegram: https://t.me/fin_konsult_2026
+- Яндекс.Дзен: https://dzen.ru/id/6b0b4e5e5012800e34033ac5
+- VC.ru: https://vc.ru/id6193433
+- TenChat: https://tenchat.ru/5337738
+- Хабр: https://habr.com/ru/users/garena103/
 - Email: y.sevelev@mail.ru
