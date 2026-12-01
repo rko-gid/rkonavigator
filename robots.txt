@@ -3,5 +3,14 @@ Allow: /
 Disallow: /leads.json
 Disallow: /server.py
 
-# После привязки домена раскомментируйте и укажите ваш реальный адрес:
+# AI Search & Citability crawlers (explicitly allowed)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://rkonavigator.ru/sitemap.xml
