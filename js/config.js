@@ -19,7 +19,7 @@ const RKO_CONFIG = {
 
     // 3. Контакты и Telegram
     telegramChannelUrl: "https://t.me/fin_konsult_2026",
-    telegramBotUrl: "", // Оставьте пустым, если кнопка бота не используется на сайте
+    telegramBotUrl: "https://t.me/rko_nav1gator_bot",
     leadEmail: "y.sevelev@mail.ru",
 
     // 4. ПАРТНЕРСКИЕ ССЫЛКИ И АКТУАЛЬНЫЕ УСЛОВИЯ БАНКОВ (в порядке рейтинга 1–9)
@@ -107,6 +107,7 @@ const RKO_CONFIG = {
         psb: {
             name: "Промсвязьбанк (ПСБ)",
             partnerUrl: "https://rko-group.ru/s/4si7uLG3",
+            partnerYaroslavlUrl: "https://rko-group.ru/s/y7wKdIu1",
             bonusText: "Вывод физлицам до 1 млн ₽ под 0% (акция «Легкий перевод» 6 мес. безлимит) + эквайринг от 0,9% и кэшбэк до 10%",
             monthlyFee: "От 0 ₽ (дистанционное открытие)",
             limitFreeCash: "До 1 млн ₽ 0% (акция 6 мес. безлимит)",
