@@ -129,13 +129,29 @@ function initPartnerLinksAndTracking() {
             }
         }
 
-        // Навешиваем событие клика для Яндекс.Метрики
+        // Навешиваем событие клика для Яндекс.Метрики (конкретный банк + сводная цель bank_cta_click)
         btn.onclick = function () {
             let goalName = `${bankKey}_click`;
             if (actionType === "reg") goalName = `${bankKey}_reg_click`;
             if (actionType === "acquiring") goalName = `${bankKey}_acq_click`;
             if (actionType === "internet_acquiring") goalName = `${bankKey}_iacq_click`;
-            sendMetrikaGoal(goalName);
+            const params = {
+                bank: bankKey,
+                action: actionType || "rko",
+                page: window.location.pathname
+            };
+            sendMetrikaGoal(goalName, params);
+            sendMetrikaGoal("bank_cta_click", params);
+        };
+    });
+
+    // Трекинг кликов по карточкам сравнений «Банк vs Банк»
+    document.querySelectorAll("[data-compare]").forEach(card => {
+        card.onclick = function () {
+            sendMetrikaGoal("compare_article_click", {
+                pair: this.getAttribute("data-compare") || "unknown",
+                page: window.location.pathname
+            });
         };
     });
 
@@ -143,6 +159,9 @@ function initPartnerLinksAndTracking() {
     const tgChannelLinks = document.querySelectorAll(".link-tg-channel");
     tgChannelLinks.forEach(link => {
         if (config.telegramChannelUrl) link.setAttribute("href", config.telegramChannelUrl);
+        link.onclick = function () {
+            sendMetrikaGoal("tg_channel_click", { page: window.location.pathname });
+        };
     });
 
     const tgBotLinks = document.querySelectorAll(".link-tg-bot");
@@ -155,13 +174,22 @@ function initPartnerLinksAndTracking() {
     });
 }
 
-function sendMetrikaGoal(goalName) {
+function sendMetrikaGoal(goalName, params) {
     const config = window.RKO_CONFIG || {};
-    const counterId = config.yandexMetrikaId;
-    if (typeof window[`yaCounter${counterId}`] !== "undefined") {
-        window[`yaCounter${counterId}`].reachGoal(goalName);
-    } else if (typeof window.ym !== "undefined") {
-        window.ym(counterId, "reachGoal", goalName);
+    const counterId = Number(config.yandexMetrikaId);
+    if (!counterId || !goalName) return;
+    try {
+        if (typeof window.ym === "function") {
+            if (params) {
+                window.ym(counterId, "reachGoal", goalName, params);
+            } else {
+                window.ym(counterId, "reachGoal", goalName);
+            }
+        } else if (typeof window[`yaCounter${counterId}`] !== "undefined") {
+            window[`yaCounter${counterId}`].reachGoal(goalName, params);
+        }
+    } catch (e) {
+        // Игнорируем блокировщики рекламы, не ломаем переход по ссылке
     }
 }
 
@@ -328,6 +356,11 @@ function initQuizAssistant() {
             this.classList.add("active");
             state[groupName] = this.getAttribute("data-val");
             renderRecommendation();
+            sendMetrikaGoal("quiz_completed", {
+                status: state.status,
+                geo: state.geo,
+                goal: state.goal
+            });
         });
     });
 
@@ -686,6 +719,22 @@ function initTariffCalculator() {
     };
 
     let currentPreset = "seller_mp";
+    let calcGoalTimer = null;
+    let lastWinnerKey = "ozon";
+
+    function scheduleCalcGoal(trigger) {
+        if (calcGoalTimer) clearTimeout(calcGoalTimer);
+        calcGoalTimer = setTimeout(function () {
+            sendMetrikaGoal("calc_used", {
+                trigger: trigger,
+                preset: currentPreset,
+                winner: lastWinnerKey,
+                turnover: turnoverInput ? parseInt(turnoverInput.value, 10) : 0,
+                cashout: cashOutInput ? parseInt(cashOutInput.value, 10) : 0,
+                payments: payCountInput ? parseInt(payCountInput.value, 10) : 0
+            });
+        }, 700);
+    }
 
     // Клики по плашкам сценариев
     personaChips.forEach(chip => {
@@ -705,11 +754,18 @@ function initTariffCalculator() {
             if (accountingCheckbox) accountingCheckbox.checked = p.accounting;
 
             calculate();
+            scheduleCalcGoal("preset_" + key);
         });
     });
 
-    if (acquiringCheckbox) acquiringCheckbox.addEventListener("change", calculate);
-    if (accountingCheckbox) accountingCheckbox.addEventListener("change", calculate);
+    if (acquiringCheckbox) acquiringCheckbox.addEventListener("change", function () {
+        calculate();
+        scheduleCalcGoal("addon_acquiring");
+    });
+    if (accountingCheckbox) accountingCheckbox.addEventListener("change", function () {
+        calculate();
+        scheduleCalcGoal("addon_accounting");
+    });
 
     function calculate() {
         if (!turnoverInput || !cashOutInput || !payCountInput) return;
@@ -792,6 +848,7 @@ function initTariffCalculator() {
         });
 
         const winner = results[0];
+        lastWinnerKey = winner.key;
 
         // 3. Расчет годовой экономии
         // Базовый среднерыночный тариф: 1 490 ₽ абонплата + 49 ₽ за платежку + 1.5% вывод
@@ -929,7 +986,10 @@ function initTariffCalculator() {
         turnoverInput.addEventListener("input", calculate);
         cashOutInput.addEventListener("input", calculate);
         payCountInput.addEventListener("input", calculate);
-        calculate(); // начальный запуск
+        turnoverInput.addEventListener("change", function () { scheduleCalcGoal("slider_turnover"); });
+        cashOutInput.addEventListener("change", function () { scheduleCalcGoal("slider_cashout"); });
+        payCountInput.addEventListener("change", function () { scheduleCalcGoal("slider_payments"); });
+        calculate(); // начальный запуск без отправки цели
     }
 }
 
@@ -1080,7 +1140,12 @@ function initLeadForm() {
             submitBtn.innerHTML = "Отправка заявки... ⏳";
         }
 
-        sendMetrikaGoal("lead_form_submitted");
+        sendMetrikaGoal("lead_form_submitted", {
+            bank: bank,
+            biz: biz,
+            goal: goal,
+            channel: channelKey
+        });
 
         // Формируем структурированные данные заявки
         const leadData = {
