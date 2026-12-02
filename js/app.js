@@ -101,6 +101,8 @@ function initPartnerLinksAndTracking() {
                 baseUrl = banks[bankKey].partnerAcquiringUrl;
             } else if (actionType === "internet_acquiring" && banks[bankKey].partnerInternetAcquiringUrl) {
                 baseUrl = banks[bankKey].partnerInternetAcquiringUrl;
+            } else if (actionType === "yaroslavl" && banks[bankKey].partnerYaroslavlUrl) {
+                baseUrl = banks[bankKey].partnerYaroslavlUrl;
             }
 
             if (baseUrl) {
@@ -135,6 +137,7 @@ function initPartnerLinksAndTracking() {
             if (actionType === "reg") goalName = `${bankKey}_reg_click`;
             if (actionType === "acquiring") goalName = `${bankKey}_acq_click`;
             if (actionType === "internet_acquiring") goalName = `${bankKey}_iacq_click`;
+            if (actionType === "yaroslavl") goalName = `${bankKey}_yaroslavl_click`;
             const params = {
                 bank: bankKey,
                 action: actionType || "rko",
