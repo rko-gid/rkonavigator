@@ -106,11 +106,11 @@ function initPartnerLinksAndTracking() {
             }
 
             if (baseUrl) {
-                // Защита для офферов со строгими правилами по источникам (БСПБ):
-                // Если пользователь пришел из соцсетей или контекста, не передаем эти метки в ссылку БСПБ
+                // Защита для офферов со строгими правилами по источникам (БСПБ и переходы с Telegram-бота):
+                // В Метрике сохраняется utm_source=tg_bot, а в CPA-сеть уходит чистый витринный SubID
                 let effectiveSubId = subIdValue;
                 let effectiveCampaign = utmCampaign;
-                if (bankKey === "bspb") {
+                if (bankKey === "bspb" || utmSource.toLowerCase().startsWith("tg")) {
                     effectiveSubId = "site_showcase";
                     effectiveCampaign = "organic";
                 }
@@ -175,6 +175,21 @@ function initPartnerLinksAndTracking() {
             link.style.display = "none";
         }
     });
+
+    // Автоскролл и подсветка карточки банка при переходе с ?bank=<key> (например, из Telegram-бота)
+    const targetBank = urlParams.get("bank");
+    if (targetBank) {
+        const targetBtn = document.querySelector(`.bank-card [data-bank="${targetBank}"]`);
+        const targetCard = targetBtn ? targetBtn.closest(".bank-card") : null;
+        if (targetCard) {
+            setTimeout(() => {
+                targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                targetCard.style.boxShadow = "0 0 0 3px #1062FE, 0 12px 32px rgba(16,98,254,0.18)";
+                targetCard.style.transition = "box-shadow 0.4s ease";
+                setTimeout(() => { targetCard.style.boxShadow = ""; }, 3500);
+            }, 350);
+        }
+    }
 }
 
 function sendMetrikaGoal(goalName, params) {
