@@ -637,6 +637,28 @@ const BANK_TARIFF_MODELS = {
                 desc: "Выгодный валютный контроль от 0.12% и персональный валютный контролер для торговли."
             };
         }
+    },
+    wb: {
+        key: "wb",
+        name: "WB Банк (Вайлдберриз Банк)",
+        tariffName: "Тариф «Бизнес Лайт»",
+        logo: "images/banks/wb.svg",
+        badge: "Селлеры WB • АУСН + Депозиты до 14,8%",
+        perksText: "0 ₽ («Бизнес Лайт»), вывод на свой счёт до 350 000 ₽ под 0%, онлайн-бухгалтерия и АУСН 0 ₽, ВЭД с Китаем от 0,29%",
+        hasAcquiring: false,
+        hasAccounting: true,
+        calc: function (turnover, payments, cashout) {
+            const fee = 0;
+            const payFee = payments <= 5 ? 0 : (payments - 5) * 75;
+            const cashoutFee = cashout <= 350000 ? 0 : (cashout - 350000) * 0.014;
+            return {
+                fee,
+                payFee,
+                cashoutFee,
+                total: Math.round(fee + payFee + cashoutFee),
+                desc: "Выгодный счёт для селлеров WB и бизнеса с ВЭД (Китай от 0,29%): 0 ₽ обслуживание, бесплатная онлайн-бухгалтерия/АУСН и вывод себе до 350 000 ₽ под 0%. (Кроме ИП на НПД.)"
+            };
+        }
     }
 };
 
