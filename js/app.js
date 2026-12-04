@@ -850,15 +850,19 @@ function initTariffCalculator() {
                 return aEff - bEff;
             }
             // При равенстве затрат:
-            // Селлеры и маркетплейсы -> Озон Банк
+            // Селлеры и маркетплейсы -> Озон Банк и WB Банк
             if (currentPreset === "seller_mp" || turnover >= 1000000) {
                 if (a.key === "ozon") return -1;
                 if (b.key === "ozon") return 1;
+                if (a.key === "wb") return -1;
+                if (b.key === "wb") return 1;
             }
-            // Максимум вывода или крупный вывод (> 250k) -> ВТБ Бизнес (0 ₽ без лимита на карту ВТБ)
+            // Максимум вывода или крупный вывод (> 250k) -> ВТБ Бизнес и WB Банк (до 350к 0%)
             if (currentPreset === "max_cashout" || (cashOut >= 250000 && currentPreset !== "seller_mp")) {
                 if (a.key === "vtb") return -1;
                 if (b.key === "vtb") return 1;
+                if (a.key === "wb") return -1;
+                if (b.key === "wb") return 1;
                 if (a.key === "sber") return -1;
                 if (b.key === "sber") return 1;
             }
@@ -873,6 +877,8 @@ function initTariffCalculator() {
                 if (b.key === "psb") return 1;
             }
             if (currentPreset === "ved_trade") {
+                if (a.key === "wb") return -1;
+                if (b.key === "wb") return 1;
                 if (a.key === "bspb") return -1;
                 if (b.key === "bspb") return 1;
             }
