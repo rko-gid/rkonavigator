@@ -65,7 +65,7 @@ const RKO_CONFIG = {
         // 4 место: СберБизнес (строго для действующего бизнеса старше 30 дней)
         sber: {
             name: "СберБизнес",
-            partnerUrl: "https://t.fincpanetwork.ru/click/61172/982",
+            partnerUrl: "https://advt.pro/product/ProductId~01M2FX3MFX0F2T22W3WJEKV6EA!ExecutorId~01M750WVVR023R62VK9PX20ACM!UserId~01M750WV6XVECP36VCF2VWFBS1!LegacyUserId~6160171?w_source=menu",
             bonusText: "0 ₽ платежи внутри Сбера + 300 000 ₽ вывод под 0% (для действующих ИП и ООО со сроком от 30 дней)",
             monthlyFee: "0 ₽ навсегда без условий",
             limitFreeCash: "До 300 000 ₽ / мес 0% на карту Сбера",
@@ -75,8 +75,8 @@ const RKO_CONFIG = {
         // 5 место: Точка Банк (РКО + Регистрация бизнеса 0 ₽)
         tochka: {
             name: "Точка Банк",
-            partnerUrl: "https://rko-group.ru/s/6wwc7cXX",
-            partnerRegUrl: "https://rko-group.ru/s/hmxBlW4q",
+            partnerUrl: "https://trk.ppdu.ru/click/7wsSpvP0?erid=2SDnjdABGBD&siteId=30797",
+            partnerRegUrl: "https://advt.pro/product/ProductId~01HARSRZSCSJ7QHQD26PHCMS6Y!ExecutorId~01M750WVVR023R62VK9PX20ACM!UserId~01M750WV6XVECP36VCF2VWFBS1!LegacyUserId~6160171?w_source=menu",
             bonusText: "Скидка 80% на 3 мес. + онлайн-бухгалтерия (УСН) 0 ₽, эквайринг от 1,14% и бонусы до 360 000 ₽",
             monthlyFee: "0 ₽ на старте / скидка 80%",
             limitFreeCash: "До 1 000 000 ₽ / мес 0%",
@@ -122,6 +122,16 @@ const RKO_CONFIG = {
             monthlyFee: "0 ₽ первые месяцы",
             limitFreeCash: "До 300 000 ₽ / мес 0% на карту БСПБ",
             rating: "4.8 / 5.0"
+        },
+
+        // 10 место: WB Банк (Вайлдберриз Банк — для ИП и ООО, селлеров WB, кроме ИП на НПД)
+        wb: {
+            name: "WB Банк (Вайлдберриз Банк)",
+            partnerUrl: "https://rko-group.ru/s/ABxA0t1O",
+            bonusText: "0 ₽ («Бизнес Лайт») + 3 мес. 0 ₽ на Плюс/Про, депозиты до 14,11%–14,8%, АУСН и онлайн-бухгалтерия 0 ₽, ВЭД с Китаем от 0,29%",
+            monthlyFee: "0 ₽ навсегда («Бизнес Лайт»)",
+            limitFreeCash: "До 350 000 ₽ / мес 0% на свой счёт (до 3 млн ₽ на Про)",
+            rating: "4.9 / 5.0"
         }
     },
 
