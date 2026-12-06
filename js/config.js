@@ -144,16 +144,16 @@ const RKO_CONFIG = {
         adminChatId: "ВАШ_CHAT_ID"
     },
 
-    // 6. Дополнительные вертикали: Дебетовые карты, Кредитные карты, ОСАГО (вставьте свои CPA-ссылки из Pampadu / Leads.su / Rafinad)
+    // 6. Дополнительные вертикали: Дебетовые карты, Кредитные карты, ОСАГО
     verticals: {
         cards: {
-            vtb_debit: { name: "ВТБ Карта для жизни", type: "debit", url: "#lead-form" },
-            alfa_debit: { name: "Альфа-Карта (0 ₽)", type: "debit", url: "#lead-form" },
-            tbank_black: { name: "Т-Банк Black", type: "debit", url: "#lead-form" },
-            gpb_debit: { name: "Газпромбанк Мир", type: "debit", url: "#lead-form" },
-            alfa_credit: { name: "Альфа-Банк 60/365 дней без %", type: "credit", url: "#lead-form" },
-            tbank_platinum: { name: "Т-Банк Платинум", type: "credit", url: "#lead-form" },
-            halva: { name: "Карта рассрочки Халва", type: "credit", url: "#lead-form" }
+            vtb_debit: { name: "ВТБ Дебетовая карта МИР", type: "debit", url: "https://rko-group.ru/s/VCd3rVGk" },
+            psb_debit: { name: "ПСБ «Твой Кешбэк» МИР", type: "debit", url: "https://trk.ppdu.ru/click/oWHoRSIM?erid=2SDnjdLskVi&siteId=30797" },
+            alfa_debit: { name: "Альфа-Банк «Апельсиновая карта»", type: "debit", url: "https://t.fincpanetwork.ru/click/61172/556?erid=2W5zFGy1aGQ" },
+            tbank_black: { name: "Т-Банк Black МИР", type: "debit", url: "https://rko-group.ru/s/kUDhNKru" },
+            alfa_credit: { name: "Альфа-Банк Кредитная карта 60 дней", type: "credit", url: "https://t.fincpanetwork.ru/click/61172/339?erid=2W5zFJjJPEG" },
+            tbank_platinum: { name: "Т-Банк Кредитная карта Platinum", type: "credit", url: "https://rko-group.ru/s/holpYuJq" },
+            halva: { name: "Совкомбанк Карта рассрочки* «Халва»", type: "credit", url: "https://rko-group.ru/s/9NITLMOC" }
         },
         osago: {
             pampaduWidgetUrl: "", // Вставьте URL JS-виджета ОСАГО из ЛК Pampadu
