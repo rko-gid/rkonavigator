@@ -31,7 +31,7 @@ const RKO_CONFIG = {
             partnerRegUrl: "https://t.fincpanetwork.ru/click/61172/955?erid=2W5zFHPj8YH",
             partnerAcquiringUrl: "https://rko-group.ru/s/Q3hIOKH1",
             partnerInternetAcquiringUrl: "https://rko-group.ru/s/nAHRqPiZ",
-            bonusText: "0 ₽ обслуживание навсегда + 5 платежей бесплатно на старте (до 25 на PRO), эквайринг от 0,4%, до 14,1% на остаток и онлайн-бухгалтерия 0 ₽",
+            bonusText: "0 ₽ обслуживание навсегда + 5 платежей бесплатно на старте (до 25 на PRO), эквайринг СБП от 0,4% (карты 2,2%), до 13% на остаток и онлайн-бухгалтерия 0 ₽",
             monthlyFee: "0 ₽ навсегда без условий",
             limitFreeCash: "До 150 000 ₽ / мес 0% СБП (до 3 млн ₽ по бизнес-карте)",
             rating: "4.9 / 5.0"
@@ -44,7 +44,7 @@ const RKO_CONFIG = {
             partnerRegUrl: "https://t.fincpanetwork.ru/click/61172/337?erid=2W5zFJerRPE",
             partnerAcquiringUrl: "https://trk.ppdu.ru/click/jJPHzSWC?erid=2SDnjcA5Pke&siteId=30797",
             partnerInternetAcquiringUrl: "https://t.fincpanetwork.ru/click/61172/413?erid=2W5zFGtZcRN", // Ссылка на интернет-эквайринг Альфа-Банка
-            bonusText: "Торговый эквайринг 1% + 0 ₽ аренда терминалов и до 300 000 ₽ партнерских бонусов",
+            bonusText: "Акция: 5 000 баллов «Альфа-Выгодно» новым клиентам + торговый эквайринг 1%, 0 ₽ аренда терминалов и до 300 000 ₽ партнерских бонусов",
             monthlyFee: "0 ₽ навсегда без условий",
             limitFreeCash: "До 100 000 ₽ / мес 0%",
             rating: "4.8 / 5.0"
