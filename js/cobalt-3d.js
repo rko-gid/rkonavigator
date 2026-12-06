@@ -1,12 +1,14 @@
 /**
  * =========================================================================
- * РКО НАВИГАТОР · 3D-КАРТА, ГОДОВОЙ КАЛЬКУЛЯТОР И МОБИЛЬНОЕ МЕНЮ (КОБАЛЬТ 3D)
+ * РКО НАВИГАТОР · 3D-КАРТА, РАСКРЫТИЕ БАНКОВ, КАЛЬКУЛЯТОР И КОРОТКАЯ ФОРМА
  * Работает совместно с js/config.js и js/app.js (все CPA-ссылки через RKO_CONFIG)
  * =========================================================================
  */
 document.addEventListener("DOMContentLoaded", function () {
     initMobileDrawer();
     initHero3DCard();
+    initBankDrawers();
+    initShortLeadFormUX();
     initCobaltCalculator();
     initScrollReveals();
 });
@@ -39,32 +41,42 @@ function initHero3DCard() {
     const rig = document.getElementById("cardRig");
     const glare = document.getElementById("cardGlare");
     const sw = document.getElementById("cardSwitcher");
+    const t1 = document.getElementById("floatTag1");
+    const t2 = document.getElementById("floatTag2");
     if (!stage || !rig || !sw) return;
 
     const previews = {
         ozon: {
             name: "Озон Банк", logo: "images/banks/ozon.png",
             sub: "Счёт ежедневных выплат", main: "0 ₽ · до 13%",
-            foot: "СБП от 0,4% · бухгалтерия 0 ₽", pill: "№1 для селлеров", bg: "#0E1A36"
+            foot: "СБП от 0,4% · бухгалтерия 0 ₽", pill: "№1 для селлеров", bg: "#0E1A36",
+            tag1: '<span class="tnum" style="color:#0D9488">0 ₽</span> регистрация ИП онлайн',
+            tag2: 'СБП от 0,4% · карта до 3 млн ₽'
         },
         alfa: {
             name: "Альфа-Банк", logo: "images/banks/alfa.png",
             sub: "Акция «Альфа-Выгодно»", main: "0 ₽ · 5 000 б.",
-            foot: "Эквайринг 1% · терминалы 0 ₽", pill: "Рознице и сайтам", bg: "#2B1018"
+            foot: "Эквайринг 1% · терминалы 0 ₽", pill: "Рознице и сайтам", bg: "#2B1018",
+            tag1: '<span class="tnum" style="color:#EF3124">5 000 б.</span> «Альфа-Выгодно»',
+            tag2: 'Терминалы 0 ₽ · эквайринг 1%'
         },
         vtb: {
             name: "ВТБ Бизнес", logo: "images/banks/vtb.png",
             sub: "Вывод на личную карту ВТБ", main: "0% без лимита",
-            foot: "3 мес. 0 ₽ · ЭДО 1 год 0 ₽", pill: "Крупный вывод", bg: "#0A1B47"
+            foot: "3 мес. 0 ₽ · ЭДО 1 год 0 ₽", pill: "Крупный вывод", bg: "#0A1B47",
+            tag1: '<span class="tnum" style="color:#0A2896">0 ₽</span> регистрация ИП / ООО',
+            tag2: 'Без лимита на карту ВТБ 0%'
         },
         wb: {
             name: "WB Банк", logo: "images/banks/wb.svg",
             sub: "Депозит и ВЭД с Китаем 0,29%", main: "до 14,8% год.",
-            foot: "АУСН 0 ₽ · кроме ИП на НПД", pill: "Импорт и WB", bg: "#261032"
+            foot: "АУСН 0 ₽ · кроме ИП на НПД", pill: "Импорт и WB", bg: "#261032",
+            tag1: '<span class="tnum" style="color:#A81C9E">0 ₽</span> АУСН и бухгалтерия',
+            tag2: 'ВЭД Китай 0,29% · не для НПД'
         }
     };
 
-    function apply(key) {
+    function apply(key, animateTags) {
         const p = previews[key] || previews.ozon;
         document.getElementById("cardLogo").src = p.logo;
         document.getElementById("cardName").textContent = p.name;
@@ -73,12 +85,32 @@ function initHero3DCard() {
         document.getElementById("cardFoot").textContent = p.foot;
         document.getElementById("cardPill").textContent = p.pill;
         document.getElementById("cardFront").style.background = p.bg;
+
+        if (t1 && t2) {
+            if (animateTags) {
+                t1.classList.add("swap");
+                t2.classList.add("swap");
+                setTimeout(() => {
+                    t1.innerHTML = p.tag1;
+                    t2.innerHTML = p.tag2;
+                    t1.classList.remove("swap");
+                    t2.classList.remove("swap");
+                }, 130);
+            } else {
+                t1.innerHTML = p.tag1;
+                t2.innerHTML = p.tag2;
+            }
+        }
+
         sw.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.key === key));
     }
 
+    // При старте сразу синхронизируем обе плашки с Озон Банком
+    apply("ozon", false);
+
     sw.addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-key]");
-        if (btn) apply(btn.dataset.key);
+        if (btn) apply(btn.dataset.key, true);
     });
 
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
@@ -100,6 +132,58 @@ function initHero3DCard() {
     } else {
         rig.style.transform = "rotateY(-4deg) rotateX(3deg)";
     }
+}
+
+function initBankDrawers() {
+    document.querySelectorAll(".bank-more-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const card = btn.closest(".bank-card");
+            if (!card) return;
+            const expanded = card.classList.toggle("is-expanded");
+            btn.setAttribute("aria-expanded", String(expanded));
+            const label = btn.querySelector("span");
+            if (label) label.textContent = expanded ? "Скрыть подробности" : "Подробнее о тарифе";
+        });
+    });
+}
+
+function initShortLeadFormUX() {
+    const form = document.getElementById("lead-form");
+    if (!form) return;
+    const extraWrap = document.getElementById("messengerExtraWrap");
+    const contactInput = document.getElementById("lead-messenger-contact");
+    const phoneInput = document.getElementById("lead-phone");
+    const selectedInput = document.getElementById("selected-messenger");
+
+    function updateVisibility(channel) {
+        if (!extraWrap || !contactInput) return;
+        const needExtra = channel === "telegram" || channel === "vk";
+        extraWrap.classList.toggle("visible", needExtra);
+        contactInput.required = needExtra;
+        if (!needExtra && phoneInput) {
+            contactInput.value = channel === "call"
+                ? (phoneInput.value || "Звонок в рабочее время")
+                : phoneInput.value;
+        }
+    }
+
+    form.querySelectorAll(".messenger-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+            const ch = pill.getAttribute("data-channel") || "whatsapp";
+            updateVisibility(ch);
+        });
+    });
+
+    if (phoneInput && contactInput) {
+        phoneInput.addEventListener("input", () => {
+            const ch = selectedInput ? selectedInput.value : "whatsapp";
+            if (ch === "whatsapp" || ch === "call") {
+                contactInput.value = phoneInput.value;
+            }
+        });
+    }
+
+    updateVisibility(selectedInput ? selectedInput.value : "whatsapp");
 }
 
 function initCobaltCalculator() {
@@ -183,7 +267,6 @@ function initCobaltCalculator() {
             return `<div class="bar-item"><span>${b.short}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><strong class="tnum" style="text-align:right">${fmt(b.yearly)}</strong></div>`;
         }).join("");
 
-        // Live sync yearly cost readout inside each .bank-card
         scored.forEach(item => {
             const costEl = document.querySelector(`[data-calc-cost="${item.key}"]`);
             if (costEl) costEl.textContent = fmt(item.yearly) + " / год";
