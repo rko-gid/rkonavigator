@@ -125,7 +125,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/cobalt-3d.css?v=20261206">
+    <link rel="stylesheet" href="css/cobalt-3d.css?v=20261206b">
 </head>
 <body>
     <!-- ПЛАВАЮЩАЯ НАВИГАЦИЯ -->
@@ -194,8 +194,8 @@
 
             <div class="stage-3d-wrap" id="stage3d">
                 <div class="orbit-ring" aria-hidden="true"></div>
-                <div class="float-tag t1"><span class="tnum" style="color:#0D9488">0 ₽</span> регистрация ИП онлайн</div>
-                <div class="float-tag t2">Без лимита на карту ВТБ</div>
+                <div class="float-tag t1" id="floatTag1"><span class="tnum" style="color:#0D9488">0 ₽</span> регистрация ИП онлайн</div>
+                <div class="float-tag t2" id="floatTag2">СБП от 0,4% · карта до 3 млн ₽</div>
 
                 <div class="card-3d-rig" id="cardRig">
                     <div class="card-3d-back"></div>
@@ -353,6 +353,7 @@
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ навсегда без условий</span></span>
                                     <span class="spec-box"><span class="spec-name">Вывод себе:</span> <span class="spec-val">До 150 000 ₽ / мес 0% СБП</span></span>
                                 </div>
+                                <button type="button" class="bank-more-btn" aria-expanded="false"><span>Подробнее о тарифе</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             </div>
                             <div class="bank-cost-col">
                                 <div>
@@ -366,6 +367,12 @@
                                 <a href="#" class="btn-reg-business" data-bank="ozon" data-action="reg" target="_blank" rel="sponsored nofollow">Регистрация ИП/ООО 0 ₽</a>
                             </div>
                         </div>
+                        <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
+                            <div class="drawer-col"><h4>Кому подходит</h4><p>Селлерам Ozon и WB, владельцам ПВЗ, розничным точкам и интернет-магазинам с оплатой по СБП.</p></div>
+                            <div class="drawer-col"><h4>Комиссии и лимиты</h4><ul><li>5 платёжек юрлицам 0 ₽ (далее 49 ₽)</li><li>Вывод по СБП 0% до 150 000 ₽/мес</li><li>Бизнес-карта: траты до 3 млн ₽</li><li>Эквайринг СБП от 0,4%, карты 2,2%</li></ul></div>
+                            <div class="drawer-col"><h4>Бонусы и плюсы</h4><ul><li>«Счёт ежедневных выплат» и до 13% на остаток</li><li>Бесплатная онлайн-бухгалтерия ИП на УСН</li><li>Регистрация ИП/ООО онлайн за 0 ₽</li></ul></div>
+                            <div class="drawer-col warn-col"><h4>На что обратить внимание</h4><p>Сверх бесплатного лимита на перевод физлицам действует комиссия 1–1,5%: при выводе от 350 000 ₽/мес выгоднее держать в паре с ВТБ.</p></div>
+                        </div></div></div>
                     </div>
 
                     <!-- 2. Альфа-Банк -->
@@ -385,6 +392,7 @@
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ навсегда без условий</span></span>
                                     <span class="spec-box"><span class="spec-name">Вывод себе:</span> <span class="spec-val">До 100 000 ₽ / мес 0%</span></span>
                                 </div>
+                                <button type="button" class="bank-more-btn" aria-expanded="false"><span>Подробнее о тарифе</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             </div>
                             <div class="bank-cost-col">
                                 <div>
@@ -398,6 +406,12 @@
                                 <a href="#" class="btn-reg-business" data-bank="alfa" data-action="reg" target="_blank" rel="sponsored nofollow">Регистрация ИП/ООО 0 ₽</a>
                             </div>
                         </div>
+                        <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
+                            <div class="drawer-col"><h4>Кому подходит</h4><p>Кофейням, офлайн-магазинам, салонам услуг и интернет-магазинам на Tilda, 1С-Битрикс и InSales.</p></div>
+                            <div class="drawer-col"><h4>Комиссии и лимиты</h4><ul><li>3 платёжки юрлицам 0 ₽ (далее 99 ₽)</li><li>Вывод себе 0% до 100 000 ₽/мес</li><li>Торговый эквайринг 1% + терминалы 0 ₽</li><li>Готовые модули интернет-эквайринга</li></ul></div>
+                            <div class="drawer-col"><h4>Бонусы и плюсы</h4><ul><li>5 000 баллов «Альфа-Выгодно» новым клиентам</li><li>Партнёрские бонусы до 300 000 ₽</li><li>Регистрация ИП/ООО за 0 ₽ без визита в ФНС</li></ul></div>
+                            <div class="drawer-col warn-col"><h4>На что обратить внимание</h4><p>На стартовом тарифе «Ноль за обслуживание» небольшой лимит вывода физлицам (100 тыс. ₽); для крупных выводов подключайте пакет или ВТБ.</p></div>
+                        </div></div></div>
                     </div>
 
                     <!-- 3. ВТБ Бизнес -->
@@ -417,6 +431,7 @@
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ на старте (3 мес)</span></span>
                                     <span class="spec-box"><span class="spec-name">Вывод себе:</span> <span class="spec-val">0 ₽ без лимита на карту ВТБ</span></span>
                                 </div>
+                                <button type="button" class="bank-more-btn" aria-expanded="false"><span>Подробнее о тарифе</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             </div>
                             <div class="bank-cost-col">
                                 <div>
@@ -430,6 +445,12 @@
                                 <a href="#" class="btn-reg-business" data-bank="vtb" data-action="reg" target="_blank" rel="sponsored nofollow">Регистрация ИП/ООО 0 ₽</a>
                             </div>
                         </div>
+                        <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
+                            <div class="drawer-col"><h4>Кому подходит</h4><p>ИП на УСН 6%, селлерам WB/Ozon, IT-специалистам и услугам с ежемесячным выводом прибыли от 300 000 ₽.</p></div>
+                            <div class="drawer-col"><h4>Комиссии и лимиты</h4><ul><li>0% вывод на личную карту ВТБ без лимита</li><li>5 платёжек юрлицам 0 ₽ на старте</li><li>Торговый эквайринг от 1,3% + СБП</li></ul></div>
+                            <div class="drawer-col"><h4>Бонусы и плюсы</h4><ul><li>Первые 3 месяца обслуживания 0 ₽</li><li>Бесплатный ЭДО на 1 год</li><li>Онлайн-регистрация ИП/ООО за 0 ₽</li></ul></div>
+                            <div class="drawer-col warn-col"><h4>На что обратить внимание</h4><p>Чтобы выводить 0% без лимита, оформите личную дебетовую карту ВТБ и платите налоги/взносы с этого же расчётного счёта.</p></div>
+                        </div></div></div>
                     </div>
 
                     <!-- 4. СберБизнес -->
@@ -450,6 +471,7 @@
                                     <span class="spec-box"><span class="spec-name">Вывод себе:</span> <span class="spec-val">До 300 000 ₽ / мес 0%</span></span>
                                 </div>
                                 <div class="bank-restriction">Ограничение: строго для действующих ИП и ООО старше 30 дней (не для НПД и новорегов)</div>
+                                <button type="button" class="bank-more-btn" aria-expanded="false"><span>Подробнее о тарифе</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             </div>
                             <div class="bank-cost-col">
                                 <div>
@@ -462,6 +484,12 @@
                                 <a href="#" class="btn-open-account" data-bank="sber" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
                             </div>
                         </div>
+                        <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
+                            <div class="drawer-col"><h4>Кому подходит</h4><p>Действующим ИП и ООО старше 30 дней, у которых большинство поставщиков и заказчиков уже обслуживаются в Сбере.</p></div>
+                            <div class="drawer-col"><h4>Комиссии и лимиты</h4><ul><li>0 ₽ платежи контрагентам внутри Сбера</li><li>Вывод на личную карту Сбера до 300 000 ₽/мес 0%</li><li>3 внешних платежа юрлицам бесплатно</li></ul></div>
+                            <div class="drawer-col"><h4>Бонусы и плюсы</h4><ul><li>0 ₽ обслуживание навсегда на «Лёгком старте»</li><li>Самая широкая сеть банкоматов и отделений РФ</li></ul></div>
+                            <div class="drawer-col warn-col"><h4>На что обратить внимание</h4><p>Спецусловия действуют строго для бизнеса старше 30 дней. Не подходит для новорегов и ИП на НПД.</p></div>
+                        </div></div></div>
                     </div>
 
                     <!-- 5. Точка Банк -->
@@ -481,6 +509,7 @@
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ на старте / скидка 80%</span></span>
                                     <span class="spec-box"><span class="spec-name">Вывод себе:</span> <span class="spec-val">До 1 000 000 ₽ / мес 0%</span></span>
                                 </div>
+                                <button type="button" class="bank-more-btn" aria-expanded="false"><span>Подробнее о тарифе</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             </div>
                             <div class="bank-cost-col">
                                 <div>
@@ -494,6 +523,12 @@
                                 <a href="#" class="btn-reg-business" data-bank="tochka" data-action="reg" target="_blank" rel="sponsored nofollow">Регистрация ИП/ООО 0 ₽</a>
                             </div>
                         </div>
+                        <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
+                            <div class="drawer-col"><h4>Кому подходит</h4><p>Селлерам, IT-компаниям, агентствам и ИП, которым нужен лучший онлайн-банк и превентивная защита по 115-ФЗ.</p></div>
+                            <div class="drawer-col"><h4>Комиссии и лимиты</h4><ul><li>Вывод физлицам до 1 000 000 ₽/мес на расширенных тарифах</li><li>Эквайринг от 1,14% и реестр выплат самозанятым</li><li>Скидка 80% на первые 3 месяца</li></ul></div>
+                            <div class="drawer-col"><h4>Бонусы и плюсы</h4><ul><li>Встроенный комплаенс-ассистент заранее предупреждает о рисках</li><li>Бесплатная онлайн-бухгалтерия ИП на УСН</li><li>Партнёрские бонусы до 360 000 ₽</li></ul></div>
+                            <div class="drawer-col warn-col"><h4>На что обратить внимание</h4><p>На тарифе «Ноль» бесплатное обслуживание при обороте до 250 тыс. ₽/мес; выше — переход на платный пакет от 700 ₽/мес.</p></div>
+                        </div></div></div>
                     </div>
 
                     <!-- 6. УБРиР -->
@@ -513,6 +548,7 @@
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">3 мес. за 0 ₽ («Взлетай»)</span></span>
                                     <span class="spec-box"><span class="spec-name">Вывод себе:</span> <span class="spec-val">До 400 000 ₽ / мес 0%</span></span>
                                 </div>
+                                <button type="button" class="bank-more-btn" aria-expanded="false"><span>Подробнее о тарифе</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             </div>
                             <div class="bank-cost-col">
                                 <div>
@@ -525,6 +561,12 @@
                                 <a href="#" class="btn-open-account" data-bank="ubrir" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
                             </div>
                         </div>
+                        <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
+                            <div class="drawer-col"><h4>Кому подходит</h4><p>Перевозчикам, логистике, выездным мастерам, стройке и ИП с регулярными тратами на топливо и выводом до 400к.</p></div>
+                            <div class="drawer-col"><h4>Комиссии и лимиты</h4><ul><li>Вывод себе 0% до 400 000 ₽/мес</li><li>5 бесплатных платёжек юрлицам (далее 50 ₽)</li><li>3 месяца за 0 ₽ на тарифе «Взлетай»</li></ul></div>
+                            <div class="drawer-col"><h4>Бонусы и плюсы</h4><ul><li>Кэшбэк до 20% на АЗС по бизнес-карте</li><li>Быстрое дистанционное открытие с выездом</li></ul></div>
+                            <div class="drawer-col warn-col"><h4>На что обратить внимание</h4><p>После 3 льготных месяцев на пакете «Взлетай» уточните переход на базовый тариф, если обороты упадут.</p></div>
+                        </div></div></div>
                     </div>
 
                     <!-- 7. Уралсиб -->
@@ -544,6 +586,7 @@
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ (Тариф «Стартовый»)</span></span>
                                     <span class="spec-box"><span class="spec-name">Вывод себе:</span> <span class="spec-val">До 150 000 ₽ / мес 0%</span></span>
                                 </div>
+                                <button type="button" class="bank-more-btn" aria-expanded="false"><span>Подробнее о тарифе</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             </div>
                             <div class="bank-cost-col">
                                 <div>
@@ -556,6 +599,12 @@
                                 <a href="#" class="btn-open-account" data-bank="uralsib" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
                             </div>
                         </div>
+                        <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
+                            <div class="drawer-col"><h4>Кому подходит</h4><p>ООО и ИП с частыми оплатами поставщикам (юрлицам) и небольшим штатом сотрудников.</p></div>
+                            <div class="drawer-col"><h4>Комиссии и лимиты</h4><ul><li>Обслуживание 0 ₽ на «Стартовом»</li><li>Платёжные поручения юрлицам от 19 ₽</li><li>Вывод себе 0% до 150 000 ₽/мес</li></ul></div>
+                            <div class="drawer-col"><h4>Бонусы и плюсы</h4><ul><li>Кэшбэк до 7% по корпоративной карте</li><li>Зарплатный проект всего 1 000 ₽/год</li></ul></div>
+                            <div class="drawer-col warn-col"><h4>На что обратить внимание</h4><p>Перед подписанием уточняйте тарифную сетку платёжек для вашего региона (базовая ставка зависит от пакета).</p></div>
+                        </div></div></div>
                     </div>
 
                     <!-- 8. Промсвязьбанк (ПСБ) -->
@@ -575,6 +624,7 @@
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">От 0 ₽ (6 тарифов)</span></span>
                                     <span class="spec-box"><span class="spec-name">Вывод себе:</span> <span class="spec-val">До 1 млн ₽ 0% (6 мес. безлимит)</span></span>
                                 </div>
+                                <button type="button" class="bank-more-btn" aria-expanded="false"><span>Подробнее о тарифе</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             </div>
                             <div class="bank-cost-col">
                                 <div>
@@ -587,6 +637,12 @@
                                 <a href="#" class="btn-open-account" data-bank="psb" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
                             </div>
                         </div>
+                        <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
+                            <div class="drawer-col"><h4>Кому подходит</h4><p>Участникам госзакупок (44/223-ФЗ), рознице с эквайрингом, ИП с крупным выводом и предпринимателям Ярославля.</p></div>
+                            <div class="drawer-col"><h4>Комиссии и лимиты</h4><ul><li>Вывод физлицам до 1 млн ₽ (акция 6 мес. безлимит)</li><li>Торговый эквайринг от 0,9%</li><li>6 гибких тарифов от 0 ₽/мес</li></ul></div>
+                            <div class="drawer-col"><h4>Бонусы и плюсы</h4><ul><li>Кэшбэк до 10% по бизнес-карте</li><li>Спецсчета 44/223-ФЗ и банковские гарантии</li></ul></div>
+                            <div class="drawer-col warn-col"><h4>На что обратить внимание</h4><p>Безлимитный вывод действует первые 6 месяцев по акции «Лёгкий перевод», далее — до 1 млн ₽ по условиям выбранного тарифа.</p></div>
+                        </div></div></div>
                     </div>
 
                     <!-- 9. БСПБ -->
@@ -607,6 +663,7 @@
                                     <span class="spec-box"><span class="spec-name">Вывод себе:</span> <span class="spec-val">До 300 000 ₽ / мес 0%</span></span>
                                 </div>
                                 <div class="bank-restriction">Ограничение: строго 4 региона — СПб и ЛО, Москва, Калининград, Новосибирск</div>
+                                <button type="button" class="bank-more-btn" aria-expanded="false"><span>Подробнее о тарифе</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             </div>
                             <div class="bank-cost-col">
                                 <div>
@@ -619,6 +676,12 @@
                                 <a href="#" class="btn-open-account" data-bank="bspb" target="_blank" rel="sponsored nofollow">Открыть счёт</a>
                             </div>
                         </div>
+                        <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
+                            <div class="drawer-col"><h4>Кому подходит</h4><p>Импортёрам, ООО и ИП с внешнеэкономическими контрактами (Китай, СНГ) в Москве, СПб/ЛО, Калининграде и Новосибирске.</p></div>
+                            <div class="drawer-col"><h4>Комиссии и лимиты</h4><ul><li>Валютный контроль и ВЭД от 0,12%</li><li>Вывод на карту БСПБ до 300 000 ₽/мес 0%</li><li>Бизнес-карта 0 ₽</li></ul></div>
+                            <div class="drawer-col"><h4>Бонусы и плюсы</h4><ul><li>Бесплатный выездной сервис подписания (0 ₽)</li><li>Живой персональный менеджер вместо бота</li></ul></div>
+                            <div class="drawer-col warn-col"><h4>На что обратить внимание</h4><p>Банк открывает РКО строго в 4 регионах: Санкт-Петербург и ЛО, Москва, Калининград и Новосибирск.</p></div>
+                        </div></div></div>
                     </div>
 
                     <!-- 10. WB Банк -->
@@ -639,6 +702,7 @@
                                     <span class="spec-box"><span class="spec-name">Вывод себе:</span> <span class="spec-val">До 350 000 ₽ / мес 0%</span></span>
                                 </div>
                                 <div class="bank-restriction">Ограничение: строго для ИП и ООО, кроме ИП на НПД</div>
+                                <button type="button" class="bank-more-btn" aria-expanded="false"><span>Подробнее о тарифе</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             </div>
                             <div class="bank-cost-col">
                                 <div>
@@ -651,6 +715,12 @@
                                 <a href="#" class="btn-open-account" data-bank="wb" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
                             </div>
                         </div>
+                        <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
+                            <div class="drawer-col"><h4>Кому подходит</h4><p>Селлерам Wildberries и Ozon, импортёрам с закупками в Китае и ИП на АУСН/УСН с крупными остатками.</p></div>
+                            <div class="drawer-col"><h4>Комиссии и лимиты</h4><ul><li>0 ₽ навсегда на «Бизнес Лайт» (+3 мес. 0 ₽ на Плюс/Про)</li><li>Вывод себе 0% до 350 000 ₽/мес (до 3 млн на Про)</li><li>ВЭД с Китаем от 0,29%</li></ul></div>
+                            <div class="drawer-col"><h4>Бонусы и плюсы</h4><ul><li>Депозиты для бизнеса до 14,8% годовых</li><li>АУСН и онлайн-бухгалтерия 0 ₽</li></ul></div>
+                            <div class="drawer-col warn-col"><h4>На что обратить внимание</h4><p>Счёт открывают только для ИП и ООО, кроме ИП на НПД (самозанятым заявка отклоняется).</p></div>
+                        </div></div></div>
                     </div>
                 </div>
 
@@ -907,97 +977,71 @@
             </div>
         </section>
 
-        <!-- ФОРМА БЕСПЛАТНОЙ КОНСУЛЬТАЦИИ (СОВМЕСТИМА С app.js) -->
+        <!-- КОРОТКАЯ ФОРМА БЕСПЛАТНОЙ КОНСУЛЬТАЦИИ (3 ПОЛЯ · СОВМЕСТИМА С app.js) -->
         <section class="section reveal" id="consultation" style="padding-top: 16px;">
             <div class="container">
                 <div class="consult-box">
-                    <div class="sec-head" style="margin-bottom: 12px;">
-                        <h2>Сомневаетесь в выборе? Подберём бесплатно</h2>
-                        <p>Оставьте контакты и выберите удобный мессенджер: поможем сравнить скрытые комиссии, подобрать связку под 115-ФЗ или зарегистрировать ИП за 0 ₽.</p>
+                    <div class="sec-head" style="margin-bottom: 20px;">
+                        <h2>Подберём банк бесплатно за 15 минут</h2>
+                        <p>Оставьте имя и контакт — пришлём точный расчёт по вашим оборотам без спама и навязчивых звонков.</p>
                     </div>
 
                     <form id="lead-form" name="rko-lead-form" method="POST">
-                        <div class="form-section-title">1. Контактные данные</div>
+                        <input type="hidden" id="lead-biz" name="business_type" value="ИП / ООО">
+                        <input type="hidden" id="lead-bank" name="preferred_bank" value="Подобрать лучший">
+                        <input type="hidden" id="selected-messenger" name="messenger_type" value="whatsapp">
+
                         <div class="form-grid-3">
                             <div class="form-group">
                                 <label for="lead-name">Ваше имя *</label>
-                                <input type="text" id="lead-name" name="name" placeholder="Иван Петров" required>
+                                <input type="text" id="lead-name" name="name" placeholder="Иван" required>
                             </div>
                             <div class="form-group">
-                                <label for="lead-phone">Номер телефона *</label>
+                                <label for="lead-phone">Телефон *</label>
                                 <input type="tel" id="lead-phone" name="phone" placeholder="+7 (___) ___-__-__" required>
                             </div>
                             <div class="form-group">
-                                <label for="lead-email">E-mail (по желанию)</label>
-                                <input type="email" id="lead-email" name="email" placeholder="primer@mail.ru">
-                            </div>
-                        </div>
-
-                        <div class="form-section-title">2. Параметры бизнеса</div>
-                        <div class="form-grid-3">
-                            <div class="form-group">
-                                <label for="lead-goal">Задача</label>
+                                <label for="lead-goal">Что нужно?</label>
                                 <select id="lead-goal" name="consultation_goal">
-                                    <option value="Подобрать самый выгодный банк с 0 ₽" selected>Подобрать выгодный банк с 0 ₽</option>
-                                    <option value="Открыть счёт для WB / Ozon">Счёт для торговли на Ozon / WB</option>
-                                    <option value="Регистрация ИП / ООО за 0 ₽">Регистрация ИП / ООО за 0 ₽</option>
-                                    <option value="Подобрать эквайринг от 0,4%">Выгодный эквайринг / СБП от 0,4%</option>
-                                    <option value="Защита и резервный счёт по 115-ФЗ">Резервный счёт / 115-ФЗ</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="lead-biz">Форма бизнеса</label>
-                                <select id="lead-biz" name="business_type">
-                                    <option value="ИП">Индивидуальный предприниматель (ИП)</option>
-                                    <option value="ООО">Юридическое лицо (ООО)</option>
-                                    <option value="Самозанятый (переход в ИП)">Самозанятый (переход в ИП)</option>
-                                    <option value="Планирую открытие">Только планирую открыть бизнес</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="lead-bank">Предпочитаемый банк</label>
-                                <select id="lead-bank" name="preferred_bank">
-                                    <option value="Любой банк (подобрать лучший)" selected>Подобрать лучший из 10 банков</option>
-                                    <option value="Озон Банк">Озон Банк</option>
-                                    <option value="Альфа-Банк">Альфа-Банк</option>
-                                    <option value="ВТБ Бизнес">ВТБ Бизнес</option>
-                                    <option value="СберБизнес">СберБизнес (&gt;30 дней)</option>
-                                    <option value="Точка Банк">Точка Банк</option>
-                                    <option value="УБРиР">УБРиР</option>
-                                    <option value="Банк Уралсиб">Банк Уралсиб</option>
-                                    <option value="ПСБ">Промсвязьбанк (ПСБ)</option>
-                                    <option value="БСПБ">БСПБ (4 региона)</option>
-                                    <option value="WB Банк">WB Банк (кроме НПД)</option>
+                                    <option value="Подобрать выгодный банк с 0 ₽" selected>Подобрать банк с 0 ₽</option>
+                                    <option value="Счёт для WB / Ozon">Счёт для WB / Ozon</option>
+                                    <option value="Регистрация ИП / ООО за 0 ₽">Регистрация ИП / ООО 0 ₽</option>
+                                    <option value="Эквайринг / СБП от 0,4%">Эквайринг / СБП от 0,4%</option>
+                                    <option value="Резервный счёт / 115-ФЗ">Резервный счёт / 115-ФЗ</option>
                                 </select>
                             </div>
                         </div>
 
-                        <div class="form-section-title">3. Где удобнее получить расчёт?</div>
-                        <input type="hidden" id="selected-messenger" name="messenger_type" value="whatsapp">
-                        <div class="messenger-pills">
-                            <button type="button" class="messenger-pill active" data-channel="whatsapp">WhatsApp</button>
-                            <button type="button" class="messenger-pill" data-channel="telegram">Telegram</button>
-                            <button type="button" class="messenger-pill" data-channel="vk">ВКонтакте</button>
-                            <button type="button" class="messenger-pill" data-channel="call">Звонок</button>
-                        </div>
-                        <div class="messenger-input-box">
-                            <label id="messenger-input-label" for="lead-messenger-contact" style="font-size:13px;font-weight:600;color:var(--ink-2)">Номер телефона для WhatsApp:</label>
-                            <input type="text" id="lead-messenger-contact" name="messenger_contact" placeholder="+7 (___) ___-__-__" required>
-                            <span class="input-channel-hint" id="channel-hint">Отправим расчёт тарифа и ответы на вопросы без навязчивых звонков.</span>
+                        <div class="form-bottom-bar">
+                            <div class="messenger-compact">
+                                <span class="messenger-label-sm">Куда написать:</span>
+                                <div class="messenger-pills">
+                                    <button type="button" class="messenger-pill active" data-channel="whatsapp">WhatsApp</button>
+                                    <button type="button" class="messenger-pill" data-channel="telegram">Telegram</button>
+                                    <button type="button" class="messenger-pill" data-channel="vk">ВКонтакте</button>
+                                    <button type="button" class="messenger-pill" data-channel="call">Звонок</button>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-submit-lead" id="btn-submit-lead">Получить расчёт бесплатно</button>
                         </div>
 
-                        <div class="form-footer">
+                        <div class="messenger-extra-wrap" id="messengerExtraWrap">
+                            <label id="messenger-input-label" for="lead-messenger-contact" style="font-size:13px;font-weight:600;color:var(--ink-2)">Ваш ник в Telegram:</label>
+                            <input type="text" id="lead-messenger-contact" name="messenger_contact" placeholder="@username">
+                            <span class="input-channel-hint" id="channel-hint">Напишем напрямую в выбранный мессенджер без лишних звонков.</span>
+                        </div>
+
+                        <div class="form-consent-row">
                             <label class="form-consent">
                                 <input type="checkbox" id="lead-consent" name="consent" required checked>
-                                <span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" style="text-decoration:underline;color:var(--cobalt)">политикой конфиденциальности</a>.</span>
+                                <span>Согласен с <a href="privacy.html" style="text-decoration:underline;color:var(--cobalt)">политикой конфиденциальности</a>.</span>
                             </label>
-                            <button type="submit" class="btn-submit-lead" id="btn-submit-lead">Получить бесплатный расчёт</button>
                         </div>
 
                         <div class="form-alert success-alert" id="form-success-alert" style="display: none;">
                             <div>
                                 <strong>Заявка принята.</strong>
-                                <p>Мы получили ваш запрос и свяжемся выбранным способом в ближайшее время.</p>
+                                <p>Пришлём расчёт выбранным способом в ближайшее время.</p>
                             </div>
                         </div>
                     </form>
@@ -1092,6 +1136,6 @@
     <!-- СКРИПТЫ -->
     <script src="js/config.js?v=20261206"></script>
     <script src="js/app.js?v=20261206"></script>
-    <script src="js/cobalt-3d.js?v=20261206"></script>
+    <script src="js/cobalt-3d.js?v=20261206b"></script>
 </body>
 </html>
