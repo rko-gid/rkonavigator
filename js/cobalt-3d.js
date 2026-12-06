@@ -1,15 +1,16 @@
 /**
  * =========================================================================
- * РКО НАВИГАТОР · 3D-КАРТА, РАСКРЫТИЕ БАНКОВ, КАЛЬКУЛЯТОР И КОРОТКАЯ ФОРМА
+ * РКО НАВИГАТОР · 3D-КАРТА, CRO-ПРЕСЕТЫ, СВЯЗКА 2 БАНКОВ, UTM MESSAGE MATCH
  * Работает совместно с js/config.js и js/app.js (все CPA-ссылки через RKO_CONFIG)
  * =========================================================================
  */
 document.addEventListener("DOMContentLoaded", function () {
     initMobileDrawer();
-    initHero3DCard();
+    const utmPreset = initUtmMessageMatch();
+    initHero3DCard(utmPreset.heroBank);
     initBankDrawers();
     initShortLeadFormUX();
-    initCobaltCalculator();
+    initCobaltCalculator(utmPreset.calcPreset);
     initScrollReveals();
 });
 
@@ -36,13 +37,57 @@ function initMobileDrawer() {
     drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", close));
 }
 
-function initHero3DCard() {
+/**
+ * CRO #6: Персонализация заголовка и пресета под UTM-источник (Message Match)
+ */
+function initUtmMessageMatch() {
+    const params = new URLSearchParams(window.location.search);
+    const content = (params.get("utm_content") || "").toLowerCase();
+    const city = (params.get("city") || "").toLowerCase();
+    const h1 = document.getElementById("heroTitle");
+    const lead = document.getElementById("heroLead");
+    let heroBank = "ozon";
+    let calcPreset = null;
+
+    if (city === "yaroslavl" || content.includes("yaroslavl") || content.includes("article_14")) {
+        if (h1) h1.textContent = "Счёт для бизнеса в Ярославле с выводом до 1 млн ₽";
+        if (lead) lead.textContent = "Сравнили 10 банков для ИП и ООО в Ярославской области: спецтариф ПСБ с 6 месяцами безлимитного вывода, Озон, Альфа и ВТБ.";
+        calcPreset = "yaroslavl";
+    } else if (content.includes("115") || content.includes("article_21") || content.includes("article_2")) {
+        if (h1) h1.textContent = "Основной и резервный счёт за 0 ₽ для защиты от 115-ФЗ";
+        if (lead) lead.textContent = "Калькулятор подберёт основную связку и второй бесплатный банк заранее, чтобы запрос документов не остановил работу бизнеса.";
+        calcPreset = "sellers";
+    } else if (content.includes("acq") || content.includes("article_18") || content.includes("article_5")) {
+        if (h1) h1.textContent = "Эквайринг от 0,4% по СБП и счёт для бизнеса за 0 ₽";
+        if (lead) lead.textContent = "Сравните торговый и интернет-эквайринг Озон Банка, Альфы и ВТБ без аренды терминалов и наценок агрегаторов.";
+        heroBank = "alfa";
+        calcPreset = "retail";
+    } else if (content.includes("ved") || content.includes("1688") || content.includes("article_19")) {
+        if (h1) h1.textContent = "Счёт для закупок в Китае и ВЭД с комиссией от 0,12%";
+        if (lead) lead.textContent = "Сравните БСПБ (от 0,12% в 4 регионах) и WB Банк (Китай от 0,29%) с бесплатными резервными счетами для селлеров.";
+        heroBank = "wb";
+        calcPreset = "china";
+    } else if (content.includes("cashout") || content.includes("article_17")) {
+        if (h1) h1.textContent = "Вывод 500 000–1 000 000 ₽ на личную карту под 0%";
+        if (lead) lead.textContent = "Подберите банк без скрытых 2–3% за перевод собственных денег: ВТБ без лимита, ПСБ до 1 млн ₽ и Точка.";
+        heroBank = "vtb";
+        calcPreset = "cashout";
+    }
+
+    return { heroBank, calcPreset };
+}
+
+/**
+ * CRO #1: Интерактивная 3D-карта + динамические плашки + прямая CPA-кнопка
+ */
+function initHero3DCard(initialBank) {
     const stage = document.getElementById("stage3d");
     const rig = document.getElementById("cardRig");
     const glare = document.getElementById("cardGlare");
     const sw = document.getElementById("cardSwitcher");
     const t1 = document.getElementById("floatTag1");
     const t2 = document.getElementById("floatTag2");
+    const directCta = document.getElementById("cardDirectCta");
     if (!stage || !rig || !sw) return;
 
     const previews = {
@@ -51,28 +96,32 @@ function initHero3DCard() {
             sub: "Счёт ежедневных выплат", main: "0 ₽ · до 13%",
             foot: "СБП от 0,4% · бухгалтерия 0 ₽", pill: "№1 для селлеров", bg: "#0E1A36",
             tag1: '<span class="tnum" style="color:#0D9488">0 ₽</span> регистрация ИП онлайн',
-            tag2: 'СБП от 0,4% · карта до 3 млн ₽'
+            tag2: 'СБП от 0,4% · карта до 3 млн ₽',
+            ctaLabel: "Открыть счёт в Озон Банке"
         },
         alfa: {
             name: "Альфа-Банк", logo: "images/banks/alfa.png",
             sub: "Акция «Альфа-Выгодно»", main: "0 ₽ · 5 000 б.",
             foot: "Эквайринг 1% · терминалы 0 ₽", pill: "Рознице и сайтам", bg: "#2B1018",
             tag1: '<span class="tnum" style="color:#EF3124">5 000 б.</span> «Альфа-Выгодно»',
-            tag2: 'Терминалы 0 ₽ · эквайринг 1%'
+            tag2: 'Терминалы 0 ₽ · эквайринг 1%',
+            ctaLabel: "Открыть счёт в Альфа-Банке"
         },
         vtb: {
             name: "ВТБ Бизнес", logo: "images/banks/vtb.png",
             sub: "Вывод на личную карту ВТБ", main: "0% без лимита",
             foot: "3 мес. 0 ₽ · ЭДО 1 год 0 ₽", pill: "Крупный вывод", bg: "#0A1B47",
             tag1: '<span class="tnum" style="color:#0A2896">0 ₽</span> регистрация ИП / ООО',
-            tag2: 'Без лимита на карту ВТБ 0%'
+            tag2: 'Без лимита на карту ВТБ 0%',
+            ctaLabel: "Открыть счёт в ВТБ Бизнес"
         },
         wb: {
             name: "WB Банк", logo: "images/banks/wb.svg",
             sub: "Депозит и ВЭД с Китаем 0,29%", main: "до 14,8% год.",
             foot: "АУСН 0 ₽ · кроме ИП на НПД", pill: "Импорт и WB", bg: "#261032",
             tag1: '<span class="tnum" style="color:#A81C9E">0 ₽</span> АУСН и бухгалтерия',
-            tag2: 'ВЭД Китай 0,29% · не для НПД'
+            tag2: 'ВЭД Китай 0,29% · не для НПД',
+            ctaLabel: "Открыть счёт в WB Банке"
         }
     };
 
@@ -85,6 +134,14 @@ function initHero3DCard() {
         document.getElementById("cardFoot").textContent = p.foot;
         document.getElementById("cardPill").textContent = p.pill;
         document.getElementById("cardFront").style.background = p.bg;
+
+        if (directCta) {
+            directCta.setAttribute("data-bank", key);
+            directCta.textContent = p.ctaLabel;
+            if (typeof window.initPartnerLinksAndTracking === "function") {
+                window.initPartnerLinksAndTracking();
+            }
+        }
 
         if (t1 && t2) {
             if (animateTags) {
@@ -105,8 +162,7 @@ function initHero3DCard() {
         sw.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.key === key));
     }
 
-    // При старте сразу синхронизируем обе плашки с Озон Банком
-    apply("ozon", false);
+    apply(initialBank || "ozon", false);
 
     sw.addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-key]");
@@ -186,31 +242,64 @@ function initShortLeadFormUX() {
     updateVisibility(selectedInput ? selectedInput.value : "whatsapp");
 }
 
-function initCobaltCalculator() {
+/**
+ * CRO #2, #3, #4: Пресеты 1-клик + связка 2 счетов + автосортировка рейтинга
+ */
+function initCobaltCalculator(initialPreset) {
     const slCash = document.getElementById("slCash");
     const slPay = document.getElementById("slPay");
     const slAcq = document.getElementById("slAcq");
     const chkNewbie = document.getElementById("chkNewbie");
     const chkNpd = document.getElementById("chkNpd");
     const selRegion = document.getElementById("selRegion");
+    const sortToggle = document.getElementById("sortByCalcBtn");
     if (!slCash) return;
 
     const MODELS = [
-        { key: "ozon", short: "Озон Банк", logo: "images/banks/ozon.png", monthly: 0, freeCash: 150000, overPct: 0.015, freePay: 5, payCost: 49, sbp: 0.004, card: 0.022, newbie: true, npd: true, regions: null },
-        { key: "alfa", short: "Альфа-Банк", logo: "images/banks/alfa.png", monthly: 0, freeCash: 100000, overPct: 0.019, freePay: 3, payCost: 99, sbp: 0.004, card: 0.01, newbie: true, npd: true, regions: null },
-        { key: "vtb", short: "ВТБ Бизнес", logo: "images/banks/vtb.png", monthly: 0, freeCash: 5000000, overPct: 0, freePay: 5, payCost: 49, sbp: 0.004, card: 0.013, newbie: true, npd: true, regions: null },
-        { key: "sber", short: "СберБизнес", logo: "images/banks/sber.png", monthly: 0, freeCash: 300000, overPct: 0.015, freePay: 3, payCost: 100, sbp: 0.004, card: 0.02, newbie: false, npd: false, regions: null },
-        { key: "tochka", short: "Точка Банк", logo: "images/banks/tochka.svg", monthly: 700, freeCash: 1000000, overPct: 0.015, freePay: 10, payCost: 60, sbp: 0.004, card: 0.0114, newbie: true, npd: true, regions: null },
-        { key: "ubrir", short: "УБРиР", logo: "images/banks/ubrir.png", monthly: 0, freeCash: 400000, overPct: 0.015, freePay: 5, payCost: 50, sbp: 0.004, card: 0.018, newbie: true, npd: true, regions: null },
-        { key: "uralsib", short: "Уралсиб", logo: "images/banks/uralsib.png", monthly: 0, freeCash: 150000, overPct: 0.015, freePay: 3, payCost: 19, sbp: 0.004, card: 0.019, newbie: true, npd: true, regions: null },
-        { key: "psb", short: "ПСБ", logo: "images/banks/psb.png", monthly: 0, freeCash: 1000000, overPct: 0.01, freePay: 5, payCost: 45, sbp: 0.004, card: 0.009, newbie: true, npd: true, regions: null },
-        { key: "bspb", short: "БСПБ", logo: "images/banks/bspb.png", monthly: 0, freeCash: 300000, overPct: 0.012, freePay: 5, payCost: 40, sbp: 0.004, card: 0.018, newbie: true, npd: true, regions: ["spb", "msk", "klg", "nsk"] },
-        { key: "wb", short: "WB Банк", logo: "images/banks/wb.svg", monthly: 0, freeCash: 350000, overPct: 0.012, freePay: 5, payCost: 49, sbp: 0.004, card: 0.02, newbie: true, npd: false, regions: null }
+        { key: "ozon", short: "Озон Банк", logo: "images/banks/ozon.png", monthly: 0, freeCash: 150000, overPct: 0.015, freePay: 5, payCost: 49, sbp: 0.004, card: 0.022, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "alfa", short: "Альфа-Банк", logo: "images/banks/alfa.png", monthly: 0, freeCash: 100000, overPct: 0.019, freePay: 3, payCost: 99, sbp: 0.004, card: 0.01, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "vtb", short: "ВТБ Бизнес", logo: "images/banks/vtb.png", monthly: 0, freeCash: 5000000, overPct: 0, freePay: 5, payCost: 49, sbp: 0.004, card: 0.013, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "sber", short: "СберБизнес", logo: "images/banks/sber.png", monthly: 0, freeCash: 300000, overPct: 0.015, freePay: 3, payCost: 100, sbp: 0.004, card: 0.02, newbie: false, npd: false, regions: null, freeTariff: true },
+        { key: "tochka", short: "Точка Банк", logo: "images/banks/tochka.svg", monthly: 700, freeCash: 1000000, overPct: 0.015, freePay: 10, payCost: 60, sbp: 0.004, card: 0.0114, newbie: true, npd: true, regions: null, freeTariff: false },
+        { key: "ubrir", short: "УБРиР", logo: "images/banks/ubrir.png", monthly: 0, freeCash: 400000, overPct: 0.015, freePay: 5, payCost: 50, sbp: 0.004, card: 0.018, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "uralsib", short: "Уралсиб", logo: "images/banks/uralsib.png", monthly: 0, freeCash: 150000, overPct: 0.015, freePay: 3, payCost: 19, sbp: 0.004, card: 0.019, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "psb", short: "ПСБ", logo: "images/banks/psb.png", monthly: 0, freeCash: 1000000, overPct: 0.01, freePay: 5, payCost: 45, sbp: 0.004, card: 0.009, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "bspb", short: "БСПБ", logo: "images/banks/bspb.png", monthly: 0, freeCash: 300000, overPct: 0.012, freePay: 5, payCost: 40, sbp: 0.004, card: 0.018, newbie: true, npd: true, regions: ["spb", "msk", "klg", "nsk"], freeTariff: true },
+        { key: "wb", short: "WB Банк", logo: "images/banks/wb.svg", monthly: 0, freeCash: 350000, overPct: 0.012, freePay: 5, payCost: 49, sbp: 0.004, card: 0.02, newbie: true, npd: false, regions: null, freeTariff: true }
     ];
 
-    const fmt = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
+    const PRESETS = {
+        start:     { cash: 100000, pay: 3,  acq: 50000,  newbie: true,  npd: false, reg: "all" },
+        sellers:   { cash: 300000, pay: 5,  acq: 0,      newbie: false, npd: false, reg: "all" },
+        cashout:   { cash: 700000, pay: 8,  acq: 0,      newbie: false, npd: false, reg: "all" },
+        retail:    { cash: 200000, pay: 10, acq: 600000, newbie: false, npd: false, reg: "all" },
+        china:     { cash: 300000, pay: 15, acq: 0,      newbie: false, npd: false, reg: "spb" },
+        yaroslavl: { cash: 400000, pay: 8,  acq: 150000, newbie: false, npd: false, reg: "yar" }
+    };
 
-    function recalc() {
+    const fmt = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
+    let autoSort = false;
+    let lastScored = [];
+
+    function applySort() {
+        const list = document.querySelector(".cards-list");
+        if (!list || !lastScored.length) return;
+        const orderKeys = autoSort ? lastScored.map(x => x.key) : MODELS.map(x => x.key);
+        const cardsByKey = {};
+        list.querySelectorAll(".bank-card").forEach(c => {
+            const btn = c.querySelector("[data-bank]");
+            if (btn) cardsByKey[btn.getAttribute("data-bank")] = c;
+        });
+        orderKeys.forEach((k, idx) => {
+            const c = cardsByKey[k];
+            if (!c) return;
+            list.appendChild(c);
+            const num = c.querySelector(".rank-num");
+            if (num) num.textContent = "#" + (idx + 1);
+        });
+    }
+
+    function recalc(shouldSortNow) {
         const cash = Number(slCash.value);
         const pay = Number(slPay.value);
         const acq = Number(slAcq.value);
@@ -238,9 +327,16 @@ function initCobaltCalculator() {
             }
             return a.yearly - b.yearly;
         });
+        lastScored = scored;
 
         const eligible = scored.filter(x => x.ok);
         const best = eligible[0] || scored[0];
+        // Второй бесплатный резервный банк под 115-ФЗ (приоритет: Озон -> Альфа -> ВТБ)
+        const reservePref = ["ozon", "alfa", "vtb", "uralsib"];
+        let reserve = reservePref
+            .map(k => eligible.find(x => x.key === k && x.key !== best.key))
+            .find(Boolean) || eligible[1] || scored[1];
+
         const maxY = Math.max(...eligible.map(x => x.yearly), 12000);
         const save = Math.max(0, Math.round((maxY - best.yearly) * 0.72));
 
@@ -251,12 +347,18 @@ function initCobaltCalculator() {
 
         const cta = document.getElementById("resCta");
         cta.setAttribute("data-bank", best.key);
-        if (reg === "yar" && best.key === "psb") {
-            cta.setAttribute("data-action", "yaroslavl");
-        } else {
-            cta.removeAttribute("data-action");
-        }
+        if (reg === "yar" && best.key === "psb") cta.setAttribute("data-action", "yaroslavl");
+        else cta.removeAttribute("data-action");
         cta.textContent = "Открыть счёт в " + best.short;
+
+        const resNameEl = document.getElementById("resReserveName");
+        const resCtaEl = document.getElementById("resReserveCta");
+        if (resNameEl && resCtaEl && reserve) {
+            resNameEl.textContent = reserve.short + " (0 ₽ навсегда / старт)";
+            resCtaEl.setAttribute("data-bank", reserve.key);
+            resCtaEl.textContent = "Открыть резерв";
+        }
+
         if (typeof window.initPartnerLinksAndTracking === "function") {
             window.initPartnerLinksAndTracking();
         }
@@ -271,12 +373,56 @@ function initCobaltCalculator() {
             const costEl = document.querySelector(`[data-calc-cost="${item.key}"]`);
             if (costEl) costEl.textContent = fmt(item.yearly) + " / год";
             const card = costEl ? costEl.closest(".bank-card") : null;
-            if (card) card.classList.toggle("calc-ineligible", !item.ok);
+            if (card) {
+                card.classList.toggle("calc-ineligible", !item.ok);
+                card.classList.toggle("is-best-pick", item.key === best.key);
+            }
+        });
+
+        if (shouldSortNow) {
+            autoSort = true;
+            if (sortToggle) sortToggle.classList.add("active");
+        }
+        if (autoSort) applySort();
+    }
+
+    function applyPreset(name) {
+        const p = PRESETS[name];
+        if (!p) return;
+        slCash.value = p.cash;
+        slPay.value = p.pay;
+        slAcq.value = p.acq;
+        chkNewbie.checked = p.newbie;
+        chkNpd.checked = p.npd;
+        selRegion.value = p.reg;
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b.dataset.preset === name));
+        recalc(true);
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+    });
+
+    if (sortToggle) {
+        sortToggle.addEventListener("click", () => {
+            autoSort = !autoSort;
+            sortToggle.classList.toggle("active", autoSort);
+            applySort();
         });
     }
 
-    [slCash, slPay, slAcq, chkNewbie, chkNpd, selRegion].forEach(el => el.addEventListener("input", recalc));
-    recalc();
+    [slCash, slPay, slAcq, chkNewbie, chkNpd, selRegion].forEach(el => {
+        el.addEventListener("input", () => {
+            document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+            recalc(true);
+        });
+    });
+
+    if (initialPreset && PRESETS[initialPreset]) {
+        applyPreset(initialPreset);
+    } else {
+        recalc(false);
+    }
 }
 
 function initScrollReveals() {
