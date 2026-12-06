@@ -125,7 +125,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/cobalt-3d.css?v=20261206b">
+    <link rel="stylesheet" href="css/cobalt-3d.css?v=20261206c">
 </head>
 <body>
     <!-- ПЛАВАЮЩАЯ НАВИГАЦИЯ -->
@@ -179,8 +179,8 @@
                     <span class="hero-dot"></span>
                     <span>Актуальные тарифы 10 банков РФ · 2026–2027</span>
                 </div>
-                <h1>Счёт для ИП и ООО с честным расчётом комиссий</h1>
-                <p class="hero-lead">Задайте оборот, вывод на личную карту и эквайринг. Калькулятор покажет реальную цену каждого банка в рублях за год и сразу отфильтрует скрытые ограничения по регионам и НПД.</p>
+                <h1 id="heroTitle">Счёт для ИП и ООО с честным расчётом комиссий</h1>
+                <p class="hero-lead" id="heroLead">Задайте оборот, вывод на личную карту и эквайринг. Калькулятор покажет реальную цену каждого банка в рублях за год и сразу отфильтрует скрытые ограничения по регионам и НПД.</p>
                 <div class="hero-cta-row">
                     <a class="btn-hero-primary" href="#calculator">Подобрать банк по цифрам</a>
                     <a class="btn-hero-link" href="#rating">Смотреть все 10 банков</a>
@@ -226,6 +226,7 @@
                     <button type="button" class="card-sw-btn" data-key="vtb">ВТБ Бизнес</button>
                     <button type="button" class="card-sw-btn" data-key="wb">WB Банк</button>
                 </div>
+                <a href="#" class="card-direct-cta" id="cardDirectCta" data-bank="ozon" target="_blank" rel="sponsored nofollow">Открыть счёт в Озон Банке</a>
             </div>
         </div>
     </header>
@@ -241,6 +242,14 @@
 
                 <div class="calc-grid">
                     <div class="calc-panel">
+                        <div class="preset-bar" aria-label="Быстрые сценарии в 1 клик">
+                            <button type="button" class="preset-btn" data-preset="start">Старт ИП с нуля</button>
+                            <button type="button" class="preset-btn" data-preset="sellers">Селлер WB / Ozon</button>
+                            <button type="button" class="preset-btn" data-preset="cashout">Вывод 500к+</button>
+                            <button type="button" class="preset-btn" data-preset="retail">Розница / Кафе</button>
+                            <button type="button" class="preset-btn" data-preset="china">Импорт Китай 1688</button>
+                        </div>
+
                         <div class="slider-row">
                             <div class="slider-top">
                                 <label for="slCash">Вывод себе на карту физлица в месяц</label>
@@ -306,6 +315,14 @@
                         </div>
                         <div class="res-bars" id="resBars"></div>
                         <a class="btn-res-cta" id="resCta" data-bank="vtb" href="#" target="_blank" rel="sponsored nofollow">Открыть счёт в ВТБ Бизнес</a>
+                        <div class="res-hint">Нужны только паспорт и ИНН — реквизиты приходят за 15 минут</div>
+                        <div class="res-reserve-box">
+                            <div class="res-reserve-info">
+                                <small>+ Бесплатный резервный счёт 0 ₽ под 115-ФЗ</small>
+                                <strong id="resReserveName">Озон Банк (0 ₽ навсегда)</strong>
+                            </div>
+                            <a href="#" class="btn-res-reserve" id="resReserveCta" data-bank="ozon" target="_blank" rel="sponsored nofollow">Открыть резерв</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -319,6 +336,22 @@
                     <p>Единая база актуальных тарифов с реальными ограничениями банков. Годовой расход в каждой строке пересчитывается в реальном времени от калькулятора выше.</p>
                 </div>
 
+                <!-- 3 ШАГА ОТКРЫТИЯ (СНИМАЕМ СТРАХ ЗВОНКОВ И ВИЗИТОВ) -->
+                <div class="steps-strip">
+                    <div class="step-tile">
+                        <span class="step-num">1</span>
+                        <div><strong>Онлайн-заявка за 2 минуты</strong><span>Нужны только паспорт и ИНН, без поездок в отделение</span></div>
+                    </div>
+                    <div class="step-tile">
+                        <span class="step-num">2</span>
+                        <div><strong>Реквизиты счёта за 15 минут</strong><span>Можно сразу вставлять в договоры, WB и Ozon</span></div>
+                    </div>
+                    <div class="step-tile">
+                        <span class="step-num">3</span>
+                        <div><strong>Курьер или КЭП за 0 ₽</strong><span>Представитель привезёт документы в удобное место</span></div>
+                    </div>
+                </div>
+
                 <div class="rating-toolbar">
                     <div class="filter-bar">
                         <button type="button" class="filter-btn active" data-filter="all">Все 10 банков</button>
@@ -328,9 +361,12 @@
                         <button type="button" class="filter-btn" data-filter="reg">Регистрация ИП 0 ₽</button>
                         <button type="button" class="filter-btn" data-filter="ved">ВЭД и Китай</button>
                     </div>
-                    <div class="view-switcher">
-                        <button type="button" class="view-tab-btn active" data-view="cards">Реестр</button>
-                        <button type="button" class="view-tab-btn" data-view="table">Таблица</button>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                        <button type="button" class="sort-toggle-btn" id="sortByCalcBtn">Сортировать по моей выгоде</button>
+                        <div class="view-switcher">
+                            <button type="button" class="view-tab-btn active" data-view="cards">Реестр</button>
+                            <button type="button" class="view-tab-btn" data-view="table">Таблица</button>
+                        </div>
                     </div>
                 </div>
 
@@ -348,6 +384,7 @@
                                 </div>
                             </div>
                             <div class="bank-body">
+                                <span class="best-calc-badge">Лучший по вашим цифрам</span>
                                 <div class="bonus-alert">0 ₽ обслуживание навсегда + 5 платежей бесплатно на старте (до 25 на PRO), эквайринг СБП от 0,4% (карты 2,2%), до 13% на остаток и онлайн-бухгалтерия 0 ₽</div>
                                 <div class="bank-specs-inline">
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ навсегда без условий</span></span>
@@ -387,6 +424,7 @@
                                 </div>
                             </div>
                             <div class="bank-body">
+                                <span class="best-calc-badge">Лучший по вашим цифрам</span>
                                 <div class="bonus-alert">Акция: 5 000 баллов «Альфа-Выгодно» новым клиентам + торговый эквайринг 1%, 0 ₽ аренда терминалов и до 300 000 ₽ партнерских бонусов</div>
                                 <div class="bank-specs-inline">
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ навсегда без условий</span></span>
@@ -426,6 +464,7 @@
                                 </div>
                             </div>
                             <div class="bank-body">
+                                <span class="best-calc-badge">Лучший по вашим цифрам</span>
                                 <div class="bonus-alert">0 ₽ перевод на карту физлица без ограничений + бесплатная регистрация ИП/ООО без госпошлины и ЭДО на 1 год</div>
                                 <div class="bank-specs-inline">
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ на старте (3 мес)</span></span>
@@ -465,6 +504,7 @@
                                 </div>
                             </div>
                             <div class="bank-body">
+                                <span class="best-calc-badge">Лучший по вашим цифрам</span>
                                 <div class="bonus-alert">0 ₽ платежи внутри Сбера + 300 000 ₽ вывод под 0% (для действующих ИП и ООО со сроком от 30 дней)</div>
                                 <div class="bank-specs-inline">
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ навсегда без условий</span></span>
@@ -504,6 +544,7 @@
                                 </div>
                             </div>
                             <div class="bank-body">
+                                <span class="best-calc-badge">Лучший по вашим цифрам</span>
                                 <div class="bonus-alert">Скидка 80% на 3 мес. + онлайн-бухгалтерия (УСН) 0 ₽, эквайринг от 1,14% и бонусы до 360 000 ₽</div>
                                 <div class="bank-specs-inline">
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ на старте / скидка 80%</span></span>
@@ -543,6 +584,7 @@
                                 </div>
                             </div>
                             <div class="bank-body">
+                                <span class="best-calc-badge">Лучший по вашим цифрам</span>
                                 <div class="bonus-alert">3 месяца за 0 ₽ на тарифе «Взлетай» + до 20% кэшбэк на АЗС и вывод до 400 000 ₽/мес под 0%</div>
                                 <div class="bank-specs-inline">
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">3 мес. за 0 ₽ («Взлетай»)</span></span>
@@ -581,6 +623,7 @@
                                 </div>
                             </div>
                             <div class="bank-body">
+                                <span class="best-calc-badge">Лучший по вашим цифрам</span>
                                 <div class="bonus-alert">Платежки юрлицам от 19 ₽ + кэшбэк до 7% по бизнес-карте и зарплатный проект за 1 000 ₽/год</div>
                                 <div class="bank-specs-inline">
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ (Тариф «Стартовый»)</span></span>
@@ -619,6 +662,7 @@
                                 </div>
                             </div>
                             <div class="bank-body">
+                                <span class="best-calc-badge">Лучший по вашим цифрам</span>
                                 <div class="bonus-alert">Вывод физлицам до 1 млн ₽ под 0% (акция 6 мес. безлимит) + эквайринг от 0,9%, кэшбэк до 10% и спецсчета 44/223-ФЗ</div>
                                 <div class="bank-specs-inline">
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">От 0 ₽ (6 тарифов)</span></span>
@@ -657,6 +701,7 @@
                                 </div>
                             </div>
                             <div class="bank-body">
+                                <span class="best-calc-badge">Лучший по вашим цифрам</span>
                                 <div class="bonus-alert">Выездной сервис 0 ₽ + бизнес-карта 0 ₽, ВЭД от 0,12% и вывод на карту БСПБ до 300 000 ₽/мес под 0%</div>
                                 <div class="bank-specs-inline">
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ первые месяцы</span></span>
@@ -696,6 +741,7 @@
                                 </div>
                             </div>
                             <div class="bank-body">
+                                <span class="best-calc-badge">Лучший по вашим цифрам</span>
                                 <div class="bonus-alert">0 ₽ («Бизнес Лайт») + депозиты до 14,8%, АУСН и онлайн-бухгалтерия 0 ₽, ВЭД с Китаем от 0,29%</div>
                                 <div class="bank-specs-inline">
                                     <span class="spec-box"><span class="spec-name">Обслуживание:</span> <span class="spec-val">0 ₽ навсегда («Бизнес Лайт»)</span></span>
@@ -1136,6 +1182,6 @@
     <!-- СКРИПТЫ -->
     <script src="js/config.js?v=20261206"></script>
     <script src="js/app.js?v=20261206"></script>
-    <script src="js/cobalt-3d.js?v=20261206b"></script>
+    <script src="js/cobalt-3d.js?v=20261206c"></script>
 </body>
 </html>
