@@ -142,6 +142,23 @@ const RKO_CONFIG = {
         enabledTelegram: false, // Поставьте true, если хотите дублировать заявки с формы себе в Telegram
         botToken: "ВАШ_ТОКЕН_БОТА",
         adminChatId: "ВАШ_CHAT_ID"
+    },
+
+    // 6. Дополнительные вертикали: Дебетовые карты, Кредитные карты, ОСАГО (вставьте свои CPA-ссылки из Pampadu / Leads.su / Rafinad)
+    verticals: {
+        cards: {
+            vtb_debit: { name: "ВТБ Карта для жизни", type: "debit", url: "#lead-form" },
+            alfa_debit: { name: "Альфа-Карта (0 ₽)", type: "debit", url: "#lead-form" },
+            tbank_black: { name: "Т-Банк Black", type: "debit", url: "#lead-form" },
+            gpb_debit: { name: "Газпромбанк Мир", type: "debit", url: "#lead-form" },
+            alfa_credit: { name: "Альфа-Банк 60/365 дней без %", type: "credit", url: "#lead-form" },
+            tbank_platinum: { name: "Т-Банк Платинум", type: "credit", url: "#lead-form" },
+            halva: { name: "Карта рассрочки Халва", type: "credit", url: "#lead-form" }
+        },
+        osago: {
+            pampaduWidgetUrl: "", // Вставьте URL JS-виджета ОСАГО из ЛК Pampadu
+            partnerUrl: "#lead-form" // Или прямую партнёрскую ссылку на расчёт ОСАГО
+        }
     }
 };
 

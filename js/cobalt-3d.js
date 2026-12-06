@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
     initCobaltCalculator(utmPreset.calcPreset);
     initScrollReveals();
     initMetrikaGoals();
+    initVerticalOffers();
 });
 
 function reachYmGoal(goal, params) {
@@ -541,5 +542,50 @@ function initMetrikaGoals() {
         leadForm.addEventListener("submit", () => {
             reachYmGoal("lead_form_submit");
         });
+    }
+}
+
+/**
+ * Инициализация ссылок и целей для дополнительных вертикалей (/cards/, /osago/)
+ */
+function initVerticalOffers() {
+    const cfg = (window.RKO_CONFIG && window.RKO_CONFIG.verticals) || {};
+    const params = new URLSearchParams(window.location.search);
+    const sub1 = params.get("utm_source") || "direct_web";
+    const sub2 = params.get("utm_content") || "vertical_hub";
+
+    document.querySelectorAll("[data-vertical-offer]").forEach(el => {
+        const key = el.getAttribute("data-vertical-offer");
+        let targetUrl = "";
+        if (key === "osago" && cfg.osago) {
+            targetUrl = cfg.osago.partnerUrl || "";
+        } else if (cfg.cards && cfg.cards[key]) {
+            targetUrl = cfg.cards[key].url || "";
+        }
+        if (targetUrl && targetUrl !== "#lead-form") {
+            const sep = targetUrl.includes("?") ? "&" : "?";
+            el.setAttribute("href", `${targetUrl}${sep}sub1=${encodeURIComponent(sub1)}&sub2=${encodeURIComponent(sub2)}`);
+            el.setAttribute("target", "_blank");
+            el.setAttribute("rel", "noopener nofollow");
+        } else {
+            el.setAttribute("href", "../#lead-form");
+            el.removeAttribute("target");
+        }
+        el.addEventListener("click", () => {
+            if (key === "osago") {
+                reachYmGoal("osago_cta_click");
+            } else {
+                reachYmGoal("card_cta_click", { offer: key });
+            }
+        });
+    });
+
+    const osagoWrap = document.getElementById("osagoWidgetContainer");
+    if (osagoWrap && cfg.osago && cfg.osago.pampaduWidgetUrl) {
+        const s = document.createElement("script");
+        s.src = cfg.osago.pampaduWidgetUrl;
+        s.async = true;
+        osagoWrap.innerHTML = "";
+        osagoWrap.appendChild(s);
     }
 }
