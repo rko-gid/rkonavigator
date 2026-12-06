@@ -1,0 +1,292 @@
+/* =========================================================================
+ * РКО НАВИГАТОР · КОБАЛЬТ 3D — СТИЛИ ВНУТРЕННИХ СТРАНИЦ (pSEO + СТАТЬИ)
+ * Подключается поверх style.css на /rko/*, /marketpleysy/*, /articles/*
+ * ========================================================================= */
+
+body.cobalt-inner {
+    background: #F4F7FC;
+    color: #0D1628;
+    padding-top: 84px;
+}
+
+/* Плавающая шапка «Кобальт 3D» (единая с главной) */
+.c3d-nav-float {
+    position: fixed;
+    top: 12px;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    padding: 0 16px;
+    pointer-events: none;
+}
+.c3d-nav-bar {
+    pointer-events: auto;
+    max-width: 1180px;
+    margin: 0 auto;
+    height: 60px;
+    background: rgba(13, 22, 40, 0.90);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 0 12px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 16px 38px rgba(7, 25, 68, 0.22);
+}
+.c3d-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.c3d-brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #0F5BFF;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #FFFFFF;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.c3d-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.c3d-nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.80);
+    text-decoration: none;
+    transition: color 180ms ease;
+    white-space: nowrap;
+}
+.c3d-nav-links a:hover { color: #FFFFFF; }
+.c3d-nav-actions { display: flex; align-items: center; gap: 8px; }
+.c3d-nav-tg {
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 180ms ease;
+}
+.c3d-nav-tg:hover { background: rgba(255, 255, 255, 0.12); }
+.c3d-nav-cta {
+    background: #FFFFFF;
+    color: #0D1628;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 180ms ease, background 180ms ease;
+}
+.c3d-nav-cta:hover { background: #EAF1FF; transform: translateY(-1px); }
+
+.c3d-burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+.c3d-burger span {
+    width: 18px;
+    height: 2px;
+    background: #FFFFFF;
+    border-radius: 2px;
+    transition: transform 220ms ease, opacity 180ms ease;
+}
+.c3d-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.c3d-burger.open span:nth-child(2) { opacity: 0; }
+.c3d-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.c3d-mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 880;
+    background: rgba(13, 22, 40, 0.97);
+    backdrop-filter: blur(18px);
+    padding: 94px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+.c3d-mobile-drawer.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+.c3d-mobile-drawer a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 18px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Полоса «3 шага за 15 минут» */
+.c3d-steps-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 22px 0;
+}
+.c3d-step-tile {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.c3d-step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    background: #EEF4FF;
+    color: #0F5BFF;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+}
+.c3d-step-tile strong {
+    display: block;
+    font-size: 14px;
+    color: #0D1628;
+    margin-bottom: 3px;
+}
+.c3d-step-tile p {
+    font-size: 13px !important;
+    color: #475569 !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+}
+
+/* Конверсионный блок «Связка из 2 банков под 115-ФЗ» */
+.c3d-combo-box {
+    background: #0D1628;
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 24px 26px;
+    margin: 26px 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 44px rgba(13, 22, 40, 0.18);
+}
+.c3d-combo-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5EEAD4;
+    background: rgba(13, 148, 136, 0.18);
+    border: 1px solid rgba(94, 234, 212, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+.c3d-combo-box h3 {
+    font-size: 20px !important;
+    color: #FFFFFF !important;
+    margin: 0 0 8px !important;
+    border: none !important;
+    padding: 0 !important;
+}
+.c3d-combo-box p {
+    font-size: 14px !important;
+    color: #CBD5E1 !important;
+    line-height: 1.55 !important;
+    margin: 0 0 18px !important;
+}
+.c3d-combo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+.c3d-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0F5BFF;
+    color: #FFFFFF !important;
+    padding: 11px 18px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: background 180ms ease, transform 180ms ease;
+}
+.c3d-btn-primary:hover { background: #2563EB; transform: translateY(-1px); }
+.c3d-btn-reserve {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #FFFFFF !important;
+    padding: 11px 16px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background 180ms ease, color 180ms ease;
+}
+.c3d-btn-reserve:hover { background: #FFFFFF; color: #0D1628 !important; }
+.c3d-combo-hint {
+    font-size: 12px !important;
+    color: #94A3B8 !important;
+    margin: 12px 0 0 !important;
+}
+
+@media (max-width: 960px) {
+    .c3d-nav-links, .c3d-nav-tg { display: none; }
+    .c3d-burger { display: flex; }
+}
+@media (max-width: 768px) {
+    body.cobalt-inner { padding-top: 76px; }
+    .c3d-nav-float { top: 8px; padding: 0 10px; }
+    .c3d-nav-bar { height: 54px; padding: 0 8px 0 12px; border-radius: 14px; }
+    .c3d-steps-strip { grid-template-columns: 1fr; }
+    .c3d-combo-box { padding: 20px 18px; }
+    .c3d-combo-actions a { width: 100%; text-align: center; }
+}
