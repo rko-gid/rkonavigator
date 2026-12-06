@@ -12,7 +12,21 @@ document.addEventListener("DOMContentLoaded", function () {
     initShortLeadFormUX();
     initCobaltCalculator(utmPreset.calcPreset);
     initScrollReveals();
+    initMetrikaGoals();
 });
+
+function reachYmGoal(goal, params) {
+    try {
+        const counterId = (window.RKO_CONFIG && window.RKO_CONFIG.yandexMetrikaId) || 114728691;
+        if (typeof window.ym === "function") {
+            if (params) {
+                window.ym(counterId, "reachGoal", goal, params);
+            } else {
+                window.ym(counterId, "reachGoal", goal);
+            }
+        }
+    } catch (e) {}
+}
 
 function initMobileDrawer() {
     const burger = document.getElementById("navBurger");
@@ -440,4 +454,92 @@ function initScrollReveals() {
         });
     }, { threshold: 0.08 });
     els.forEach(el => io.observe(el));
+}
+
+/**
+ * Трекинг целей Яндекс.Метрики (114728691) для всех CRO-элементов и кликов по банкам
+ */
+function initMetrikaGoals() {
+    // 1. Переключение банка на 3D-карте
+    const sw = document.getElementById("cardSwitcher");
+    if (sw) {
+        sw.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-key]");
+            if (btn) reachYmGoal("hero_3d_card_switch", { bank: btn.dataset.key });
+        });
+    }
+
+    // 2. Прямая CPA-кнопка на 3D-карте
+    const directCta = document.getElementById("cardDirectCta");
+    if (directCta) {
+        directCta.addEventListener("click", () => {
+            const bank = directCta.getAttribute("data-bank") || "unknown";
+            reachYmGoal("hero_3d_direct_cta", { bank });
+            reachYmGoal("bank_click_" + bank);
+        });
+    }
+
+    // 3. Пресеты калькулятора в 1 клик
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            reachYmGoal("calc_preset_click", { preset: btn.getAttribute("data-preset") || "custom" });
+        });
+    });
+
+    // 4. Главная и резервная CTA-кнопки калькулятора
+    const resCta = document.getElementById("resCta");
+    if (resCta) {
+        resCta.addEventListener("click", () => {
+            const bank = resCta.getAttribute("data-bank") || "unknown";
+            reachYmGoal("calc_primary_cta", { bank });
+            reachYmGoal("bank_click_" + bank);
+        });
+    }
+    const resReserveCta = document.getElementById("resReserveCta");
+    if (resReserveCta) {
+        resReserveCta.addEventListener("click", () => {
+            const bank = resReserveCta.getAttribute("data-bank") || "unknown";
+            reachYmGoal("calc_reserve_cta", { bank });
+            reachYmGoal("bank_click_" + bank);
+        });
+    }
+
+    // 5. Переключение сортировки рейтинга по калькулятору
+    const sortToggle = document.getElementById("sortByCalcBtn");
+    if (sortToggle) {
+        sortToggle.addEventListener("click", () => {
+            const mode = sortToggle.classList.contains("active") ? "calc_best" : "default_rating";
+            reachYmGoal("rating_sort_toggle", { mode });
+        });
+    }
+
+    // 6. Раскрытие подробностей банка (стрелочка в карточке)
+    document.querySelectorAll(".bank-more-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const card = btn.closest(".bank-card");
+            if (!card || !card.classList.contains("is-expanded")) return;
+            const bankEl = card.querySelector("[data-bank]");
+            const bank = bankEl ? bankEl.getAttribute("data-bank") : "unknown";
+            reachYmGoal("bank_drawer_open", { bank });
+        });
+    });
+
+    // 7. Делегированный трекинг всех партнёрских кликов [data-bank] (рейтинг, таблица, эквайринг, внутренние страницы)
+    document.addEventListener("click", (e) => {
+        const a = e.target.closest("a[data-bank]");
+        if (!a) return;
+        if (a.id === "cardDirectCta" || a.id === "resCta" || a.id === "resReserveCta") return;
+        const bank = a.getAttribute("data-bank") || "unknown";
+        const action = a.getAttribute("data-action") || "rko";
+        reachYmGoal("bank_card_cta", { bank, action });
+        reachYmGoal("bank_click_" + bank);
+    });
+
+    // 8. Отправка короткой формы консультации
+    const leadForm = document.getElementById("lead-form");
+    if (leadForm) {
+        leadForm.addEventListener("submit", () => {
+            reachYmGoal("lead_form_submit");
+        });
+    }
 }
