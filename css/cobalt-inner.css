@@ -290,3 +290,30 @@ body.cobalt-inner {
     .c3d-combo-box { padding: 20px 18px; }
     .c3d-combo-actions a { width: 100%; text-align: center; }
 }
+
+/* Единая кобальтовая полировка карточек, кнопок, таблиц и подвала для всех внутренних страниц */
+body.cobalt-inner .pseo-hero,
+body.cobalt-inner .pseo-section,
+body.cobalt-inner .article-container,
+body.cobalt-inner .about-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE5F2;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(13, 22, 40, 0.04);
+}
+body.cobalt-inner .btn-open-account,
+body.cobalt-inner .btn-primary {
+    background: #0F5BFF !important;
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+}
+body.cobalt-inner .btn-open-account:hover,
+body.cobalt-inner .btn-primary:hover {
+    background: #2563EB !important;
+}
+body.cobalt-inner .footer {
+    background: #0D1628 !important;
+    color: #94A3B8 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
