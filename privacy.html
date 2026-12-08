@@ -51,6 +51,7 @@
 }
     </script>
     <link rel="stylesheet" href="css/style.css?v=20261202">
+    <link rel="stylesheet" href="css/cobalt-inner.css?v=20261208a">
     <style>
         .page-card { max-width: 880px; margin: 36px auto; background: #fff; padding: 40px; border-radius: 16px; border: 1px solid #e0e6ed; }
         .page-card h1 { font-size: 29px; color: #121619; margin-bottom: 14px; }
@@ -66,25 +67,40 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
     <meta name="theme-color" content="#1062FE">
 </head>
-<body>
-    <header class="header">
-        <div class="container header-inner">
-            <a href="./" class="logo">
-                <span class="logo-badge">РКО 2026–2027</span>
-                <span class="logo-text">Навигатор Бизнеса</span>
+<body class="cobalt-inner">
+        <div class="c3d-nav-float">
+        <div class="c3d-nav-bar">
+            <a href="./" class="c3d-brand">
+                <span class="c3d-brand-mark">РН</span>
+                <span>РКО Навигатор</span>
             </a>
-            <nav aria-label="Основная навигация">
-                <ul class="nav-links">
-                    <li><a href="./#rating">Рейтинг банков</a></li>
-                    <li><a href="./#calculator">Калькулятор</a></li>
-                    <li><a href="rko/">Города РФ</a></li>
-                    <li><a href="marketpleysy/">Маркетплейсы</a></li>
-                    <li><a href="about.html">О проекте</a></li>
-                </ul>
-            </nav>
-            <a href="./#calculator" class="header-cta">Подобрать банк ⚡</a>
+            <ul class="c3d-nav-links">
+                <li><a href="./#calculator">Калькулятор</a></li>
+                <li><a href="./#rating">10 банков</a></li>
+                <li><a href="cards/">Карты</a></li>
+                <li><a href="osago/">ОСАГО</a></li>
+                <li><a href="rko/">Города РФ</a></li>
+                <li><a href="marketpleysy/">Маркетплейсы</a></li>
+            </ul>
+            <div class="c3d-nav-actions">
+                <a href="https://t.me/fin_konsult_2026" class="c3d-nav-tg link-tg-channel" target="_blank" rel="noopener">Telegram</a>
+                <a href="./#calculator" class="c3d-nav-cta">Посчитать</a>
+                <button type="button" class="c3d-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
-    </header>
+    </div>
+    <div class="c3d-mobile-drawer" id="mobileDrawer">
+        <a href="./#calculator">Калькулятор РКО <span>→</span></a>
+        <a href="./#rating">Рейтинг 10 банков <span>→</span></a>
+        <a href="cards/">Дебетовые и кредитные карты <span>→</span></a>
+        <a href="osago/">Расчёт е-ОСАГО (16+ СК) <span>→</span></a>
+        <a href="rko/">РКО по городам РФ <span>→</span></a>
+        <a href="marketpleysy/">Для маркетплейсов <span>→</span></a>
+        <a href="about.html">О проекте <span>→</span></a>
+        <a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram-канал <span>→</span></a>
+    </div>
     <main>
         <div class="container">
             <div class="page-card">
@@ -141,5 +157,6 @@
     </footer>
     <script src="js/config.js?v=20261202"></script>
     <script src="js/app.js?v=20261202"></script>
+    <script src="js/cobalt-3d.js?v=20261208a"></script>
 </body>
 </html>
