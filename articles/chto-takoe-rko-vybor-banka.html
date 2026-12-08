@@ -89,6 +89,7 @@
 }
     </script>
     <link rel="stylesheet" href="../css/style.css?v=20261202">
+    <link rel="stylesheet" href="../css/cobalt-inner.css?v=20261208a">
     <style>
         .article-container { max-width: 900px; margin: 36px auto; background: #ffffff; padding: 40px; border-radius: 16px; border: 1px solid #e0e6ed; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
         .article-content h1 { font-size: 31px; margin-bottom: 14px; line-height: 1.28; color: #121619; }
@@ -121,42 +122,57 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
     <meta name="theme-color" content="#1062FE">
 </head>
-<body>
-    <header class="header">
-        <div class="container header-inner">
-            <a href="../" class="logo">
-                <span class="logo-badge">РКО 2026–2027</span>
-                <span class="logo-text">Навигатор Бизнеса</span>
+<body class="cobalt-inner">
+    <div class="c3d-nav-float">
+        <div class="c3d-nav-bar">
+            <a href="../" class="c3d-brand">
+                <span class="c3d-brand-mark">РН</span>
+                <span>РКО Навигатор</span>
             </a>
-            <nav aria-label="Основная навигация">
-                <ul class="nav-links">
-                    <li><a href="../#rating">Рейтинг банков</a></li>
-                    <li><a href="../#calculator">Калькулятор</a></li>
-                    <li><a href="../rko/">Города РФ</a></li>
-                    <li><a href="../marketpleysy/">Маркетплейсы</a></li>
-                    <li><a href="../about.html">О проекте</a></li>
-                    <li><a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram 💬</a></li>
-                </ul>
-            </nav>
-            <a href="../#calculator" class="header-cta">Подобрать банк ⚡</a>
+            <ul class="c3d-nav-links">
+                <li><a href="../#calculator">Калькулятор</a></li>
+                <li><a href="../#rating">10 банков</a></li>
+                <li><a href="../cards/">Карты</a></li>
+                <li><a href="../osago/">ОСАГО</a></li>
+                <li><a href="../rko/">Города РФ</a></li>
+                <li><a href="../marketpleysy/">Маркетплейсы</a></li>
+            </ul>
+            <div class="c3d-nav-actions">
+                <a href="https://t.me/fin_konsult_2026" class="c3d-nav-tg link-tg-channel" target="_blank" rel="noopener">Telegram</a>
+                <a href="../#calculator" class="c3d-nav-cta">Посчитать</a>
+                <button type="button" class="c3d-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
-    </header>
+    </div>
+    <div class="c3d-mobile-drawer" id="mobileDrawer">
+        <a href="../#calculator">Калькулятор РКО <span>→</span></a>
+        <a href="../#rating">Рейтинг 10 банков <span>→</span></a>
+        <a href="../cards/">Дебетовые и кредитные карты <span>→</span></a>
+        <a href="../osago/">Расчёт е-ОСАГО (16+ СК) <span>→</span></a>
+        <a href="../rko/">РКО по городам РФ <span>→</span></a>
+        <a href="../marketpleysy/">Для маркетплейсов <span>→</span></a>
+        <a href="../tools/schet-pdf/">Генератор счёта PDF (0 ₽) <span>→</span></a>
+        <a href="../about.html">О проекте <span>→</span></a>
+        <a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram-канал <span>→</span></a>
+    </div>
     <main>
         <div class="container">
             <div class="article-container">
-                <a href="../" class="back-link">← Вернуться к рейтингу 9 банков</a>
+                <a href="../" class="back-link">← Вернуться к рейтингу 10 банков</a>
                 <article class="article-content">
                     <h1>Что такое РКО в банке простыми словами: документы, обязанности и как выбрать лучший счёт в 2026–2027 году</h1>
                     <div class="article-meta">
                         <span>Автор: <a href="../about.html">Ярослав Шевелёв</a> (редакция РКО Навигатор)</span>
                         <span>Обновлено: <time datetime="2026-12-02">2 декабря 2026</time></span>
-                        <span>Проверено по тарифам 9 банков РФ</span>
+                        <span>Проверено по тарифам 10 банков РФ</span>
                     </div>
                     <div class="lead-box"><strong>Короткий ответ:</strong> РКО (расчётно-кассовое обслуживание) — это специальный расчётный счёт для бизнеса (ИП и ООО) и набор банковских сервисов вокруг него: переводы контрагентам по безналу, приём оплат от клиентов и маркетплейсов, уплата налогов, эквайринг, бизнес-карта и онлайн-бухгалтерия. Для <strong>ООО расчётный счёт обязателен по закону</strong>; для <strong>ИП</strong> он де-факто необходим для работы с маркетплейсами, юрлицами и договоров свыше 100 000 ₽ наличными.</div>
 
 <h2>Почему нельзя вести бизнес на обычной личной карте физлица</h2>
 <p>Начинающие предприниматели часто спрашивают: «Я уже открыл ИП, зачем мне расчётный счёт, если клиенты могут переводить на мою обычную карту физлица?» Согласно Инструкции Банка России № 204-И (ранее № 153-И), текущие счета физических лиц (начинаются на <code>40817</code>) предназначены строго для личных нужд и <strong>не могут использоваться для предпринимательской деятельности</strong>. Для ИП и ООО открывается расчётный счёт с префиксом <code>40802</code> (ИП) или <code>40702</code> (ООО).</p>
-<p>Если принимать коммерческие оплаты от клиентов на личную карту, последствия наступают быстро: сначала банк блокирует карту и онлайн-банк по 115-ФЗ за регулярные переводы от разных физлиц, а затем налоговая доначисляет налоги со всех спорных поступлений вместе с пенями и штрафом 20%–40%. При этом базовое обслуживание расчётного счёта в 2026–2027 году стоит <strong>0 ₽ навсегда</strong> (в Озон Банке, Альфа-Банке, СберБизнесе, Уралсибе).</p>
+<p>Если принимать коммерческие оплаты от клиентов на личную карту, последствия наступают быстро: сначала банк блокирует карту и онлайн-банк по 115-ФЗ за регулярные переводы от разных физлиц, а затем налоговая доначисляет налоги со всех спорных поступлений вместе с пенями и штрафом 20%–40%. При этом базовое обслуживание расчётного счёта в 2026–2027 году стоит <strong>0 ₽ навсегда</strong> (в Озон Банке, Альфа-Банке, СберБизнесе, Уралсибе и WB Банке).</p>
 
 <h2>Что входит в пакет РКО: 7 базовых возможностей</h2>
 <ol>
@@ -215,7 +231,7 @@
 
 <h2>Алгоритм выбора идеального банка под ваш бизнес за 1 минуту</h2>
 <ul>
-    <li><strong>Селлеры WB / Ozon и e-commerce:</strong> <a href="../marketpleysy/ozon.html">Озон Банк</a> (0 ₽ навсегда + до 14,1% на остаток + бухгалтерия 0 ₽) в паре с ВТБ.</li>
+    <li><strong>Селлеры WB / Ozon и e-commerce:</strong> <a href="../marketpleysy/ozon.html">Озон Банк</a> (0 ₽ навсегда + доход на остаток + бухгалтерия 0 ₽) и <a href="../marketpleysy/wildberries.html">WB Банк</a> (0 ₽ «Бизнес Лайт», депозиты до 14,8%, АУСН 0 ₽, ВЭД с Китаем от 0,29% — кроме ИП на НПД) в паре с ВТБ.</li>
     <li><strong>ИП с регулярным выводом прибыли от 200 000 ₽/мес:</strong> <strong>ВТБ Бизнес</strong> (безлимит 0 ₽ на карту ВТБ) или <strong>Точка Банк</strong> (до 1 млн ₽/мес).</li>
     <li><strong>Розница, кофейни, салоны красоты (нужен терминал):</strong> <strong>Альфа-Банк</strong> (торговый эквайринг 1% + терминалы 0 ₽) или <strong>ПСБ</strong> (от 0,9%).</li>
     <li><strong>ООО и оптовики с частыми платежами поставщикам:</strong> <strong>Уралсиб</strong> (платёжки по 19 ₽) или <strong>УБРиР</strong> (3 мес. за 0 ₽ на «Взлетай»).</li>
@@ -296,16 +312,16 @@
                 </article>
                 <div class="cta-banner">
                     <h3>Рассчитайте самый выгодный банк под ваши обороты за 5 секунд</h3>
-                    <p style="color:#475569; margin-bottom:16px;">Подвигайте 3 ползунка в нашем калькуляторе — система честно посчитает все скрытые комиссии в 9 банках РФ и покажет максимальную экономию.</p>
+                    <p style="color:#475569; margin-bottom:16px;">Подвигайте 3 ползунка в нашем калькуляторе — система честно посчитает все скрытые комиссии в 10 банках РФ и покажет максимальную экономию.</p>
                     <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-                        <a href="../#calculator" class="btn-open-account">Открыть калькулятор 9 банков ⚡</a>
+                        <a href="../#calculator" class="btn-open-account">Открыть калькулятор 10 банков ⚡</a>
                         <a href="#" class="btn-details" data-bank="ozon" target="_blank" rel="sponsored nofollow">Счёт в Озон Банке (0 ₽) →</a>
                     </div>
                 </div>
                 <section class="related-box">
                     <h2>Читайте также по теме РКО и налогов</h2>
                     <div class="related-grid">
-                <a href="sravnenie-tarifov.html" class="related-pill">Сравнение тарифов 9 банков</a>
+                <a href="sravnenie-tarifov.html" class="related-pill">Сравнение тарифов 10 банков</a>
                 <a href="rko-ip.html" class="related-pill">Как открыть расчётный счёт для ИП</a>
                 <a href="rko-ooo.html" class="related-pill">Как выбрать счёт для ООО</a>
                 <a href="registraciya-ip-ooo.html" class="related-pill">Бесплатная регистрация ИП и ООО</a>
@@ -316,6 +332,35 @@
             </div>
         </div>
     </main>
+    
+    <div class="container" style="max-width: 920px; margin: 0 auto 32px; padding: 0 16px;">
+        <div class="c3d-steps-strip">
+            <div class="c3d-step-tile">
+                <div class="c3d-step-num">1</div>
+                <div><strong>Онлайн-заявка за 2 минуты</strong><p>Без визита в отделение — нужен только паспорт и ИНН.</p></div>
+            </div>
+            <div class="c3d-step-tile">
+                <div class="c3d-step-num">2</div>
+                <div><strong>Реквизиты за 15 минут</strong><p>Сразу можно выставлять счета клиентам и маркетплейсам.</p></div>
+            </div>
+            <div class="c3d-step-tile">
+                <div class="c3d-step-num">3</div>
+                <div><strong>Курьер или КЭП за 0 ₽</strong><p>Представитель банка привезёт документы и карту бесплатно.</p></div>
+            </div>
+        </div>
+        <div class="c3d-combo-box">
+            <span class="c3d-combo-eyebrow">Защита от 115-ФЗ · Связка 2 счетов за 0 ₽</span>
+            <h3>Откройте основной и бесплатный резервный счёт заранее</h3>
+            <p>Если основной банк запросит документы по 115-ФЗ, резервный счёт за 0 ₽/мес позволит не останавливать отгрузки и выплаты. Оба тарифа без абонентской платы.</p>
+            <div class="c3d-combo-actions">
+                <a href="#" class="c3d-btn-primary" data-bank="ozon" target="_blank" rel="noopener nofollow">Основной: Озон Банк (0 ₽) →</a>
+                <a href="#" class="c3d-btn-reserve" data-bank="vtb" target="_blank" rel="noopener nofollow">Резервный: ВТБ Бизнес (0 ₽) →</a>
+                <a href="../#calculator" class="c3d-btn-reserve">Подобрать в калькуляторе</a>
+            </div>
+            <p class="c3d-combo-hint">Нужны только паспорт и ИНН — реквизиты приходят за 15 минут.</p>
+        </div>
+    </div>
+
     <footer class="footer">
         <div class="container">
             <div class="footer-top">
@@ -344,7 +389,8 @@
             </div>
         </div>
     </footer>
-    <script src="../js/config.js?v=20261202"></script>
+    <script src="../js/config.js?v=20261209a"></script>
     <script src="../js/app.js?v=20261202"></script>
+    <script src="../js/cobalt-3d.js?v=20261206d"></script>
 </body>
 </html>

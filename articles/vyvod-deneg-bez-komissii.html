@@ -89,6 +89,7 @@
 }
     </script>
     <link rel="stylesheet" href="../css/style.css?v=20261202">
+    <link rel="stylesheet" href="../css/cobalt-inner.css?v=20261208a">
     <style>
         .article-container { max-width: 900px; margin: 36px auto; background: #ffffff; padding: 40px; border-radius: 16px; border: 1px solid #e0e6ed; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
         .article-content h1 { font-size: 31px; margin-bottom: 14px; line-height: 1.28; color: #121619; }
@@ -121,36 +122,51 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
     <meta name="theme-color" content="#1062FE">
 </head>
-<body>
-    <header class="header">
-        <div class="container header-inner">
-            <a href="../" class="logo">
-                <span class="logo-badge">РКО 2026–2027</span>
-                <span class="logo-text">Навигатор Бизнеса</span>
+<body class="cobalt-inner">
+    <div class="c3d-nav-float">
+        <div class="c3d-nav-bar">
+            <a href="../" class="c3d-brand">
+                <span class="c3d-brand-mark">РН</span>
+                <span>РКО Навигатор</span>
             </a>
-            <nav aria-label="Основная навигация">
-                <ul class="nav-links">
-                    <li><a href="../#rating">Рейтинг банков</a></li>
-                    <li><a href="../#calculator">Калькулятор</a></li>
-                    <li><a href="../rko/">Города РФ</a></li>
-                    <li><a href="../marketpleysy/">Маркетплейсы</a></li>
-                    <li><a href="../about.html">О проекте</a></li>
-                    <li><a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram 💬</a></li>
-                </ul>
-            </nav>
-            <a href="../#calculator" class="header-cta">Подобрать банк ⚡</a>
+            <ul class="c3d-nav-links">
+                <li><a href="../#calculator">Калькулятор</a></li>
+                <li><a href="../#rating">10 банков</a></li>
+                <li><a href="../cards/">Карты</a></li>
+                <li><a href="../osago/">ОСАГО</a></li>
+                <li><a href="../rko/">Города РФ</a></li>
+                <li><a href="../marketpleysy/">Маркетплейсы</a></li>
+            </ul>
+            <div class="c3d-nav-actions">
+                <a href="https://t.me/fin_konsult_2026" class="c3d-nav-tg link-tg-channel" target="_blank" rel="noopener">Telegram</a>
+                <a href="../#calculator" class="c3d-nav-cta">Посчитать</a>
+                <button type="button" class="c3d-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
-    </header>
+    </div>
+    <div class="c3d-mobile-drawer" id="mobileDrawer">
+        <a href="../#calculator">Калькулятор РКО <span>→</span></a>
+        <a href="../#rating">Рейтинг 10 банков <span>→</span></a>
+        <a href="../cards/">Дебетовые и кредитные карты <span>→</span></a>
+        <a href="../osago/">Расчёт е-ОСАГО (16+ СК) <span>→</span></a>
+        <a href="../rko/">РКО по городам РФ <span>→</span></a>
+        <a href="../marketpleysy/">Для маркетплейсов <span>→</span></a>
+        <a href="../tools/schet-pdf/">Генератор счёта PDF (0 ₽) <span>→</span></a>
+        <a href="../about.html">О проекте <span>→</span></a>
+        <a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram-канал <span>→</span></a>
+    </div>
     <main>
         <div class="container">
             <div class="article-container">
-                <a href="../" class="back-link">← Вернуться к рейтингу 9 банков</a>
+                <a href="../" class="back-link">← Вернуться к рейтингу 10 банков</a>
                 <article class="article-content">
                     <h1>Вывод денег с расчётного счёта ИП на личную карту без комиссии в 2026–2027 году</h1>
                     <div class="article-meta">
                         <span>Автор: <a href="../about.html">Ярослав Шевелёв</a> (редакция РКО Навигатор)</span>
                         <span>Обновлено: <time datetime="2026-12-02">2 декабря 2026</time></span>
-                        <span>Проверено по тарифам 9 банков РФ</span>
+                        <span>Проверено по тарифам 10 банков РФ</span>
                     </div>
                     <div class="lead-box"><strong>Короткий ответ:</strong> самая дорогая скрытая статья расходов на «бесплатном» РКО — комиссия за перевод прибыли ИП на личную карту (от 1% до 3% сверх бесплатного порога). В 2026–2027 году выводить деньги под <strong>0%</strong> выгоднее всего через <strong>ВТБ Бизнес</strong> (безлимит 0 ₽ на карту ВТБ), <strong>Точка Банк</strong> и <strong>ПСБ</strong> (до 1 млн ₽/мес), <strong>УБРиР</strong> (до 400 000 ₽/мес), <strong>СберБизнес</strong> (до 300 000 ₽/мес для бизнеса старше 30 дней) или оплачивать личные расходы напрямую бизнес-картой Озон Банка (до 3 млн ₽/мес).</div>
 
@@ -158,7 +174,7 @@
 <p>Предприниматели часто выбирают банк по баннеру «Обслуживание 0 ₽ навсегда», не заглядывая в раздел «Переводы физическим лицам». На стартовых тарифах большинства классических банков бесплатный лимит вывода себе составляет всего 100 000–150 000 ₽ в месяц. Как только оборот и чистая прибыль ИП растут до 400 000–600 000 ₽/мес, банк включает заградительную шкалу: 1,5% на сумму до 500 000 ₽, 2%–3% на сумму до 1 млн ₽ и до 5%–10% выше.</p>
 <p>Простой пример: если ИП выводит 500 000 ₽/мес при бесплатном пороге 100 000 ₽ и ставке 1,5% сверх лимита, потери составляют 6 000 ₽ каждый месяц или <strong>72 000 ₽ в год</strong> — при формально «бесплатном» обслуживании счёта.</p>
 
-<h2>Полная таблица лимитов вывода 0% по 9 банкам РФ</h2>
+<h2>Полная таблица лимитов вывода 0% по 10 банкам РФ</h2>
 <div class="table-responsive">
     <table class="styled-table">
         <thead>
@@ -223,6 +239,12 @@
                 <td>До 100 000 ₽/мес (на базовом 0 ₽)</td>
                 <td>Личная карта Альфа-Банка</td>
                 <td>На старших тарифах лимит расширяется. Топ для розницы: торговый эквайринг 1% + терминалы 0 ₽.</td>
+            </tr>
+            <tr>
+                <td><strong>WB Банк (Вайлдберриз Банк)</strong></td>
+                <td>По тарифу «Бизнес Лайт» + прямая выручка WB</td>
+                <td>Вывод выручки WB / переводы себе</td>
+                <td><strong>Строго для ИП/ООО, кроме ИП на НПД.</strong> 0 ₽ обслуживание, депозиты до 14,8%, АУСН и бухгалтерия 0 ₽, ВЭД с Китаем от 0,29%.</td>
             </tr>
         </tbody>
     </table>
@@ -309,7 +331,7 @@
     <li><strong>Не выводите 100% поступившей суммы в минуту зачисления:</strong> оставляйте на расчётном счёте резерв на налоги (6% на УСН «Доходы» или страховые взносы) и текущие расходы бизнеса.</li>
     <li><strong>Выводите прибыль системно — 2–4 раза в месяц:</strong> регулярные переводы в понятные даты (например, 10-го и 25-го числа или после еженедельной выплаты маркетплейса) выглядят для алгоритмов банка предсказуемо и прозрачно.</li>
     <li><strong>Переводите только на собственную карту, оформленную на ваше ФИО:</strong> если нужно помочь родственнику или оплатить личную покупку, сначала переведите чистую прибыль на свою личную карту, а уже с личной карты — дальше.</li>
-    <li><strong>Следите за сменой лимитов в тарифе:</strong> банки периодически пересматривают пороги бесплатных переводов. Раз в квартал проверяйте действующий тарифный сборник или сравнивайте условия в нашем калькуляторе 9 банков.</li>
+    <li><strong>Следите за сменой лимитов в тарифе:</strong> банки периодически пересматривают пороги бесплатных переводов. Раз в квартал проверяйте действующий тарифный сборник или сравнивайте условия в нашем калькуляторе 10 банков.</li>
     <li><strong>Учитывайте лимит «самому себе» по СБП между личными счетами (30 млн ₽/мес):</strong> он действует для переводов между счетами физлиц (<code>40817</code>), но <strong>не распространяется</strong> на переводы с расчётного счёта ИП (<code>40802</code>). Поэтому выгоднее сначала перевести деньги с РКО на личную карту того же банка под 0% (например, в ВТБ), а затем бесплатно перекинуть себе по СБП в любой другой банк!</li>
 </ol>
 
@@ -334,13 +356,42 @@
                 <a href="rko-ip.html" class="related-pill">РКО для ИП: полный гид 2026</a>
                 <a href="rko-marketplaces.html" class="related-pill">РКО для селлеров WB и Ozon</a>
                 <a href="alfa-vs-vtb.html" class="related-pill">Сравнение: Альфа-Банк vs ВТБ</a>
-                <a href="sravnenie-tarifov.html" class="related-pill">Сравнение тарифов 9 банков</a>
+                <a href="sravnenie-tarifov.html" class="related-pill">Сравнение тарифов 10 банков</a>
                 <a href="../marketpleysy/sellery-ot-3mln.html" class="related-pill">РКО для оборота от 3 млн ₽</a>
                     </div>
                 </section>
             </div>
         </div>
     </main>
+    
+    <div class="container" style="max-width: 920px; margin: 0 auto 32px; padding: 0 16px;">
+        <div class="c3d-steps-strip">
+            <div class="c3d-step-tile">
+                <div class="c3d-step-num">1</div>
+                <div><strong>Онлайн-заявка за 2 минуты</strong><p>Без визита в отделение — нужен только паспорт и ИНН.</p></div>
+            </div>
+            <div class="c3d-step-tile">
+                <div class="c3d-step-num">2</div>
+                <div><strong>Реквизиты за 15 минут</strong><p>Сразу можно выставлять счета клиентам и маркетплейсам.</p></div>
+            </div>
+            <div class="c3d-step-tile">
+                <div class="c3d-step-num">3</div>
+                <div><strong>Курьер или КЭП за 0 ₽</strong><p>Представитель банка привезёт документы и карту бесплатно.</p></div>
+            </div>
+        </div>
+        <div class="c3d-combo-box">
+            <span class="c3d-combo-eyebrow">Защита от 115-ФЗ · Связка 2 счетов за 0 ₽</span>
+            <h3>Откройте основной и бесплатный резервный счёт заранее</h3>
+            <p>Если основной банк запросит документы по 115-ФЗ, резервный счёт за 0 ₽/мес позволит не останавливать отгрузки и выплаты. Оба тарифа без абонентской платы.</p>
+            <div class="c3d-combo-actions">
+                <a href="#" class="c3d-btn-primary" data-bank="ozon" target="_blank" rel="noopener nofollow">Основной: Озон Банк (0 ₽) →</a>
+                <a href="#" class="c3d-btn-reserve" data-bank="vtb" target="_blank" rel="noopener nofollow">Резервный: ВТБ Бизнес (0 ₽) →</a>
+                <a href="../#calculator" class="c3d-btn-reserve">Подобрать в калькуляторе</a>
+            </div>
+            <p class="c3d-combo-hint">Нужны только паспорт и ИНН — реквизиты приходят за 15 минут.</p>
+        </div>
+    </div>
+
     <footer class="footer">
         <div class="container">
             <div class="footer-top">
@@ -369,7 +420,8 @@
             </div>
         </div>
     </footer>
-    <script src="../js/config.js?v=20261202"></script>
+    <script src="../js/config.js?v=20261209a"></script>
     <script src="../js/app.js?v=20261202"></script>
+    <script src="../js/cobalt-3d.js?v=20261206d"></script>
 </body>
 </html>
