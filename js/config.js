@@ -156,8 +156,8 @@ const RKO_CONFIG = {
             halva: { name: "Совкомбанк Карта рассрочки* «Халва»", type: "credit", url: "https://rko-group.ru/s/9NITLMOC" }
         },
         osago: {
-            pampaduWidgetUrl: "", // Вставьте URL JS-виджета ОСАГО из ЛК Pampadu
-            partnerUrl: "#lead-form" // Или прямую партнёрскую ссылку на расчёт ОСАГО
+            pampaduWidgetUrl: "",
+            partnerUrl: "https://b2c.pampadu.ru/index.html#a06097d4-df8d-426f-b831-19edfbbfc96e"
         }
     }
 };
