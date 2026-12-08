@@ -95,7 +95,7 @@
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "СберБизнес"
+          "name": "WB Банк (Вайлдберриз Банк)"
         },
         {
           "@type": "ListItem",
@@ -109,6 +109,7 @@
     </script>
 
     <link rel="stylesheet" href="../css/style.css?v=20261128b">
+    <link rel="stylesheet" href="../css/cobalt-inner.css?v=20261208a">
     <style>
         .pseo-wrap { max-width: 1080px; margin: 30px auto 60px; padding: 0 16px; }
         .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #697077; margin-bottom: 18px; align-items: center; }
@@ -160,26 +161,41 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
     <meta name="theme-color" content="#1062FE">
 </head>
-<body>
-    <header class="header">
-        <div class="container header-inner">
-            <a href="../" class="logo">
-                <span class="logo-badge">РКО 2026–2027</span>
-                <span class="logo-text">Навигатор Бизнеса</span>
+<body class="cobalt-inner">
+    <div class="c3d-nav-float">
+        <div class="c3d-nav-bar">
+            <a href="../" class="c3d-brand">
+                <span class="c3d-brand-mark">РН</span>
+                <span>РКО Навигатор</span>
             </a>
-            <nav aria-label="Основная навигация">
-                <ul class="nav-links">
-                    <li><a href="../#rating">Рейтинг банков</a></li>
-                    <li><a href="../#calculator">Калькулятор</a></li>
-                    <li><a href="../rko/">Города РФ</a></li>
-                    <li><a href="../marketpleysy/">Маркетплейсы</a></li>
-                    <li><a href="../about.html">О проекте</a></li>
-                    <li><a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram 💬</a></li>
-                </ul>
-            </nav>
-            <a href="../#calculator" class="header-cta">Подобрать банк ⚡</a>
+            <ul class="c3d-nav-links">
+                <li><a href="../#calculator">Калькулятор</a></li>
+                <li><a href="../#rating">10 банков</a></li>
+                <li><a href="../cards/">Карты</a></li>
+                <li><a href="../osago/">ОСАГО</a></li>
+                <li><a href="../rko/">Города РФ</a></li>
+                <li><a href="../marketpleysy/">Маркетплейсы</a></li>
+            </ul>
+            <div class="c3d-nav-actions">
+                <a href="https://t.me/fin_konsult_2026" class="c3d-nav-tg link-tg-channel" target="_blank" rel="noopener">Telegram</a>
+                <a href="../#calculator" class="c3d-nav-cta">Посчитать</a>
+                <button type="button" class="c3d-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
-    </header>
+    </div>
+    <div class="c3d-mobile-drawer" id="mobileDrawer">
+        <a href="../#calculator">Калькулятор РКО <span>→</span></a>
+        <a href="../#rating">Рейтинг 10 банков <span>→</span></a>
+        <a href="../cards/">Дебетовые и кредитные карты <span>→</span></a>
+        <a href="../osago/">Расчёт е-ОСАГО (16+ СК) <span>→</span></a>
+        <a href="../rko/">РКО по городам РФ <span>→</span></a>
+        <a href="../marketpleysy/">Для маркетплейсов <span>→</span></a>
+        <a href="../tools/schet-pdf/">Генератор счёта PDF (0 ₽) <span>→</span></a>
+        <a href="../about.html">О проекте <span>→</span></a>
+        <a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram-канал <span>→</span></a>
+    </div>
     <main class="pseo-wrap">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
             <a href="../">Главная — Рейтинг РКО</a> <span>›</span>
@@ -262,12 +278,12 @@
                             <td><a href="#" class="btn-table-cta" data-bank="vtb" target="_blank" rel="sponsored nofollow">Открыть →</a></td>
                         </tr>
                         <tr>
-                            <td><strong>4. СберБизнес</strong><br><span style="font-size:12px;color:#64748b;">Для бизнеса старше 30 дней: расчеты с 60% контрагентов РФ, широкая сеть банкоматов</span></td>
-                            <td>0 ₽ навсегда</td>
-                            <td><strong>до 300 000 ₽/мес на карту Сбера</strong></td>
-                            <td>0 ₽ внутри Сбера</td>
-                            <td>от 1,0%</td>
-                            <td><a href="#" class="btn-table-cta" data-bank="sber" target="_blank" rel="sponsored nofollow">Открыть →</a></td>
+                            <td><strong>4. WB Банк (Вайлдберриз Банк)</strong><br><span style="font-size:12px;color:#64748b;">АУСН и онлайн-бухгалтерия 0 ₽, ВЭД с Китаем (юани от 0,3%, ВК 0,15%), кредитование селлеров WB (кроме ИП на НПД)</span></td>
+                            <td>0 ₽ навсегда («Бизнес Лайт»)</td>
+                            <td><strong>до 350 000 ₽/мес 0% (до 3 млн на Про)</strong></td>
+                            <td>5 шт. 0 ₽, далее 75 ₽ / ВЭД от 0,29%</td>
+                            <td>Депозиты до 14,8%</td>
+                            <td><a href="#" class="btn-table-cta" data-bank="wb" target="_blank" rel="sponsored nofollow">Открыть →</a></td>
                         </tr>
                         <tr>
                             <td><strong>5. Точка Банк</strong><br><span style="font-size:12px;color:#64748b;">Сильнейший комплаенс-помощник по 115-ФЗ, встроенный учет для селлеров</span></td>
@@ -344,6 +360,36 @@
         </section>
     </main>
 
+    <section style="padding: 4px 0 8px;">
+        <div class="pseo-wrap" style="margin: 0 auto;">
+            <div class="c3d-steps-strip">
+                <div class="c3d-step-tile">
+                    <div class="c3d-step-num">1</div>
+                    <div><strong>Онлайн-заявка за 2 минуты</strong><p>Без визита в отделение и звонков навязывания — нужен только паспорт и ИНН.</p></div>
+                </div>
+                <div class="c3d-step-tile">
+                    <div class="c3d-step-num">2</div>
+                    <div><strong>Реквизиты счёта за 15 минут</strong><p>Сразу можно выставлять счета клиентам и привязывать расчётный счёт к маркетплейсам.</p></div>
+                </div>
+                <div class="c3d-step-tile">
+                    <div class="c3d-step-num">3</div>
+                    <div><strong>Курьер или КЭП за 0 ₽</strong><p>Представитель банка привезёт документы и карту в удобное место бесплатно.</p></div>
+                </div>
+            </div>
+            <div class="c3d-combo-box">
+                <span class="c3d-combo-eyebrow">Защита от 115-ФЗ · Связка 2 счетов за 0 ₽</span>
+                <h3>Откройте основной и бесплатный резервный счёт заранее</h3>
+                <p>Если основной банк запросит документы по 115-ФЗ, резервный счёт за 0 ₽/мес позволит не останавливать отгрузки и выплаты. Оба тарифа без абонентской платы.</p>
+                <div class="c3d-combo-actions">
+                    <a href="#" class="c3d-btn-primary" data-bank="ozon" target="_blank" rel="noopener nofollow">Основной: Озон Банк (0 ₽) →</a>
+                    <a href="#" class="c3d-btn-reserve" data-bank="vtb" target="_blank" rel="noopener nofollow">Резервный: ВТБ Бизнес (0 ₽) →</a>
+                    <a href="../#calculator" class="c3d-btn-reserve">Подобрать связку в калькуляторе</a>
+                </div>
+                <p class="c3d-combo-hint">Нужны только паспорт и ИНН — реквизиты приходят за 15 минут.</p>
+            </div>
+        </div>
+    </section>
+
     <section class="tg-channel-section" style="padding: 10px 0 40px;">
         <div class="pseo-wrap" style="margin: 0 auto;">
             <div class="tg-banner-card">
@@ -403,7 +449,8 @@
             </div>
         </div>
     </footer>
-    <script src="../js/config.js?v=20261202"></script>
-    <script src="../js/app.js?v=20261202"></script>
+    <script src="../js/config.js?v=20261209a"></script>
+    <script src="../js/app.js?v=20261206d"></script>
+    <script src="../js/cobalt-3d.js?v=20261206d"></script>
 </body>
 </html>
