@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор налогов ИП 2026–2027: УСН 6%, УСН 15%, АУСН, Патент и НДС 5%/7%</title>
+    <meta name="description" content="Бесплатный онлайн-калькулятор налогов ИП на 2026–2027 год: точное сравнение УСН 6%, УСН 15%, АУСН 8%/20% и Патента (ПСН) с учётом фиксированных взносов, 1% свыше 300 000 ₽ и НДС 5% / 7%.">
+    <link rel="canonical" href="https://rkonavigator.ru/tools/nalogi-ip/">
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+        ym(114728691, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114728691" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Калькулятор налогов ИП 2026–2027 — РКО Навигатор",
+          "url": "https://rkonavigator.ru/tools/nalogi-ip/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Когда АУСН 8% выгоднее классической УСН 6% в 2026–2027 году?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "АУСН 8% освобождает ИП от фиксированных страховых взносов и 1% свыше 300 000 ₽, а также от обязанности платить НДС в пределах лимита АУСН до 60 млн ₽. Поэтому АУСН часто оказывается выгоднее УСН 6% на малых оборотах (до 3 млн ₽) или при попадании под НДС 5% на обычной УСН."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли уменьшить УСН 6% на все страховые взносы ИП?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "ИП без сотрудников вправе уменьшить налог УСН «Доходы» (и стоимость патента) до 100% на сумму фиксированных взносов и 1% свыше 300 000 ₽. Если у ИП есть наёмные сотрудники, максимальное уменьшение составляет 50% от суммы налога."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как в 2026–2027 году считается НДС 5% и 7% на УСН?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Спецставки НДС 5% и 7% на УСН применяются ко всей выручке без права на входной вычет НДС, но дают существенную экономию по сравнению с общей ставкой 20% для бизнеса с высокой маржинальностью или без входящего НДС."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="stylesheet" href="../../css/style.css?v=20261202">
+    <link rel="stylesheet" href="../../css/cobalt-inner.css?v=20261208a">
+    <style>
+        .tax-wrap { max-width: 1180px; margin: 20px auto 64px; padding: 0 16px; }
+        .tax-hero { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 26px 28px; margin-bottom: 20px; box-shadow: 0 12px 30px rgba(13,22,40,0.04); }
+        .tax-badge { display: inline-block; background: #EFF6FF; color: #0F5BFF; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
+        .tax-hero h1 { font-size: 27px; color: #0D1628; margin: 0 0 10px; line-height: 1.22; }
+        .tax-hero p { font-size: 15px; color: #334155; line-height: 1.58; margin: 0; max-width: 820px; }
+
+        .tax-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 20px; align-items: start; }
+        .tax-card { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 22px 24px; box-shadow: 0 12px 30px rgba(13,22,40,0.04); min-width: 0; }
+        .sec-lbl { font-size: 15px; font-weight: 800; color: #0D1628; margin: 16px 0 10px; padding-bottom: 6px; border-bottom: 1.5px solid #EFF6FF; }
+        .sec-lbl:first-child { margin-top: 0; }
+
+        .presets-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .preset-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #1E293B; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 160ms ease; }
+        .preset-btn:hover, .preset-btn.active { border-color: #0F5BFF; background: #EFF6FF; color: #0F5BFF; }
+
+        .t-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; min-width: 0; }
+        .t-field-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+        .t-field label { font-size: 12.5px; font-weight: 700; color: #475569; }
+        .t-field .t-val { font-size: 13.5px; font-weight: 800; color: #0F5BFF; }
+        .t-field input[type="number"], .t-field select {
+            width: 100%; max-width: 100%; box-sizing: border-box;
+            padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 10px;
+            font-size: 15px; color: #0D1628; background: #F8FAFC;
+        }
+        .t-field input[type="number"]:focus, .t-field select:focus { outline: none; border-color: #0F5BFF; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(15,91,255,0.12); }
+        .t-field input[type="range"] { width: 100%; accent-color: #0F5BFF; cursor: pointer; }
+        .t-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        .toggle-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border: 1px solid #E2E8F0; border-radius: 12px; background: #F8FAFC; margin-bottom: 10px; }
+        .toggle-box label { font-size: 13.5px; font-weight: 700; color: #0D1628; cursor: pointer; flex: 1; }
+        .toggle-box input[type="checkbox"] { width: 18px; height: 18px; accent-color: #0F5BFF; cursor: pointer; }
+
+        .winner-banner { background: linear-gradient(135deg, #0D1628 0%, #152950 100%); color: #FFFFFF; border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; }
+        .winner-eyebrow { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #93C5FD; margin-bottom: 6px; }
+        .winner-banner h2 { font-size: 22px; margin: 0 0 6px; color: #FFFFFF; line-height: 1.25; }
+        .winner-banner p { font-size: 14px; color: #CBD5E1; margin: 0; line-height: 1.5; }
+        .winner-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+        .w-stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px; }
+        .w-stat span { display: block; font-size: 11.5px; color: #93C5FD; }
+        .w-stat strong { display: block; font-size: 18px; color: #FFFFFF; margin-top: 2px; }
+
+        .regimes-list { display: flex; flex-direction: column; gap: 10px; }
+        .regime-item { border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 16px; background: #FFFFFF; transition: 160ms ease; }
+        .regime-item.best { border-color: #0F5BFF; background: #F8FAFF; box-shadow: 0 8px 22px rgba(15,91,255,0.10); }
+        .regime-item.disabled-reg { opacity: 0.62; background: #F8FAFC; }
+        .reg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .reg-name { font-size: 15.5px; font-weight: 800; color: #0D1628; display: flex; align-items: center; gap: 8px; }
+        .reg-tag { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #0F5BFF; color: #FFFFFF; }
+        .reg-tag.warn { background: #FEF3C7; color: #92400E; }
+        .reg-total { font-size: 18px; font-weight: 800; color: #0D1628; white-space: nowrap; }
+        .reg-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 6px; font-size: 12.5px; color: #475569; }
+        .reg-bar-bg { height: 7px; border-radius: 999px; background: #E2E8F0; margin-top: 9px; overflow: hidden; }
+        .reg-bar-fill { height: 100%; border-radius: 999px; background: #94A3B8; transition: width 240ms ease; }
+        .regime-item.best .reg-bar-fill { background: linear-gradient(90deg, #0F5BFF, #38BDF8); }
+
+        .bank-recs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+        .b-rec { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+        .b-rec strong { font-size: 15px; color: #FFFFFF; }
+        .b-rec span { font-size: 12.5px; color: #CBD5E1; line-height: 1.45; }
+        .b-rec a { display: inline-flex; justify-content: center; padding: 9px 12px; border-radius: 10px; background: #FFFFFF; color: #0D1628; font-size: 13px; font-weight: 800; text-decoration: none; }
+        .b-rec a:hover { background: #DBEAFE; color: #0F5BFF; }
+
+        .seo-section { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 24px 26px; margin-top: 22px; }
+        .seo-section h2 { font-size: 20px; color: #0D1628; margin: 0 0 10px; }
+        .seo-section p, .seo-section li { font-size: 14.5px; color: #334155; line-height: 1.65; }
+
+        @media (max-width: 960px) {
+            .tax-grid { grid-template-columns: 1fr; }
+            .bank-recs { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .tax-wrap { padding: 0 12px; }
+            .tax-hero { padding: 18px 16px; }
+            .tax-hero h1 { font-size: 21px; }
+            .tax-card { padding: 16px 14px; }
+            .t-2col, .winner-nums { grid-template-columns: 1fr; }
+            .t-field input[type="number"], .t-field select { font-size: 16px; }
+            .seo-section { padding: 18px 16px; }
+        }
+    </style>
+</head>
+<body class="cobalt-inner">
+    <div class="c3d-nav-float">
+        <div class="c3d-nav-bar">
+            <a href="../../" class="c3d-brand"><span class="c3d-brand-mark">РН</span><span>РКО Навигатор</span></a>
+            <ul class="c3d-nav-links">
+                <li><a href="../../#calculator">Калькулятор</a></li>
+                <li><a href="../../#rating">10 банков</a></li>
+                <li><a href="../../cards/">Карты</a></li>
+                <li><a href="../../osago/">ОСАГО</a></li>
+                <li><a href="../../rko/">Города РФ</a></li>
+                <li><a href="../../marketpleysy/">Маркетплейсы</a></li>
+                <li><a href="../schet-pdf/">Счёт PDF</a></li>
+            </ul>
+            <div class="c3d-nav-actions">
+                <a href="https://t.me/fin_konsult_2026" class="c3d-nav-tg link-tg-channel" target="_blank" rel="noopener">Telegram</a>
+                <a href="../../#calculator" class="c3d-nav-cta">Посчитать</a>
+                <button type="button" class="c3d-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </div>
+    <div class="c3d-mobile-drawer" id="mobileDrawer">
+        <a href="../../#calculator">Калькулятор РКО <span>→</span></a>
+        <a href="../../#rating">Рейтинг 10 банков <span>→</span></a>
+        <a href="../../cards/">Дебетовые и кредитные карты <span>→</span></a>
+        <a href="../../osago/">Расчёт е-ОСАГО (16+ СК) <span>→</span></a>
+        <a href="../../rko/">РКО по городам РФ <span>→</span></a>
+        <a href="../../marketpleysy/">Для маркетплейсов <span>→</span></a>
+        <a href="../">Все инструменты ИП <span>→</span></a>
+        <a href="../schet-pdf/">Генератор счёта PDF (0 ₽) <span>→</span></a>
+        <a href="../../about.html">О проекте <span>→</span></a>
+        <a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram-канал <span>→</span></a>
+    </div>
+
+    <div class="tax-wrap">
+        <div class="tax-hero">
+            <span class="tax-badge">Налоговая реформа 2026–2027 · УСН · АУСН · ПСН · НДС 5%/7%</span>
+            <h1>Калькулятор налогов ИП на 2026–2027 год</h1>
+            <p>Введите годовую выручку и долю подтверждённых расходов. Калькулятор мгновенно сравнит <strong>УСН 6%</strong>, <strong>УСН 15%</strong>, <strong>АУСН 8% / 20%</strong> и <strong>Патент</strong> с учётом фиксированных взносов, 1% свыше 300 000 ₽ и новых правил НДС 5% / 7%.</p>
+        </div>
+
+        <div class="tax-grid">
+            <!-- ВВОД -->
+            <div class="tax-card">
+                <div class="sec-lbl">Быстрые сценарии</div>
+                <div class="presets-row">
+                    <button type="button" class="preset-btn active" data-rev="4800000" data-exp="15" data-vat="0" data-pat="72000">Услуги / IT (4,8 млн ₽)</button>
+                    <button type="button" class="preset-btn" data-rev="18000000" data-exp="68" data-vat="0" data-pat="96000">Селлер WB/Ozon (18 млн ₽)</button>
+                    <button type="button" class="preset-btn" data-rev="28000000" data-exp="55" data-vat="5" data-pat="120000">УСН + НДС 5% (28 млн ₽)</button>
+                    <button type="button" class="preset-btn" data-rev="45000000" data-exp="72" data-vat="5" data-pat="0">Опт / Торговля (45 млн ₽)</button>
+                </div>
+
+                <div class="sec-lbl">1. Выручка и расходы за год</div>
+                <div class="t-field">
+                    <div class="t-field-row">
+                        <label for="revInput">Годовой доход (выручка), ₽</label>
+                        <span class="t-val" id="revLabel">4 800 000 ₽</span>
+                    </div>
+                    <input type="number" id="revInput" value="4800000" min="100000" max="450000000" step="100000" inputmode="numeric">
+                    <input type="range" id="revRange" min="500000" max="80000000" step="500000" value="4800000">
+                </div>
+
+                <div class="t-field">
+                    <div class="t-field-row">
+                        <label for="expInput">Подтверждённые расходы, % от выручки</label>
+                        <span class="t-val" id="expLabel">15% (720 000 ₽)</span>
+                    </div>
+                    <input type="range" id="expRange" min="0" max="90" step="1" value="15">
+                </div>
+
+                <div class="sec-lbl">2. Ставки и параметры ИП (2026–2027)</div>
+                <div class="t-2col">
+                    <div class="t-field">
+                        <label for="usnVat">НДС на классической УСН</label>
+                        <select id="usnVat">
+                            <option value="0" selected>Без НДС (ниже лимита)</option>
+                            <option value="5">НДС 5% (спецставка УСН)</option>
+                            <option value="7">НДС 7% (спецставка УСН)</option>
+                        </select>
+                    </div>
+                    <div class="t-field">
+                        <label for="patCost">Стоимость патента / год, ₽ (0 — нет ПСН)</label>
+                        <input type="number" id="patCost" value="72000" min="0" max="2000000" step="5000" inputmode="numeric">
+                    </div>
+                </div>
+
+                <div class="t-2col">
+                    <div class="t-field">
+                        <label for="usn6Rate">Региональная УСН «Доходы», %</label>
+                        <input type="number" id="usn6Rate" value="6" min="1" max="6" step="0.5">
+                    </div>
+                    <div class="t-field">
+                        <label for="usn15Rate">Региональная УСН «Д-Р», %</label>
+                        <input type="number" id="usn15Rate" value="15" min="5" max="15" step="0.5">
+                    </div>
+                </div>
+
+                <div class="toggle-box">
+                    <label for="hasStaff">У ИП есть наёмные сотрудники (лимит вычета взносов 50%)</label>
+                    <input type="checkbox" id="hasStaff">
+                </div>
+                <div class="t-field" style="margin-bottom:0;">
+                    <label for="fixedContrib">Фиксированные взносы ИП (2026 — 57 390 ₽)</label>
+                    <input type="number" id="fixedContrib" value="57390" min="0" max="150000" step="100" inputmode="numeric">
+                </div>
+            </div>
+
+            <!-- РЕЗУЛЬТАТ -->
+            <div class="tax-card">
+                <div class="winner-banner">
+                    <span class="winner-eyebrow">Самый выгодный режим по вашим цифрам</span>
+                    <h2 id="winTitle">Патент (ПСН)</h2>
+                    <p id="winDesc">Экономия против самого дорогого режима составит 0 ₽ в год.</p>
+                    <div class="winner-nums">
+                        <div class="w-stat"><span>Итого налогов + взносов / год</span><strong id="winTotal">0 ₽</strong></div>
+                        <div class="w-stat"><span>Эффективная ставка от выручки</span><strong id="winRate">0%</strong></div>
+                    </div>
+                </div>
+
+                <div class="regimes-list" id="regimesList"></div>
+            </div>
+        </div>
+
+        <!-- НАТИВНЫЙ БЛОК БАНКОВ С БЕСПЛАТНОЙ БУХГАЛТЕРИЕЙ И АУСН -->
+        <div class="c3d-combo-box" style="margin-top:20px;">
+            <span class="c3d-combo-eyebrow">Автоматический расчёт налогов за 0 ₽</span>
+            <h3>Банки с бесплатной онлайн-бухгалтерией УСН и подключением АУСН</h3>
+            <p>Чтобы не переплачивать за бухгалтера и не ошибиться в расчёте НДС 5%/7% и взносов 1%, подключите счёт в уполномоченном банке с автоматическим учётом налогов.</p>
+            <div class="bank-recs">
+                <div class="b-rec">
+                    <div>
+                        <strong>Озон Банк (Ozon Бизнес)</strong>
+                        <span>0 ₽ обслуживание навсегда + бесплатная онлайн-бухгалтерия и АУСН, доход до 13% на остаток.</span>
+                    </div>
+                    <a href="#" data-bank="ozon" target="_blank" rel="noopener nofollow">Открыть счёт 0 ₽ →</a>
+                </div>
+                <div class="b-rec">
+                    <div>
+                        <strong>WB Банк (Вайлдберриз)</strong>
+                        <span>0 ₽ «Бизнес Лайт», бесплатная бухгалтерия и АУСН, депозиты до 14,8% (кроме ИП на НПД).</span>
+                    </div>
+                    <a href="#" data-bank="wb" target="_blank" rel="noopener nofollow">Открыть в WB Банке →</a>
+                </div>
+                <div class="b-rec">
+                    <div>
+                        <strong>Точка Банк</strong>
+                        <span>Встроенная онлайн-бухгалтерия УСН 0 ₽, комплаенс 115-ФЗ, скидка 80% на 3 мес. и АУСН.</span>
+                    </div>
+                    <a href="#" data-bank="tochka" target="_blank" rel="noopener nofollow">Открыть в Точке →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="seo-section">
+            <h2>Как работает расчёт налогов ИП в 2026–2027 году</h2>
+            <ul>
+                <li><strong>УСН «Доходы» (6%):</strong> налог уменьшается на фиксированные взносы ИП (57 390 ₽ в 2026 году) и 1% с доходов свыше 300 000 ₽ (максимум 321 818 ₽). Без сотрудников — до 100%, с сотрудниками — до 50%. При превышении лимита доходов добавляется НДС 5% или 7%.</li>
+                <li><strong>УСН «Доходы минус расходы» (15%):</strong> налог считается с прибыли (доходы − расходы − взносы), но не может быть меньше минимального налога 1% от всей выручки. Становится выгоднее УСН 6% обычно при доле подтверждённых расходов выше 60–65%.</li>
+                <li><strong>АУСН 8% (Доходы) и АУСН 20% (Д−Р, мин. 3%):</strong> предприниматель полностью освобождён от фиксированных страховых взносов и 1% свыше 300 000 ₽, не сдаёт декларации и не платит НДС в пределах лимита 60 млн ₽/год (доступно при доходе до 60 млн ₽ и до 5 сотрудников через уполномоченный банк).</li>
+                <li><strong>Патент (ПСН):</strong> фиксированная стоимость патента (уменьшается на страховые взносы на 100% без сотрудников или до 50% с сотрудниками). Обратите внимание: региональные и годовые лимиты ПСН зависят от вида деятельности и региона.</li>
+            </ul>
+            <p style="margin-top:10px;">Полезные инструменты рядом: <a href="../schet-pdf/" style="color:#0F5BFF;font-weight:700;">Генератор счёта PDF (с НДС 5%/7%)</a> · <a href="../akt-pdf/" style="color:#0F5BFF;font-weight:700;">Генератор Акта PDF</a> · <a href="../naznachenie-115fz/" style="color:#0F5BFF;font-weight:700;">Назначение платежа по 115-ФЗ</a> · <a href="../../articles/ausn-2026-2027-spisok-bankov.html" style="color:#0F5BFF;font-weight:700;">Разбор АУСН 2026–2027</a>.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p style="text-align:center;color:#94A3B8;">РКО Навигатор 2026–2027 · <a href="../../" style="color:#60A5FA;">Главная</a> · <a href="../" style="color:#60A5FA;">Инструменты</a> · <a href="../../cards/" style="color:#60A5FA;">Карты</a> · <a href="../../osago/" style="color:#60A5FA;">ОСАГО</a></p>
+        </div>
+    </footer>
+
+    <script src="../../js/config.js?v=20261209a"></script>
+    <script src="../../js/app.js?v=20261207b"></script>
+    <script src="../../js/cobalt-3d.js?v=20261208a"></script>
+    <script>
+    (function () {
+        const CAP_1PCT = 321818;
+        const AUSN_LIMIT = 60000000;
+
+        function fmt(n) {
+            return Math.round(n).toLocaleString("ru-RU") + " ₽";
+        }
+
+        function calc() {
+            const rev = Math.max(0, Number(document.getElementById("revInput").value) || 0);
+            const expPct = Number(document.getElementById("expRange").value) || 0;
+            const exp = rev * expPct / 100;
+            const vatRate = Number(document.getElementById("usnVat").value) || 0;
+            const patCost = Math.max(0, Number(document.getElementById("patCost").value) || 0);
+            const r6 = Math.max(1, Number(document.getElementById("usn6Rate").value) || 6) / 100;
+            const r15 = Math.max(5, Number(document.getElementById("usn15Rate").value) || 15) / 100;
+            const hasStaff = document.getElementById("hasStaff").checked;
+            const fixed = Math.max(0, Number(document.getElementById("fixedContrib").value) || 0);
+
+            document.getElementById("revLabel").textContent = fmt(rev);
+            document.getElementById("expLabel").textContent = `${expPct}% (${fmt(exp)})`;
+
+            const extra1PctBase6 = Math.min(CAP_1PCT, Math.max(0, rev - 300000) * 0.01);
+            const contrib6 = fixed + extra1PctBase6;
+
+            // 1. УСН Доходы (6%)
+            const usn6Raw = rev * r6;
+            const maxRed6 = hasStaff ? usn6Raw * 0.5 : usn6Raw;
+            const usn6Net = Math.max(0, usn6Raw - Math.min(contrib6, maxRed6));
+            const vatSum = rev * (vatRate / 100);
+            const totalUsn6 = usn6Net + contrib6 + vatSum;
+
+            // 2. УСН Доходы - Расходы (15%)
+            const profitBeforeContrib = Math.max(0, rev - exp);
+            const extra1PctBase15 = Math.min(CAP_1PCT, Math.max(0, profitBeforeContrib - 300000) * 0.01);
+            const contrib15 = fixed + extra1PctBase15;
+            const taxBase15 = Math.max(0, rev - exp - contrib15);
+            const usn15Tax = Math.max(rev * 0.01, taxBase15 * r15);
+            const totalUsn15 = usn15Tax + contrib15 + vatSum;
+
+            // 3. АУСН Доходы (8%) — без взносов и без НДС до 60 млн
+            const ausnOk = rev <= AUSN_LIMIT;
+            const totalAusn8 = rev * 0.08;
+
+            // 4. АУСН Доходы - Расходы (20%, мин. 3%) — без взносов и без НДС до 60 млн
+            const totalAusn20 = Math.max(rev * 0.03, Math.max(0, rev - exp) * 0.20);
+
+            const results = [
+                {
+                    id: "usn6",
+                    name: `УСН «Доходы» (${(r6*100).toFixed(1).replace('.0','')}%)${vatRate ? ` + НДС ${vatRate}%` : ""}`,
+                    total: totalUsn6,
+                    ok: true,
+                    note: `Налог: ${fmt(usn6Net)} · Взносы: ${fmt(contrib6)}` + (vatRate ? ` · НДС ${vatRate}%: ${fmt(vatSum)}` : "")
+                },
+                {
+                    id: "usn15",
+                    name: `УСН «Доходы − Расходы» (${(r15*100).toFixed(1).replace('.0','')}%)${vatRate ? ` + НДС ${vatRate}%` : ""}`,
+                    total: totalUsn15,
+                    ok: true,
+                    note: `Налог (мин. 1%): ${fmt(usn15Tax)} · Взносы: ${fmt(contrib15)}` + (vatRate ? ` · НДС ${vatRate}%: ${fmt(vatSum)}` : "")
+                },
+                {
+                    id: "ausn8",
+                    name: "АУСН «Доходы» (8%)",
+                    total: totalAusn8,
+                    ok: ausnOk,
+                    warn: ausnOk ? "Взносы 0 ₽ · Деклараций нет · Без НДС" : "Лимит АУСН превышен (> 60 млн ₽/год)",
+                    note: `Налог 8%: ${fmt(totalAusn8)} · Фиксированные взносы ИП: 0 ₽`
+                },
+                {
+                    id: "ausn20",
+                    name: "АУСН «Доходы − Расходы» (20%, мин. 3%)",
+                    total: totalAusn20,
+                    ok: ausnOk,
+                    warn: ausnOk ? "Взносы 0 ₽ · Без НДС до 60 млн ₽" : "Лимит АУСН превышен (> 60 млн ₽/год)",
+                    note: `Налог (мин. 3%): ${fmt(totalAusn20)} · Фиксированные взносы ИП: 0 ₽`
+                }
+            ];
+
+            if (patCost > 0) {
+                const maxRedPat = hasStaff ? patCost * 0.5 : patCost;
+                const patNet = Math.max(0, patCost - Math.min(contrib6, maxRedPat));
+                const totalPat = patNet + contrib6;
+                results.push({
+                    id: "psn",
+                    name: "Патент (ПСН)",
+                    total: totalPat,
+                    ok: rev <= 20000000,
+                    warn: rev <= 20000000 ? "Уменьшен на страховые взносы" : "Проверьте годовой лимит ПСН для вашего дохода",
+                    note: `Патент после вычета: ${fmt(patNet)} · Взносы: ${fmt(contrib6)}`
+                });
+            }
+
+            const eligible = results.filter(r => r.ok);
+            eligible.sort((a, b) => a.total - b.total);
+            const best = eligible[0] || results[0];
+            const worst = eligible[eligible.length - 1] || results[results.length - 1];
+            const maxVal = Math.max(...results.map(r => r.total), 1);
+
+            document.getElementById("winTitle").textContent = best.name;
+            const effRate = rev > 0 ? ((best.total / rev) * 100).toFixed(2) : "0.00";
+            document.getElementById("winTotal").textContent = fmt(best.total);
+            document.getElementById("winRate").textContent = `${effRate}%`;
+            const save = Math.max(0, worst.total - best.total);
+            document.getElementById("winDesc").textContent = save > 0
+                ? `Выгода до ${fmt(save)} в год по сравнению с режимом «${worst.name}».`
+                : `Минимальная налоговая нагрузка при ваших параметрах.`;
+
+            const sortedAll = [...results].sort((a, b) => (a.ok === b.ok ? a.total - b.total : (a.ok ? -1 : 1)));
+            document.getElementById("regimesList").innerHTML = sortedAll.map(r => {
+                const isBest = r.id === best.id;
+                const pct = rev > 0 ? ((r.total / rev) * 100).toFixed(2) : "0.00";
+                const barW = Math.max(6, Math.min(100, Math.round((r.total / maxVal) * 100)));
+                return `
+                    <div class="regime-item ${isBest ? "best" : ""} ${!r.ok ? "disabled-reg" : ""}">
+                        <div class="reg-top">
+                            <div class="reg-name">
+                                <span>${r.name}</span>
+                                ${isBest ? `<span class="reg-tag">Выгоднее всего</span>` : ""}
+                                ${!r.ok ? `<span class="reg-tag warn">Ограничение</span>` : ""}
+                            </div>
+                            <div class="reg-total">${fmt(r.total)}</div>
+                        </div>
+                        <div class="reg-meta">
+                            <span>${r.note}</span>
+                            <span><strong>${pct}%</strong> от выручки</span>
+                        </div>
+                        ${r.warn ? `<div style="font-size:12px;color:${r.ok ? '#059669' : '#B45309'};font-weight:600;margin-top:4px;">${r.warn}</div>` : ""}
+                        <div class="reg-bar-bg"><div class="reg-bar-fill" style="width:${barW}%"></div></div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        document.getElementById("revRange").addEventListener("input", e => {
+            document.getElementById("revInput").value = e.target.value;
+            calc();
+        });
+        document.getElementById("revInput").addEventListener("input", e => {
+            const v = Number(e.target.value) || 0;
+            if (v <= 80000000) document.getElementById("revRange").value = v;
+            calc();
+        });
+        ["expRange","usnVat","patCost","usn6Rate","usn15Rate","hasStaff","fixedContrib"].forEach(id => {
+            document.getElementById(id).addEventListener("input", calc);
+            document.getElementById(id).addEventListener("change", calc);
+        });
+
+        document.querySelectorAll(".preset-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                document.getElementById("revInput").value = btn.dataset.rev;
+                document.getElementById("revRange").value = Math.min(80000000, Number(btn.dataset.rev));
+                document.getElementById("expRange").value = btn.dataset.exp;
+                document.getElementById("usnVat").value = btn.dataset.vat;
+                document.getElementById("patCost").value = btn.dataset.pat;
+                calc();
+                if (typeof ym === "function") ym(114728691, "reachGoal", "tool_tax_preset_click");
+            });
+        });
+
+        calc();
+    })();
+    </script>
+</body>
+</html>
