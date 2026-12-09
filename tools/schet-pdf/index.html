@@ -144,6 +144,38 @@
             .invoice-sheet { min-width: 0 !important; width: 100% !important; padding: 0 !important; font-size: 11pt !important; }
         }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Передаются ли мои реквизиты на сервер при создании счёта?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Генератор счёта PDF работает на 100% локально в вашем браузере. Ваши ИНН, расчётный счёт и суммы никуда не отправляются."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как сохранить счёт в PDF с телефона или компьютера без шапки сайта?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нажмите синюю кнопку «Скачать PDF / Печать» и выберите «Сохранить как PDF». Специальные правила печати автоматически скрывают сайт и выводят чистый лист А4."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Поддерживает ли генератор счёта новые ставки НДС 5% и 7% на УСН?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, доступны варианты: Без НДС (УСН/АУСН/ПСН), НДС 5%, НДС 7% (УСН 2026–2027), НДС 10% и НДС 20% с автоматическим расчётом суммы прописью."
+      }
+    }
+  ]
+}
+    </script>
 </head>
 <body class="cobalt-inner">
     <div class="c3d-nav-float">
@@ -156,6 +188,7 @@
                 <li><a href="../../osago/">ОСАГО</a></li>
                 <li><a href="../../rko/">Города РФ</a></li>
                 <li><a href="../../marketpleysy/">Маркетплейсы</a></li>
+                <li><a href="../../tools/schet-pdf/">Счёт PDF</a></li>
             </ul>
             <div class="c3d-nav-actions">
                 <a href="https://t.me/fin_konsult_2026" class="c3d-nav-tg link-tg-channel" target="_blank" rel="noopener">Telegram</a>
@@ -340,7 +373,7 @@
                 <li>Добавьте позиции товаров или услуг — итог и <strong>сумма прописью на русском языке</strong> пересчитаются мгновенно.</li>
                 <li>Нажмите <strong>«Скачать PDF / Печать»</strong> и в окне печати выберите <em>«Сохранить как PDF»</em> (на телефоне и ПК сохраняется чистый лист формата А4 без элементов сайта).</li>
             </ol>
-            <p style="margin-top:12px;">Полезно предпринимателям: <a href="../../#calculator" style="color:#0F5BFF;font-weight:700;">Калькулятор РКО по 10 банкам</a> · <a href="../../cards/" style="color:#0F5BFF;font-weight:700;">Дебетовые карты для вывода прибыли</a> · <a href="../../osago/" style="color:#0F5BFF;font-weight:700;">Расчёт е-ОСАГО для авто ИП (16+ СК)</a>.</p>
+            <p style="margin-top:12px;">Другие бесплатные инструменты: <a href="../akt-pdf/" style="color:#0F5BFF;font-weight:700;">Генератор Акта PDF</a> · <a href="../nalogi-ip/" style="color:#0F5BFF;font-weight:700;">Калькулятор налогов ИП 2026–2027</a> · <a href="../naznachenie-115fz/" style="color:#0F5BFF;font-weight:700;">Назначение платежа по 115-ФЗ</a> · <a href="../../#calculator" style="color:#0F5BFF;font-weight:700;">Калькулятор РКО 10 банков</a>.</p>
         </div>
     </div>
 
