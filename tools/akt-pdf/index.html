@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор Акта выполненных работ онлайн бесплатно (PDF) для ИП и ООО — 2026–2027</title>
+    <meta name="description" content="Бесплатный онлайн-генератор Акта выполненных работ и оказанных услуг (PDF) без регистрации: сумма прописью, НДС 0%, 5%, 7%, 10%, 20%, автоподстановка реквизитов из браузера и печать на А4.">
+    <link rel="canonical" href="https://rkonavigator.ru/tools/akt-pdf/">
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+        ym(114728691, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114728691" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Генератор Акта выполненных работ PDF для ИП и ООО — РКО Навигатор",
+          "url": "https://rkonavigator.ru/tools/akt-pdf/",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Подходит ли Акт из генератора для бухгалтерии ИП и ООО?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, форма содержит все обязательные реквизиты первичного учётного документа по ст. 9 ФЗ-402: наименование и дату документа, реквизиты исполнителя и заказчика, перечень и стоимость работ/услуг, сумму прописью и подписи сторон."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Подтянутся ли мои реквизиты из генератора счёта PDF?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, оба инструмента используют единое локальное хранилище браузера (localStorage), поэтому сохранённые реквизиты ИП или ООО заполняются автоматически."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="stylesheet" href="../../css/style.css?v=20261202">
+    <link rel="stylesheet" href="../../css/cobalt-inner.css?v=20261208a">
+    <style>
+        .tool-wrap { max-width: 1220px; margin: 20px auto 64px; padding: 0 16px; }
+        .tool-hero { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 24px 28px; margin-bottom: 20px; box-shadow: 0 12px 30px rgba(13,22,40,0.04); }
+        .tool-badge { display: inline-block; background: #EFF6FF; color: #0F5BFF; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
+        .tool-hero h1 { font-size: 27px; color: #0D1628; margin: 0 0 10px; line-height: 1.22; }
+        .tool-hero p { font-size: 15px; color: #334155; line-height: 1.58; margin: 0; max-width: 820px; }
+
+        .tool-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 20px; align-items: start; }
+        .form-card { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 22px 24px; box-shadow: 0 12px 30px rgba(13,22,40,0.04); }
+        .form-sec-title { font-size: 15px; font-weight: 800; color: #0D1628; margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1.5px solid #EFF6FF; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .form-sec-title:first-child { margin-top: 0; }
+        .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .f-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .f-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; min-width: 0; }
+        .f-field.full { grid-column: 1 / -1; }
+        .f-field label { font-size: 12px; font-weight: 700; color: #475569; }
+        .f-field input, .f-field select, .f-field textarea {
+            width: 100%; max-width: 100%; box-sizing: border-box;
+            padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 10px;
+            font-size: 14px; color: #0D1628; background: #F8FAFC;
+        }
+        .f-field input:focus, .f-field select:focus, .f-field textarea:focus { outline: none; border-color: #0F5BFF; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(15,91,255,0.12); }
+
+        .items-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+        .item-row { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .item-row-top { display: flex; gap: 8px; align-items: center; }
+        .item-row-top input { flex: 1; min-width: 0; }
+        .item-row-nums { display: grid; grid-template-columns: 76px 76px 1fr 105px; gap: 8px; align-items: end; }
+        .item-row-nums .item-sum { font-size: 14px; font-weight: 800; color: #0D1628; text-align: right; padding: 10px 4px; white-space: nowrap; }
+        .btn-del-item { width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; border: 1px solid #FECACA; background: #FEF2F2; color: #DC2626; font-weight: 800; cursor: pointer; font-size: 16px; line-height: 1; }
+        .btn-add-item { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px dashed #93C5FD; background: #EFF6FF; color: #0F5BFF; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+        .btn-small-ghost { padding: 5px 10px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+        .action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+        .btn-pdf-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 16px; border-radius: 12px; border: none; background: #0F5BFF; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 24px rgba(15,91,255,0.24); }
+        .btn-copy-req { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 13px 14px; border-radius: 12px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0D1628; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .toast-msg { display: none; margin-top: 10px; padding: 9px 12px; border-radius: 9px; background: #DCFCE7; color: #166534; font-size: 13px; font-weight: 600; text-align: center; }
+
+        .preview-col { position: sticky; top: 86px; min-width: 0; }
+        .preview-shell { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 16px; box-shadow: 0 12px 30px rgba(13,22,40,0.05); }
+        .preview-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: #475569; }
+        .preview-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; }
+        .act-sheet { width: 100%; min-width: 0; padding: 20px 22px; color: #000000; font-family: Arial, "Segoe UI", sans-serif; font-size: 10.5px; line-height: 1.38; background: #FFFFFF; box-sizing: border-box; }
+        .act-title { font-size: 15.5px; font-weight: 700; border-bottom: 2px solid #000; padding-bottom: 6px; margin: 0 0 12px; }
+        .act-parties { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+        .act-parties td { padding: 3px 4px; vertical-align: top; }
+        .act-items-tbl { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        .act-items-tbl th, .act-items-tbl td { border: 1px solid #000; padding: 5px 6px; }
+        .act-items-tbl th { background: #F1F5F9; font-weight: 700; text-align: center; }
+        .act-totals { width: 100%; margin-bottom: 10px; }
+        .act-totals td { padding: 2px 4px; text-align: right; }
+        .act-words { border-bottom: 1.5px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
+        .act-clause { font-size: 10.5px; margin-bottom: 18px; }
+        .act-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 12px; }
+        .act-sign-box { font-size: 10.5px; }
+        .act-sign-box strong { display: block; margin-bottom: 6px; font-size: 11px; }
+        .act-sign-line { border-bottom: 1px solid #000; height: 24px; margin: 8px 0 4px; }
+
+        .seo-section { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 24px 26px; margin-top: 22px; }
+        .seo-section h2 { font-size: 20px; color: #0D1628; margin: 0 0 10px; }
+        .seo-section p, .seo-section li { font-size: 14.5px; color: #334155; line-height: 1.65; }
+
+        .mobile-swipe-hint { display: none; font-size: 12px; color: #64748B; text-align: center; margin: 0 0 8px; }
+        @media (max-width: 960px) {
+            .tool-grid { grid-template-columns: 1fr; }
+            .preview-col { position: static; }
+            .act-sheet { min-width: 520px; }
+        }
+        @media (max-width: 640px) {
+            .mobile-swipe-hint { display: block; }
+            .tool-wrap { padding: 0 12px; }
+            .tool-hero { padding: 18px 16px; }
+            .tool-hero h1 { font-size: 21px; }
+            .form-card { padding: 16px 14px; }
+            .f-grid, .f-grid-3 { grid-template-columns: 1fr; }
+            .f-field input, .f-field select, .f-field textarea { font-size: 16px; padding: 11px 12px; }
+            .item-row-nums { grid-template-columns: 1fr 1fr; }
+            .item-row-nums .item-sum { grid-column: 1 / -1; text-align: left; padding: 4px 0 0; }
+            .action-bar { grid-template-columns: 1fr; }
+            .seo-section { padding: 18px 16px; }
+        }
+
+        @media print {
+            @page { size: A4 portrait; margin: 14mm; }
+            body.cobalt-inner { background: #FFFFFF !important; padding: 0 !important; margin: 0 !important; }
+            .c3d-nav-float, .c3d-mobile-drawer, .tool-hero, .form-card, .preview-head, .c3d-combo-box, .seo-section, .footer, .no-print { display: none !important; }
+            .tool-wrap, .tool-grid, .preview-col, .preview-shell, .preview-scroll {
+                display: block !important; max-width: none !important; width: 100% !important;
+                margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; overflow: visible !important;
+            }
+            .act-sheet { min-width: 0 !important; width: 100% !important; padding: 0 !important; font-size: 11pt !important; }
+        }
+    </style>
+</head>
+<body class="cobalt-inner">
+    <div class="c3d-nav-float">
+        <div class="c3d-nav-bar">
+            <a href="../../" class="c3d-brand"><span class="c3d-brand-mark">РН</span><span>РКО Навигатор</span></a>
+            <ul class="c3d-nav-links">
+                <li><a href="../../#calculator">Калькулятор</a></li>
+                <li><a href="../../#rating">10 банков</a></li>
+                <li><a href="../../cards/">Карты</a></li>
+                <li><a href="../../osago/">ОСАГО</a></li>
+                <li><a href="../../rko/">Города РФ</a></li>
+                <li><a href="../../marketpleysy/">Маркетплейсы</a></li>
+                <li><a href="../schet-pdf/">Счёт PDF</a></li>
+            </ul>
+            <div class="c3d-nav-actions">
+                <a href="https://t.me/fin_konsult_2026" class="c3d-nav-tg link-tg-channel" target="_blank" rel="noopener">Telegram</a>
+                <a href="../../#calculator" class="c3d-nav-cta">Посчитать</a>
+                <button type="button" class="c3d-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </div>
+    <div class="c3d-mobile-drawer" id="mobileDrawer">
+        <a href="../../#calculator">Калькулятор РКО <span>→</span></a>
+        <a href="../../#rating">Рейтинг 10 банков <span>→</span></a>
+        <a href="../../cards/">Дебетовые и кредитные карты <span>→</span></a>
+        <a href="../../osago/">Расчёт е-ОСАГО (16+ СК) <span>→</span></a>
+        <a href="../../rko/">РКО по городам РФ <span>→</span></a>
+        <a href="../../marketpleysy/">Для маркетплейсов <span>→</span></a>
+        <a href="../">Все инструменты ИП <span>→</span></a>
+        <a href="../schet-pdf/">Генератор счёта PDF (0 ₽) <span>→</span></a>
+        <a href="../../about.html">О проекте <span>→</span></a>
+        <a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram-канал <span>→</span></a>
+    </div>
+
+    <div class="tool-wrap">
+        <div class="tool-hero">
+            <span class="tool-badge">Бесплатный закрывающий документ · ФЗ-402 · 2026–2027</span>
+            <h1>Генератор Акта выполненных работ онлайн (PDF)</h1>
+            <p>Сформируйте официальный Акт оказанных услуг / выполненных работ за 30 секунд: автоматическая сумма прописью, ставки <strong>Без НДС, НДС 5%, 7%, 10% и 20%</strong>. Если вы уже сохраняли реквизиты в генераторе счёта PDF, они подставятся сами.</p>
+        </div>
+
+        <div class="tool-grid">
+            <div class="form-card">
+                <div class="form-sec-title">
+                    <span>1. Номер, дата и НДС</span>
+                    <button type="button" class="btn-small-ghost" id="btnSaveProfile">Сохранить мои реквизиты</button>
+                </div>
+                <div class="f-grid-3">
+                    <div class="f-field"><label for="actNum">Номер акта</label><input type="text" id="actNum" value="14"></div>
+                    <div class="f-field"><label for="actDate">Дата акта</label><input type="date" id="actDate"></div>
+                    <div class="f-field">
+                        <label for="actVat">Ставка НДС</label>
+                        <select id="actVat">
+                            <option value="none" selected>Без НДС (УСН / АУСН)</option>
+                            <option value="5">НДС 5% (УСН 2026)</option>
+                            <option value="7">НДС 7% (УСН 2026)</option>
+                            <option value="10">НДС 10%</option>
+                            <option value="20">НДС 20%</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-sec-title"><span>2. Исполнитель (Ваши реквизиты)</span></div>
+                <div class="f-grid">
+                    <div class="f-field full"><label for="supName">Наименование (ИП / ООО)</label><input type="text" id="supName" value="ИП Иванов Алексей Сергеевич"></div>
+                    <div class="f-field"><label for="supInn">ИНН</label><input type="text" id="supInn" value="770123456789" inputmode="numeric"></div>
+                    <div class="f-field"><label for="supKpp">КПП (для ИП пусто)</label><input type="text" id="supKpp" value="" placeholder="Только для ООО" inputmode="numeric"></div>
+                    <div class="f-field full"><label for="supAddr">Адрес исполнителя</label><input type="text" id="supAddr" value="150000, г. Ярославль, ул. Свободы, д. 10"></div>
+                </div>
+
+                <div class="form-sec-title"><span>3. Заказчик и основание</span></div>
+                <div class="f-grid">
+                    <div class="f-field full"><label for="buyName">Наименование заказчика</label><input type="text" id="buyName" value="ООО «Вектор Логистика»"></div>
+                    <div class="f-field"><label for="buyInn">ИНН заказчика</label><input type="text" id="buyInn" value="7709876543" inputmode="numeric"></div>
+                    <div class="f-field"><label for="buyBasis">Основание (договор / счёт)</label><input type="text" id="buyBasis" value="Договор № 12 от 01.12.2026, Счёт № 14"></div>
+                </div>
+
+                <div class="form-sec-title"><span>4. Выполненные работы / услуги</span></div>
+                <div class="items-list" id="itemsList"></div>
+                <button type="button" class="btn-add-item" id="btnAddItem">+ Добавить строку работы / услуги</button>
+
+                <div class="form-sec-title"><span>5. Подписанты</span></div>
+                <div class="f-grid">
+                    <div class="f-field"><label for="supBoss">От Исполнителя</label><input type="text" id="supBoss" value="Иванов А.С."></div>
+                    <div class="f-field"><label for="buyBoss">От Заказчика (можно пусто)</label><input type="text" id="buyBoss" value="" placeholder="Петров И.И."></div>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" class="btn-pdf-main" id="btnPrintPdf">📄 Скачать Акт PDF</button>
+                    <a href="../schet-pdf/" class="btn-copy-req">🧾 Выставить Счёт PDF →</a>
+                </div>
+                <div class="toast-msg" id="toastMsg"></div>
+            </div>
+
+            <div class="preview-col">
+                <div class="preview-shell">
+                    <div class="preview-head">
+                        <span>Предпросмотр Акта А4</span>
+                        <span style="color:#0F5BFF;font-size:12px;">Обновляется мгновенно</span>
+                    </div>
+                    <div class="mobile-swipe-hint no-print">← Проведите влево/вправо для просмотра бланка целиком →</div>
+                    <div class="preview-scroll">
+                        <div class="act-sheet" id="actSheet">
+                            <div class="act-title">Акт № <span id="pNum"></span> от <span id="pDate"></span></div>
+
+                            <table class="act-parties">
+                                <tr><td style="width:92px;color:#333;">Исполнитель:</td><td><strong id="pSupFull"></strong></td></tr>
+                                <tr><td style="color:#333;">Заказчик:</td><td><strong id="pBuyFull"></strong></td></tr>
+                                <tr id="pBasisRow"><td style="color:#333;">Основание:</td><td id="pBasis"></td></tr>
+                            </table>
+
+                            <table class="act-items-tbl">
+                                <thead>
+                                    <tr>
+                                        <th style="width:24px;">№</th>
+                                        <th>Наименование работ, услуг</th>
+                                        <th style="width:46px;">Кол-во</th>
+                                        <th style="width:38px;">Ед.</th>
+                                        <th style="width:68px;">Цена</th>
+                                        <th style="width:76px;">Сумма</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pItemsBody"></tbody>
+                            </table>
+
+                            <table class="act-totals">
+                                <tr><td><strong>Итого:</strong></td><td style="width:96px;"><strong id="pSubtotal"></strong></td></tr>
+                                <tr><td id="pVatLabel">Без налога (НДС):</td><td id="pVatVal">—</td></tr>
+                                <tr><td><strong>Всего оказано услуг на сумму:</strong></td><td><strong id="pTotal"></strong></td></tr>
+                            </table>
+
+                            <div class="act-words">
+                                <div>Всего оказано услуг <span id="pCount"></span>, на сумму <strong id="pTotal2"></strong> руб.</div>
+                                <div style="margin-top:4px;"><strong id="pWords"></strong></div>
+                            </div>
+
+                            <div class="act-clause">Вышеперечисленные услуги выполнены полностью и в срок. Заказчик претензий по объёму, качеству и срокам оказания услуг не имеет.</div>
+
+                            <div class="act-signs">
+                                <div class="act-sign-box">
+                                    <strong>ИСПОЛНИТЕЛЬ</strong>
+                                    <div id="pSignSupName"></div>
+                                    <div class="act-sign-line"></div>
+                                    <div>/ <span id="pBoss"></span> /</div>
+                                </div>
+                                <div class="act-sign-box">
+                                    <strong>ЗАКАЗЧИК</strong>
+                                    <div id="pSignBuyName"></div>
+                                    <div class="act-sign-line"></div>
+                                    <div>/ <span id="pBuyBoss"></span> /</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="c3d-combo-box" style="margin-top:16px;">
+                    <span class="c3d-combo-eyebrow">Закрываете сделки с юрлицами?</span>
+                    <h3>Отправляйте акты по ЭДО бесплатно и выводите оплату под 0%</h3>
+                    <p>В ВТБ Бизнес ЭДО включено на 1 год бесплатно + вывод на личную карту ВТБ 0% без лимита. В Озон Банке — 0 ₽ навсегда + бесплатная бухгалтерия.</p>
+                    <div class="c3d-combo-actions">
+                        <a href="#" class="c3d-btn-primary" data-bank="vtb" target="_blank" rel="noopener nofollow">ВТБ (ЭДО 1 год + 0% вывод) →</a>
+                        <a href="#" class="c3d-btn-reserve" data-bank="ozon" target="_blank" rel="noopener nofollow">Озон Банк (0 ₽ навсегда)</a>
+                        <a href="../naznachenie-115fz/" class="c3d-btn-reserve">Назначение по 115-ФЗ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="seo-section">
+            <h2>Зачем хранить подписанный Акт выполненных работ (и для налоговой, и для 115-ФЗ)</h2>
+            <p>Подписанный обеими сторонами Акт — главный документ, подтверждающий реальность оказанной услуги. Он защищает ИП и ООО сразу с двух сторон: подтверждает расходы заказчика перед ФНС и снимает любые вопросы банковского комплаенса по 115-ФЗ при выводе заработанной прибыли.</p>
+            <p>Другие бесплатные сервисы: <a href="../schet-pdf/" style="color:#0F5BFF;font-weight:700;">Генератор счёта PDF</a> · <a href="../nalogi-ip/" style="color:#0F5BFF;font-weight:700;">Калькулятор налогов ИП 2026–2027</a> · <a href="../naznachenie-115fz/" style="color:#0F5BFF;font-weight:700;">Конструктор назначения платежа 115-ФЗ</a>.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p style="text-align:center;color:#94A3B8;">РКО Навигатор 2026–2027 · <a href="../../" style="color:#60A5FA;">Главная</a> · <a href="../" style="color:#60A5FA;">Инструменты</a> · <a href="../../cards/" style="color:#60A5FA;">Карты</a> · <a href="../../osago/" style="color:#60A5FA;">ОСАГО</a></p>
+        </div>
+    </footer>
+
+    <script src="../../js/config.js?v=20261209a"></script>
+    <script src="../../js/app.js?v=20261207b"></script>
+    <script src="../../js/cobalt-3d.js?v=20261208a"></script>
+    <script>
+    (function () {
+        const STORAGE_KEY = "rkonav_invoice_supplier_v1";
+        let items = [
+            { name: "Консультационные и маркетинговые услуги за декабрь 2026", qty: 1, unit: "усл.", price: 45000 }
+        ];
+        const MONTHS_RU = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+
+        function morph(n, f1, f2, f5) {
+            n = Math.abs(n) % 100;
+            if (n > 10 && n < 20) return f5;
+            const n1 = n % 10;
+            if (n1 === 1) return f1;
+            if (n1 >= 2 && n1 <= 4) return f2;
+            return f5;
+        }
+        function numToWordsRu(amount) {
+            const rub = Math.floor(amount), kop = Math.round((amount - rub) * 100);
+            const onesM = ["","один","два","три","четыре","пять","шесть","семь","восемь","девять"];
+            const onesF = ["","одна","две","три","четыре","пять","шесть","семь","восемь","девять"];
+            const teens = ["десять","одиннадцать","двенадцать","тринадцать","четырнадцать","пятнадцать","шестнадцать","семнадцать","восемнадцать","девятнадцать"];
+            const tens  = ["","","двадцать","тридцать","сорок","пятьдесят","шестьдесят","семьдесят","восемьдесят","девяносто"];
+            const hunds = ["","сто","двести","триста","четыреста","пятьсот","шестьсот","семьсот","восемьсот","девятьсот"];
+            function triad(n, fem) {
+                const res = [], h = Math.floor(n/100), t = Math.floor((n%100)/10), o = n%10;
+                if (h) res.push(hunds[h]);
+                if (t === 1) res.push(teens[o]);
+                else { if (t > 1) res.push(tens[t]); if (o) res.push(fem ? onesF[o] : onesM[o]); }
+                return res.join(" ");
+            }
+            let words = [];
+            if (rub === 0) words.push("ноль");
+            else {
+                const mlrd = Math.floor(rub/1e9)%1000, mln = Math.floor(rub/1e6)%1000, ths = Math.floor(rub/1e3)%1000, rem = rub%1000;
+                if (mlrd) words.push(triad(mlrd,false)+" "+morph(mlrd,"миллиард","миллиарда","миллиардов"));
+                if (mln)  words.push(triad(mln,false)+" "+morph(mln,"миллион","миллиона","миллионов"));
+                if (ths)  words.push(triad(ths,true)+" "+morph(ths,"тысяча","тысячи","тысяч"));
+                if (rem)  words.push(triad(rem,false));
+            }
+            const rubStr = words.join(" ").trim();
+            return `${rubStr.charAt(0).toUpperCase()+rubStr.slice(1)} ${morph(rub,"рубль","рубля","рублей")} ${String(kop).padStart(2,"0")} ${morph(kop,"копейка","копейки","копеек")}`;
+        }
+        function fmtMoney(v) { return Number(v||0).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+        function escHtml(s) { return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+        function showToast(msg) {
+            const el = document.getElementById("toastMsg");
+            el.textContent = msg; el.style.display = "block";
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 3200);
+        }
+
+        function renderItemsForm() {
+            document.getElementById("itemsList").innerHTML = items.map((it, idx) => `
+                <div class="item-row" data-idx="${idx}">
+                    <div class="item-row-top">
+                        <input type="text" class="it-name" value="${escHtml(it.name)}" placeholder="Наименование работы или услуги">
+                        ${items.length > 1 ? `<button type="button" class="btn-del-item" data-del="${idx}">×</button>` : ""}
+                    </div>
+                    <div class="item-row-nums">
+                        <div class="f-field" style="margin:0;"><label>Кол-во</label><input type="number" class="it-qty" value="${it.qty}" min="0.01" step="any"></div>
+                        <div class="f-field" style="margin:0;"><label>Ед.</label><input type="text" class="it-unit" value="${escHtml(it.unit)}"></div>
+                        <div class="f-field" style="margin:0;"><label>Цена (₽)</label><input type="number" class="it-price" value="${it.price}" min="0" step="any"></div>
+                        <div class="item-sum">${fmtMoney((Number(it.qty)||0)*(Number(it.price)||0))} ₽</div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function updatePreview() {
+            const g = id => (document.getElementById(id)?.value || "").trim();
+            const rawDate = g("actDate");
+            let dateFormatted = "09 декабря 2026 г.";
+            if (rawDate) {
+                const [y,m,d] = rawDate.split("-");
+                if (y && m && d) dateFormatted = `${parseInt(d,10)} ${MONTHS_RU[parseInt(m,10)-1]} ${y} г.`;
+            }
+            document.getElementById("pNum").textContent = g("actNum") || "1";
+            document.getElementById("pDate").textContent = dateFormatted;
+            document.getElementById("pSupFull").textContent = [g("supName"), g("supInn") ? "ИНН "+g("supInn") : "", g("supKpp") ? "КПП "+g("supKpp") : "", g("supAddr")].filter(Boolean).join(", ");
+            document.getElementById("pBuyFull").textContent = [g("buyName"), g("buyInn") ? "ИНН "+g("buyInn") : ""].filter(Boolean).join(", ");
+            const basis = g("buyBasis");
+            document.getElementById("pBasisRow").style.display = basis ? "" : "none";
+            document.getElementById("pBasis").textContent = basis;
+
+            let subtotal = 0;
+            document.getElementById("pItemsBody").innerHTML = items.map((it, i) => {
+                const s = (Number(it.qty)||0)*(Number(it.price)||0);
+                subtotal += s;
+                return `<tr><td style="text-align:center;">${i+1}</td><td>${escHtml(it.name)}</td><td style="text-align:right;">${it.qty}</td><td style="text-align:center;">${escHtml(it.unit)}</td><td style="text-align:right;">${fmtMoney(it.price)}</td><td style="text-align:right;">${fmtMoney(s)}</td></tr>`;
+            }).join("");
+
+            const vatMode = g("actVat");
+            let vatSum = 0, total = subtotal;
+            if (vatMode === "none") {
+                document.getElementById("pVatLabel").textContent = "Без налога (НДС):";
+                document.getElementById("pVatVal").textContent = "—";
+            } else {
+                const rate = parseFloat(vatMode);
+                vatSum = Math.round(subtotal * rate) / 100;
+                total = subtotal + vatSum;
+                document.getElementById("pVatLabel").textContent = `НДС (${rate}%):`;
+                document.getElementById("pVatVal").textContent = fmtMoney(vatSum);
+            }
+            document.getElementById("pSubtotal").textContent = fmtMoney(subtotal);
+            document.getElementById("pTotal").textContent = fmtMoney(total);
+            document.getElementById("pTotal2").textContent = fmtMoney(total);
+            document.getElementById("pCount").textContent = String(items.length);
+            document.getElementById("pWords").textContent = numToWordsRu(total);
+            document.getElementById("pSignSupName").textContent = g("supName");
+            document.getElementById("pSignBuyName").textContent = g("buyName");
+            document.getElementById("pBoss").textContent = g("supBoss") || "__________________";
+            document.getElementById("pBuyBoss").textContent = g("buyBoss") || "__________________";
+        }
+
+        document.getElementById("actDate").value = new Date().toISOString().slice(0,10);
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+            if (saved) ["supName","supInn","supKpp","supAddr","supBoss"].forEach(k => { if (saved[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = saved[k]; });
+        } catch(e) {}
+
+        renderItemsForm();
+        updatePreview();
+
+        document.querySelector(".form-card").addEventListener("input", e => {
+            const row = e.target.closest(".item-row");
+            if (row) {
+                const idx = parseInt(row.dataset.idx, 10);
+                items[idx].name = row.querySelector(".it-name").value;
+                items[idx].qty = parseFloat(row.querySelector(".it-qty").value) || 0;
+                items[idx].unit = row.querySelector(".it-unit").value;
+                items[idx].price = parseFloat(row.querySelector(".it-price").value) || 0;
+                row.querySelector(".item-sum").textContent = fmtMoney(items[idx].qty * items[idx].price) + " ₽";
+            }
+            updatePreview();
+        });
+        document.getElementById("itemsList").addEventListener("click", e => {
+            const del = e.target.closest("[data-del]");
+            if (!del) return;
+            items.splice(parseInt(del.dataset.del, 10), 1);
+            renderItemsForm(); updatePreview();
+        });
+        document.getElementById("btnAddItem").addEventListener("click", () => {
+            items.push({ name: "Оказание услуг", qty: 1, unit: "усл.", price: 10000 });
+            renderItemsForm(); updatePreview();
+        });
+        document.getElementById("btnSaveProfile").addEventListener("click", () => {
+            let prof = {};
+            try { prof = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch(e) {}
+            ["supName","supInn","supKpp","supAddr","supBoss"].forEach(k => { prof[k] = document.getElementById(k).value; });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(prof));
+            showToast("Реквизиты сохранены в браузере (общие со Счётом PDF)!");
+        });
+        document.getElementById("btnPrintPdf").addEventListener("click", () => {
+            if (typeof ym === "function") ym(114728691, "reachGoal", "tool_act_pdf_download");
+            window.print();
+        });
+    })();
+    </script>
+</body>
+</html>
