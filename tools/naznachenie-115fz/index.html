@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор безопасного назначения платежа по 115-ФЗ (2026–2027) — ИП и ООО</title>
+    <meta name="description" content="Бесплатный онлайн-конструктор правильного назначения платежа для ИП и ООО по 115-ФЗ: вывод прибыли себе, оплата поставщику, самозанятому, аренда, дивиденды ООО, стоп-слова банков и чек-лист документов.">
+    <link rel="canonical" href="https://rkonavigator.ru/tools/naznachenie-115fz/">
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+        ym(114728691, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114728691" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Конструктор назначения платежа по 115-ФЗ — РКО Навигатор",
+          "url": "https://rkonavigator.ru/tools/naznachenie-115fz/",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Что писать в назначении платежа при переводе со счёта ИП на свою карту?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Безопасная формулировка: «Перевод собственных денежных средств от предпринимательской деятельности на личные нужды ИП. Налоги уплачены. НДС не облагается». Никогда не пишите «Зарплата ИП» или пустое слово «Перевод»."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как правильно платить самозанятому с расчётного счёта ИП или ООО?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Обязательно укажите номер и дату договора, конкретный вид работ/услуг, фразу «Исполнитель является плательщиком НПД (самозанятым), НДС не облагается», и получите чек из приложения «Мой налог»."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="stylesheet" href="../../css/style.css?v=20261202">
+    <link rel="stylesheet" href="../../css/cobalt-inner.css?v=20261208a">
+    <style>
+        .fz-wrap { max-width: 1120px; margin: 20px auto 64px; padding: 0 16px; }
+        .fz-hero { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 26px 28px; margin-bottom: 20px; box-shadow: 0 12px 30px rgba(13,22,40,0.04); }
+        .fz-badge { display: inline-block; background: #EFF6FF; color: #0F5BFF; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
+        .fz-hero h1 { font-size: 27px; color: #0D1628; margin: 0 0 10px; line-height: 1.22; }
+        .fz-hero p { font-size: 15px; color: #334155; line-height: 1.58; margin: 0; max-width: 820px; }
+
+        .fz-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 20px; align-items: start; }
+        .fz-card { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 22px 24px; box-shadow: 0 12px 30px rgba(13,22,40,0.04); min-width: 0; }
+        .sec-lbl { font-size: 15px; font-weight: 800; color: #0D1628; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1.5px solid #EFF6FF; }
+
+        .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+        .type-btn { padding: 11px 12px; border-radius: 12px; border: 1.5px solid #E2E8F0; background: #F8FAFC; color: #1E293B; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; transition: 160ms ease; line-height: 1.3; }
+        .type-btn:hover { border-color: #93C5FD; }
+        .type-btn.active { border-color: #0F5BFF; background: #EFF6FF; color: #0F5BFF; box-shadow: 0 6px 16px rgba(15,91,255,0.10); }
+
+        .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .f-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; min-width: 0; }
+        .f-field.full { grid-column: 1 / -1; }
+        .f-field label { font-size: 12px; font-weight: 700; color: #475569; }
+        .f-field input, .f-field select {
+            width: 100%; max-width: 100%; box-sizing: border-box;
+            padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 10px;
+            font-size: 14.5px; color: #0D1628; background: #F8FAFC;
+        }
+        .f-field input:focus, .f-field select:focus { outline: none; border-color: #0F5BFF; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(15,91,255,0.12); }
+
+        .result-box { background: #F8FAFF; border: 2px solid #0F5BFF; border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; }
+        .res-eyebrow { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #0F5BFF; margin-bottom: 8px; display: block; }
+        .res-text { font-size: 16px; font-weight: 700; color: #0D1628; line-height: 1.55; background: #FFFFFF; border: 1px solid #DBEAFE; border-radius: 12px; padding: 14px; margin-bottom: 12px; word-break: break-word; }
+        .btn-copy-main { width: 100%; padding: 13px 16px; border-radius: 12px; border: none; background: #0F5BFF; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 24px rgba(15,91,255,0.22); }
+        .btn-copy-main:hover { background: #2563EB; }
+        .toast-msg { display: none; margin-top: 10px; padding: 9px 12px; border-radius: 9px; background: #DCFCE7; color: #166534; font-size: 13px; font-weight: 600; text-align: center; }
+
+        .stop-box { background: #FEF2F2; border: 1px solid #FECACA; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+        .stop-box strong { display: block; font-size: 13.5px; color: #991B1B; margin-bottom: 6px; }
+        .stop-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #7F1D1D; line-height: 1.55; }
+
+        .docs-box { background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 14px; padding: 14px 16px; }
+        .docs-box strong { display: block; font-size: 13.5px; color: #065F46; margin-bottom: 6px; }
+        .docs-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #064E3B; line-height: 1.55; }
+
+        @media (max-width: 900px) {
+            .fz-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .fz-wrap { padding: 0 12px; }
+            .fz-hero { padding: 18px 16px; }
+            .fz-hero h1 { font-size: 21px; }
+            .fz-card { padding: 16px 14px; }
+            .type-grid, .f-grid { grid-template-columns: 1fr; }
+            .f-field input, .f-field select { font-size: 16px; }
+        }
+    </style>
+</head>
+<body class="cobalt-inner">
+    <div class="c3d-nav-float">
+        <div class="c3d-nav-bar">
+            <a href="../../" class="c3d-brand"><span class="c3d-brand-mark">РН</span><span>РКО Навигатор</span></a>
+            <ul class="c3d-nav-links">
+                <li><a href="../../#calculator">Калькулятор</a></li>
+                <li><a href="../../#rating">10 банков</a></li>
+                <li><a href="../../cards/">Карты</a></li>
+                <li><a href="../../osago/">ОСАГО</a></li>
+                <li><a href="../../rko/">Города РФ</a></li>
+                <li><a href="../../marketpleysy/">Маркетплейсы</a></li>
+                <li><a href="../schet-pdf/">Счёт PDF</a></li>
+            </ul>
+            <div class="c3d-nav-actions">
+                <a href="https://t.me/fin_konsult_2026" class="c3d-nav-tg link-tg-channel" target="_blank" rel="noopener">Telegram</a>
+                <a href="../../#calculator" class="c3d-nav-cta">Посчитать</a>
+                <button type="button" class="c3d-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </div>
+    <div class="c3d-mobile-drawer" id="mobileDrawer">
+        <a href="../../#calculator">Калькулятор РКО <span>→</span></a>
+        <a href="../../#rating">Рейтинг 10 банков <span>→</span></a>
+        <a href="../../cards/">Дебетовые и кредитные карты <span>→</span></a>
+        <a href="../../osago/">Расчёт е-ОСАГО (16+ СК) <span>→</span></a>
+        <a href="../../rko/">РКО по городам РФ <span>→</span></a>
+        <a href="../../marketpleysy/">Для маркетплейсов <span>→</span></a>
+        <a href="../">Все инструменты ИП <span>→</span></a>
+        <a href="../schet-pdf/">Генератор счёта PDF (0 ₽) <span>→</span></a>
+        <a href="../../about.html">О проекте <span>→</span></a>
+        <a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram-канал <span>→</span></a>
+    </div>
+
+    <div class="fz-wrap">
+        <div class="fz-hero">
+            <span class="fz-badge">Анти-блокировка 115-ФЗ · 8 сценариев · 2026–2027</span>
+            <h1>Конструктор безопасного назначения платежа по 115-ФЗ</h1>
+            <p>Автоматические скоринги банков чаще всего тормозят платёжки из-за пустых или «серых» формулировок. Выберите тип операции — получите готовую чистую формулировку, список стоп-слов и перечень документов на случай запроса.</p>
+        </div>
+
+        <div class="fz-grid">
+            <div class="fz-card">
+                <div class="sec-lbl">1. Выберите тип платежа</div>
+                <div class="type-grid" id="typeGrid">
+                    <button type="button" class="type-btn active" data-type="ip_self">💳 Вывод прибыли ИП себе на карту</button>
+                    <button type="button" class="type-btn" data-type="goods">📦 Оплата поставщику за товар</button>
+                    <button type="button" class="type-btn" data-type="services">💼 Оплата услуг ИП / ООО</button>
+                    <button type="button" class="type-btn" data-type="npd">🧑‍💻 Выплата самозанятому (НПД)</button>
+                    <button type="button" class="type-btn" data-type="rent">🏢 Оплата аренды офиса / склада</button>
+                    <button type="button" class="type-btn" data-type="dividends">🏛️ Выплата дивидендов ООО</button>
+                    <button type="button" class="type-btn" data-type="own_acc">🔄 Перевод между своими счетами</button>
+                    <button type="button" class="type-btn" data-type="loan_back">📑 Возврат займа учредителю</button>
+                </div>
+
+                <div class="sec-lbl">2. Уточните детали (подставятся в текст)</div>
+                <div class="f-grid">
+                    <div class="f-field full" id="wrapDesc"><label for="fDesc">Конкретный предмет (товар / услуга / период)</label><input type="text" id="fDesc" value="партию упаковки и комплектующих"></div>
+                    <div class="f-field" id="wrapDocNum"><label for="fDocNum">№ договора / счёта</label><input type="text" id="fDocNum" value="14"></div>
+                    <div class="f-field" id="wrapDocDate"><label for="fDocDate">Дата договора / счёта</label><input type="text" id="fDocDate" value="09.12.2026"></div>
+                    <div class="f-field" id="wrapVat">
+                        <label for="fVat">Ставка НДС</label>
+                        <select id="fVat">
+                            <option value="none" selected>Без НДС</option>
+                            <option value="5">В т.ч. НДС 5%</option>
+                            <option value="7">В т.ч. НДС 7%</option>
+                            <option value="10">В т.ч. НДС 10%</option>
+                            <option value="20">В т.ч. НДС 20%</option>
+                        </select>
+                    </div>
+                    <div class="f-field" id="wrapSum"><label for="fSum">Сумма платежа, ₽ (для расчёта НДС)</label><input type="number" id="fSum" value="100000" min="0" step="any" inputmode="numeric"></div>
+                </div>
+            </div>
+
+            <div class="fz-card">
+                <div class="result-box">
+                    <span class="res-eyebrow">Готовая безопасная формулировка для платёжки</span>
+                    <div class="res-text" id="resText"></div>
+                    <button type="button" class="btn-copy-main" id="btnCopy">📋 Скопировать назначение платежа</button>
+                    <div class="toast-msg" id="toastMsg">Скопировано в буфер обмена — вставляйте в интернет-банк!</div>
+                </div>
+
+                <div class="stop-box">
+                    <strong>⛔ Что НЕЛЬЗЯ писать (триггеры 115-ФЗ):</strong>
+                    <ul id="stopList"></ul>
+                </div>
+
+                <div class="docs-box">
+                    <strong>✅ Какие документы держать под рукой на случай запроса банка:</strong>
+                    <ul id="docsList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="c3d-combo-box" style="margin-top:20px;">
+            <span class="c3d-combo-eyebrow">Правило безопасности бизнеса 2026–2027</span>
+            <h3>Всегда держите бесплатный резервный счёт в другом банке</h3>
+            <p>Даже при идеальных формулировках любой банк может запросить документы по 115-ФЗ на 3–7 рабочих дней. Второй счёт за 0 ₽/мес не даст бизнесу встать, а в Точка Банке есть встроенный комплаенс-ассистент до отправки платежа.</p>
+            <div class="c3d-combo-actions">
+                <a href="#" class="c3d-btn-primary" data-bank="tochka" target="_blank" rel="noopener nofollow">Точка (комплаенс 115-ФЗ) →</a>
+                <a href="#" class="c3d-btn-reserve" data-bank="vtb" target="_blank" rel="noopener nofollow">ВТБ (вывод ИП 0% без лимита)</a>
+                <a href="#" class="c3d-btn-reserve" data-bank="ozon" target="_blank" rel="noopener nofollow">Озон Банк (резерв 0 ₽ навсегда)</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p style="text-align:center;color:#94A3B8;">РКО Навигатор 2026–2027 · <a href="../../" style="color:#60A5FA;">Главная</a> · <a href="../" style="color:#60A5FA;">Инструменты</a> · <a href="../../articles/115-fz-blokirovka-scheta.html" style="color:#60A5FA;">Гайд по 115-ФЗ</a></p>
+        </div>
+    </footer>
+
+    <script src="../../js/config.js?v=20261209a"></script>
+    <script src="../../js/app.js?v=20261207b"></script>
+    <script src="../../js/cobalt-3d.js?v=20261208a"></script>
+    <script>
+    (function () {
+        let curType = "ip_self";
+        const SCENARIOS = {
+            ip_self: {
+                showDesc: false, showDoc: false, showVat: false,
+                build: () => "Перевод собственных денежных средств индивидуального предпринимателя от предпринимательской деятельности на личные нужды. Налоги уплачены. НДС не облагается.",
+                stops: ["«Зарплата ИП» (предприниматель не может платить зарплату самому себе)", "Пустое «Перевод» или «На карту»", "«Материальная помощь» или «Дивиденды» для ИП"],
+                docs: ["Платёжки об уплате налогов/взносов с расчётного счёта (налоговая нагрузка от 0,9%)", "Счета/акты или отчёты маркетплейсов, подтверждающие источник поступления выручки"]
+            },
+            goods: {
+                showDesc: true, showDoc: true, showVat: true,
+                defaultDesc: "партию товаров (упаковка и комплектующие)",
+                build: (d, n, dt, vat) => `Оплата за ${d} по счёту № ${n} от ${dt}. ${vat}`,
+                stops: ["Просто «Оплата по договору» без уточнения, какой именно товар", "Оплата за товар, который не соответствует вашим кодам ОКВЭД"],
+                docs: ["Счёт на оплату и договор поставки", "Товарная накладная ТОРГ-12 или УПД, транспортная накладная (ТТН / СДЭК)"]
+            },
+            services: {
+                showDesc: true, showDoc: true, showVat: true,
+                defaultDesc: "услуги по настройке рекламы и продвижению за декабрь 2026 г.",
+                build: (d, n, dt, vat) => `Оплата за ${d} по договору (счёту) № ${n} от ${dt}. ${vat}`,
+                stops: ["Размытое «Консультационные услуги» на крупную сумму без периода и номера договора", "Оплата на ИП/ООО с признаками «транзита» без предварительной проверки контрагента"],
+                docs: ["Договор оказания услуг и техническое задание", "Подписанный Акт выполненных работ (можно создать в нашем Генераторе Акта PDF)"]
+            },
+            npd: {
+                showDesc: true, showDoc: true, showVat: false,
+                defaultDesc: "услуги по дизайну карточек товаров для маркетплейсов",
+                build: (d, n, dt) => `Оплата за ${d} по договору № ${n} от ${dt}. Исполнитель является плательщиком НПД (самозанятым), НДС не облагается.`,
+                stops: ["Слова «зарплата», «аванс», «оклад», «премия» (риск переквалификации в трудовые отношения!)", "Регулярные одинаковые суммы дважды в месяц в одни и те же даты"],
+                docs: ["Договор ГПХ с указанием статуса плательщика НПД и конечного результата работ", "Чек из приложения «Мой налог» + подписанный Акт приёмки-сдачи услуг"]
+            },
+            rent: {
+                showDesc: true, showDoc: true, showVat: true,
+                defaultDesc: "нежилого помещения (склада) за декабрь 2026 г.",
+                build: (d, n, dt, vat) => `Оплата аренды ${d} по договору аренды № ${n} от ${dt}. ${vat}`,
+                stops: ["Оплата аренды без указания месяца/периода и номера договора", "Перевод за аренду третьему лицу без официального письма о взаимозачёте"],
+                docs: ["Договор аренды и акт приёма-передачи помещения", "Счёт от арендодателя (акт, если предусмотрен договором)"]
+            },
+            dividends: {
+                showDesc: true, showDoc: true, showVat: false,
+                defaultDesc: "по итогам 9 месяцев 2026 года",
+                build: (d, n, dt) => `Выплата дивидендов участнику ООО ${d} на основании Решения (Протокола) № ${n} от ${dt}. НДФЛ удержан и перечислен в бюджет. НДС не облагается.`,
+                stops: ["Выплата «дивидендов» ежемесячно (закон разрешает не чаще раза в квартал)", "Выплата без одновременной уплаты НДФЛ 13%/15% и при отсутствии чистой прибыли по балансу"],
+                docs: ["Решение единственного участника или Протокол общего собрания", "Промежуточная или годовая бухгалтерская отчётность, подтверждающая чистую прибыль"]
+            },
+            own_acc: {
+                showDesc: false, showDoc: false, showVat: false,
+                build: () => "Перевод собственных денежных средств между своими расчётными счетами. НДС не облагается.",
+                stops: ["Немедленный перевод 100% пришедшей выручки в другой банк с мгновенным снятием наличных (классический признак транзита)"],
+                docs: ["Выписка по первому счёту и платёжки по налогам (налоги лучше платить пропорционально со счёта, куда приходит выручка)"]
+            },
+            loan_back: {
+                showDesc: false, showDoc: true, showVat: false,
+                build: (d, n, dt) => `Частичный/полный возврат основного долга по договору беспроцентного займа № ${n} от ${dt}. НДС не облагается.`,
+                stops: ["Возврат «займа», по которому ранее деньги реально не поступали на расчётный счёт компании", "Регулярные возвраты займов третьим лицам без подтверждения выдачи"],
+                docs: ["Договор займа с датой до момента поступления денег", "Банковская выписка / платёжка, подтверждающая фактическое зачисление займа на счёт ООО"]
+            }
+        };
+
+        function buildVatString() {
+            const v = document.getElementById("fVat").value;
+            if (v === "none") return "Без налога (НДС).";
+            const rate = Number(v);
+            const sum = Number(document.getElementById("fSum").value) || 0;
+            const vatAmt = sum * rate / (100 + rate);
+            return `В том числе НДС ${rate}% — ${vatAmt.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})} руб.`;
+        }
+
+        function update() {
+            const sc = SCENARIOS[curType];
+            document.getElementById("wrapDesc").style.display = sc.showDesc ? "" : "none";
+            document.getElementById("wrapDocNum").style.display = sc.showDoc ? "" : "none";
+            document.getElementById("wrapDocDate").style.display = sc.showDoc ? "" : "none";
+            document.getElementById("wrapVat").style.display = sc.showVat ? "" : "none";
+            document.getElementById("wrapSum").style.display = (sc.showVat && document.getElementById("fVat").value !== "none") ? "" : "none";
+
+            const d = (document.getElementById("fDesc").value || "").trim() || "товары/услуги";
+            const n = (document.getElementById("fDocNum").value || "").trim() || "1";
+            const dt = (document.getElementById("fDocDate").value || "").trim() || "09.12.2026";
+            const vat = buildVatString();
+
+            document.getElementById("resText").textContent = sc.build(d, n, dt, vat);
+            document.getElementById("stopList").innerHTML = sc.stops.map(s => `<li>${s}</li>`).join("");
+            document.getElementById("docsList").innerHTML = sc.docs.map(s => `<li>${s}</li>`).join("");
+        }
+
+        document.getElementById("typeGrid").addEventListener("click", e => {
+            const btn = e.target.closest(".type-btn");
+            if (!btn) return;
+            document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            curType = btn.dataset.type;
+            if (SCENARIOS[curType].defaultDesc) document.getElementById("fDesc").value = SCENARIOS[curType].defaultDesc;
+            update();
+        });
+
+        ["fDesc","fDocNum","fDocDate","fVat","fSum"].forEach(id => {
+            document.getElementById(id).addEventListener("input", update);
+            document.getElementById(id).addEventListener("change", update);
+        });
+
+        document.getElementById("btnCopy").addEventListener("click", () => {
+            const txt = document.getElementById("resText").textContent;
+            navigator.clipboard?.writeText(txt);
+            const t = document.getElementById("toastMsg");
+            t.style.display = "block";
+            clearTimeout(window.__t115);
+            window.__t115 = setTimeout(() => { t.style.display = "none"; }, 3000);
+            if (typeof ym === "function") ym(114728691, "reachGoal", "tool_115fz_copy");
+        });
+
+        update();
+    })();
+    </script>
+</body>
+</html>
