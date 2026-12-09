@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор юнит-экономики WB и Ozon 2026–2027 онлайн бесплатно — маржа, ROI, налоги</title>
+    <meta name="description" content="Бесплатный калькулятор юнит-экономики для селлеров Wildberries и Ozon на 2026–2027 год: расчёт чистой прибыли с 1 шт., маржинальности, ROI с учётом комиссии, логистики, % выкупа, ДРР и налогов УСН/АУСН + НДС 5%.">
+    <link rel="canonical" href="https://rkonavigator.ru/tools/unit-economika-wb-ozon/">
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+        ym(114728691, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114728691" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Калькулятор юнит-экономики WB и Ozon 2026–2027 — РКО Навигатор",
+          "url": "https://rkonavigator.ru/tools/unit-economika-wb-ozon/",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Как правильно учитывать процент выкупа в юнит-экономике Wildberries и Ozon?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "При низком проценте выкупа (например, 35% в одежде) на одну выкупленную единицу приходится почти 3 поездки товара туда и 2 возврата обратно. Формула эффективной логистики: (Логистика туда + Обратная логистика × (1 − Выкуп)) / Выкуп."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "С какой суммы селлер на УСН «Доходы» платит налог — с цены продажи или с суммы, пришедшей на счёт?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "По НК РФ и разъяснениям ФНС налог УСН 6% (и АУСН 8%) платится с полной выручки от покупателя до удержания комиссии и логистики маркетплейса, а не с остатка, поступившего на расчётный счёт."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="stylesheet" href="../../css/style.css?v=20261202">
+    <link rel="stylesheet" href="../../css/cobalt-inner.css?v=20261208a">
+    <style>
+        .ue-wrap { max-width: 1180px; margin: 20px auto 64px; padding: 0 16px; }
+        .ue-hero { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 26px 28px; margin-bottom: 20px; box-shadow: 0 12px 30px rgba(13,22,40,0.04); }
+        .ue-badge { display: inline-block; background: #EFF6FF; color: #0F5BFF; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
+        .ue-hero h1 { font-size: 27px; color: #0D1628; margin: 0 0 10px; line-height: 1.22; }
+        .ue-hero p { font-size: 15px; color: #334155; line-height: 1.58; margin: 0; max-width: 820px; }
+
+        .ue-grid { display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); gap: 20px; align-items: start; }
+        .ue-card { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 22px 24px; box-shadow: 0 12px 30px rgba(13,22,40,0.04); min-width: 0; }
+        .sec-lbl { font-size: 15px; font-weight: 800; color: #0D1628; margin: 16px 0 10px; padding-bottom: 6px; border-bottom: 1.5px solid #EFF6FF; }
+        .sec-lbl:first-child { margin-top: 0; }
+
+        .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .p-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #1E293B; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+        .p-btn:hover, .p-btn.active { border-color: #0F5BFF; background: #EFF6FF; color: #0F5BFF; }
+
+        .f-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .f-box { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; min-width: 0; }
+        .f-box label { font-size: 12px; font-weight: 700; color: #475569; }
+        .f-box input, .f-box select {
+            width: 100%; max-width: 100%; box-sizing: border-box;
+            padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 10px;
+            font-size: 14.5px; color: #0D1628; background: #F8FAFC;
+        }
+        .f-box input:focus, .f-box select:focus { outline: none; border-color: #0F5BFF; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(15,91,255,0.12); }
+
+        .kpi-hero { background: linear-gradient(135deg, #0D1628 0%, #152950 100%); color: #FFFFFF; border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; }
+        .kpi-eyebrow { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #93C5FD; display: block; margin-bottom: 6px; }
+        .kpi-main-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .kpi-profit { font-size: 30px; font-weight: 900; color: #4ADE80; line-height: 1.1; }
+        .kpi-profit.neg { color: #F87171; }
+        .kpi-sub { font-size: 13.5px; color: #CBD5E1; margin-top: 6px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+        .kpi-tile { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px; }
+        .kpi-tile span { display: block; font-size: 11.5px; color: #93C5FD; }
+        .kpi-tile strong { display: block; font-size: 17px; color: #FFFFFF; margin-top: 2px; }
+
+        .stack-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 12px 0 14px; }
+        .sb-seg { height: 100%; transition: width 220ms ease; }
+        .cost-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .cost-tbl td { padding: 8px 4px; border-bottom: 1px solid #F1F5F9; color: #334155; }
+        .cost-tbl td:last-child { text-align: right; font-weight: 800; color: #0D1628; white-space: nowrap; }
+        .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+
+        .batch-box { background: #F8FAFF; border: 1px solid #DBEAFE; border-radius: 14px; padding: 14px 16px; margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
+        .batch-box span { display: block; font-size: 11.5px; color: #475569; }
+        .batch-box strong { display: block; font-size: 15.5px; color: #0F5BFF; margin-top: 2px; }
+
+        .seo-section { background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 18px; padding: 24px 26px; margin-top: 22px; }
+        .seo-section h2 { font-size: 20px; color: #0D1628; margin: 0 0 10px; }
+        .seo-section p, .seo-section li { font-size: 14.5px; color: #334155; line-height: 1.65; }
+
+        @media (max-width: 960px) { .ue-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 640px) {
+            .ue-wrap { padding: 0 12px; }
+            .ue-hero { padding: 18px 16px; }
+            .ue-hero h1 { font-size: 21px; }
+            .ue-card { padding: 16px 14px; }
+            .f-2, .kpi-grid, .batch-box { grid-template-columns: 1fr; }
+            .f-box input, .f-box select { font-size: 16px; }
+        }
+    </style>
+</head>
+<body class="cobalt-inner">
+    <div class="c3d-nav-float">
+        <div class="c3d-nav-bar">
+            <a href="../../" class="c3d-brand"><span class="c3d-brand-mark">РН</span><span>РКО Навигатор</span></a>
+            <ul class="c3d-nav-links">
+                <li><a href="../../#calculator">Калькулятор</a></li>
+                <li><a href="../../#rating">10 банков</a></li>
+                <li><a href="../../cards/">Карты</a></li>
+                <li><a href="../../osago/">ОСАГО</a></li>
+                <li><a href="../../rko/">Города РФ</a></li>
+                <li><a href="../../marketpleysy/">Маркетплейсы</a></li>
+                <li><a href="../schet-pdf/">Счёт PDF</a></li>
+            </ul>
+            <div class="c3d-nav-actions">
+                <a href="https://t.me/fin_konsult_2026" class="c3d-nav-tg link-tg-channel" target="_blank" rel="noopener">Telegram</a>
+                <a href="../../#calculator" class="c3d-nav-cta">Посчитать</a>
+                <button type="button" class="c3d-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </div>
+    <div class="c3d-mobile-drawer" id="mobileDrawer">
+        <a href="../../#calculator">Калькулятор РКО <span>→</span></a>
+        <a href="../../#rating">Рейтинг 10 банков <span>→</span></a>
+        <a href="../../cards/">Дебетовые и кредитные карты <span>→</span></a>
+        <a href="../../osago/">Расчёт е-ОСАГО (16+ СК) <span>→</span></a>
+        <a href="../../rko/">РКО по городам РФ <span>→</span></a>
+        <a href="../../marketpleysy/">Для маркетплейсов <span>→</span></a>
+        <a href="../">Все инструменты ИП <span>→</span></a>
+        <a href="../schet-pdf/">Генератор счёта PDF (0 ₽) <span>→</span></a>
+        <a href="../../about.html">О проекте <span>→</span></a>
+        <a href="https://t.me/fin_konsult_2026" class="link-tg-channel" target="_blank" rel="noopener">Telegram-канал <span>→</span></a>
+    </div>
+
+    <div class="ue-wrap">
+        <div class="ue-hero">
+            <span class="ue-badge">Для селлеров Wildberries и Ozon · 2026–2027</span>
+            <h1>Калькулятор юнит-экономики WB и Ozon онлайн</h1>
+            <p>Рассчитайте реальную чистую прибыль с 1 единицы товара, маржинальность и ROI с учётом комиссии площадки, обратной логистики при невыкупах, рекламы (ДРР) и налогов 2026–2027 (УСН 6%, УСН 15%, АУСН 8%, НДС 5%).</p>
+        </div>
+
+        <div class="ue-grid">
+            <div class="ue-card">
+                <div class="sec-lbl">Пресеты категорий</div>
+                <div class="presets">
+                    <button type="button" class="p-btn active" data-price="1890" data-cogs="480" data-ff="65" data-comm="23" data-log="115" data-ret="50" data-buy="82" data-ads="10">Товары для дома (WB)</button>
+                    <button type="button" class="p-btn" data-price="3490" data-cogs="850" data-ff="90" data-comm="25" data-log="120" data-ret="50" data-buy="38" data-ads="12">Одежда (выкуп 38%)</button>
+                    <button type="button" class="p-btn" data-price="1290" data-cogs="310" data-ff="55" data-comm="19" data-log="135" data-ret="60" data-buy="88" data-ads="9">Косметика (Ozon)</button>
+                    <button type="button" class="p-btn" data-price="4990" data-cogs="2100" data-ff="110" data-comm="16" data-log="190" data-ret="80" data-buy="85" data-ads="7">Электроника</button>
+                </div>
+
+                <div class="sec-lbl">1. Цена и закупка</div>
+                <div class="f-2">
+                    <div class="f-box"><label for="uPrice">Цена продажи на МП, ₽</label><input type="number" id="uPrice" value="1890" min="1" inputmode="numeric"></div>
+                    <div class="f-box"><label for="uCogs">Себестоимость закупки, ₽</label><input type="number" id="uCogs" value="480" min="0" inputmode="numeric"></div>
+                    <div class="f-box"><label for="uFf">Фулфилмент, упаковка, маркировка, ₽</label><input type="number" id="uFf" value="65" min="0" inputmode="numeric"></div>
+                    <div class="f-box"><label for="uBuyout">Процент выкупа, %</label><input type="number" id="uBuyout" value="82" min="10" max="100" inputmode="numeric"></div>
+                </div>
+
+                <div class="sec-lbl">2. Комиссия, логистика и реклама</div>
+                <div class="f-2">
+                    <div class="f-box"><label for="uComm">Комиссия маркетплейса, %</label><input type="number" id="uComm" value="23" min="0" max="60" step="0.5" inputmode="decimal"></div>
+                    <div class="f-box"><label for="uAds">Реклама (ДРР), % от цены</label><input type="number" id="uAds" value="10" min="0" max="60" step="0.5" inputmode="decimal"></div>
+                    <div class="f-box"><label for="uLog">Логистика до клиента, ₽</label><input type="number" id="uLog" value="115" min="0" inputmode="numeric"></div>
+                    <div class="f-box"><label for="uRet">Обратная логистика при возврате, ₽</label><input type="number" id="uRet" value="50" min="0" inputmode="numeric"></div>
+                </div>
+
+                <div class="sec-lbl">3. Налогообложение (2026–2027)</div>
+                <div class="f-2">
+                    <div class="f-box">
+                        <label for="uTax">Налоговый режим</label>
+                        <select id="uTax">
+                            <option value="usn6" selected>УСН «Доходы» (6%)</option>
+                            <option value="usn6_vat5">УСН 6% + НДС 5% (итого 11%)</option>
+                            <option value="ausn8">АУСН «Доходы» (8%, без взносов)</option>
+                            <option value="usn15">УСН «Доходы − Расходы» (15%)</option>
+                        </select>
+                    </div>
+                    <div class="f-box"><label for="uStorage">Хранение / брак / прочее на 1 шт., ₽</label><input type="number" id="uStorage" value="35" min="0" inputmode="numeric"></div>
+                </div>
+            </div>
+
+            <div class="ue-card">
+                <div class="kpi-hero">
+                    <span class="kpi-eyebrow">Чистая прибыль с 1 выкупленной единицы</span>
+                    <div class="kpi-main-row">
+                        <div class="kpi-profit" id="rProfit">+0 ₽</div>
+                        <div style="font-size:14px;color:#93C5FD;font-weight:700;" id="rVerdict">Отличная маржа</div>
+                    </div>
+                    <div class="kpi-sub" id="rBreakEven">Точка безубыточности (мин. цена): 0 ₽</div>
+                    <div class="kpi-grid">
+                        <div class="kpi-tile"><span>Маржинальность</span><strong id="rMargin">0%</strong></div>
+                        <div class="kpi-tile"><span>ROI (на вложения)</span><strong id="rRoi">0%</strong></div>
+                        <div class="kpi-tile"><span>Логистика с учётом выкупа</span><strong id="rEffLog">0 ₽</strong></div>
+                    </div>
+                </div>
+
+                <div class="stack-bar" id="stackBar"></div>
+                <table class="cost-tbl" id="costTbl"></table>
+
+                <div class="batch-box">
+                    <div><span>Прибыль с 100 шт./мес</span><strong id="b100">0 ₽</strong></div>
+                    <div><span>Прибыль с 500 шт./мес</span><strong id="b500">0 ₽</strong></div>
+                    <div><span>Прибыль с 1 000 шт./мес</span><strong id="b1000">0 ₽</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="c3d-combo-box" style="margin-top:20px;">
+            <span class="c3d-combo-eyebrow">Не теряйте ещё 1,5–3% прибыли на выводе выручки</span>
+            <h3>Лучшая связка расчётных счетов для селлеров WB и Ozon в 2026–2027</h3>
+            <p>Принимайте выручку на бесплатный счёт с доходом на остаток (до 13–14,8%) и бесплатной бухгалтерией, а личную прибыль выводите через ВТБ Бизнес под 0% без лимита.</p>
+            <div class="c3d-combo-actions">
+                <a href="#" class="c3d-btn-primary" data-bank="ozon" target="_blank" rel="noopener nofollow">Озон Банк (0 ₽ + до 13%) →</a>
+                <a href="#" class="c3d-btn-reserve" data-bank="wb" target="_blank" rel="noopener nofollow">WB Банк (депозит 14,8%, кроме НПД) →</a>
+                <a href="#" class="c3d-btn-reserve" data-bank="vtb" target="_blank" rel="noopener nofollow">ВТБ (вывод ИП 0% без лимита) →</a>
+            </div>
+        </div>
+
+        <div class="seo-section">
+            <h2>Почему селлеры уходят в минус при внешне красивой наценке ×3</h2>
+            <p>Чаще всего прибыль съедают три скрытые статьи: <strong>эффективная логистика при низком выкупе</strong> (в одежде с выкупом 35% доставка туда-обратно обходится в 350–450 ₽ на 1 реальную продажу), <strong>налог УСН со всей цены продажи</strong> (а не с суммы, дошедшей до счёта) и <strong>комиссия банка за вывод прибыли на карту физлица</strong>.</p>
+            <p>Полезно рядом: <a href="../nalogi-ip/" style="color:#0F5BFF;font-weight:700;">Калькулятор налогов ИП (УСН vs АУСН + НДС)</a> · <a href="../schet-pdf/" style="color:#0F5BFF;font-weight:700;">Генератор счёта PDF</a> · <a href="../../marketpleysy/wildberries.html" style="color:#0F5BFF;font-weight:700;">Лучшие банки для WB</a> · <a href="../../marketpleysy/ozon.html" style="color:#0F5BFF;font-weight:700;">Банки для Ozon</a>.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p style="text-align:center;color:#94A3B8;">РКО Навигатор 2026–2027 · <a href="../../" style="color:#60A5FA;">Главная</a> · <a href="../" style="color:#60A5FA;">Инструменты</a> · <a href="../../marketpleysy/" style="color:#60A5FA;">Маркетплейсы</a></p>
+        </div>
+    </footer>
+
+    <script src="../../js/config.js?v=20261209a"></script>
+    <script src="../../js/app.js?v=20261207b"></script>
+    <script src="../../js/cobalt-3d.js?v=20261208a"></script>
+    <script>
+    (function () {
+        const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
+        function calc() {
+            const price = Math.max(1, Number(document.getElementById("uPrice").value) || 0);
+            const cogs = Math.max(0, Number(document.getElementById("uCogs").value) || 0);
+            const ff = Math.max(0, Number(document.getElementById("uFf").value) || 0);
+            const buyout = Math.min(100, Math.max(10, Number(document.getElementById("uBuyout").value) || 80)) / 100;
+            const commPct = Math.max(0, Number(document.getElementById("uComm").value) || 0) / 100;
+            const adsPct = Math.max(0, Number(document.getElementById("uAds").value) || 0) / 100;
+            const logTo = Math.max(0, Number(document.getElementById("uLog").value) || 0);
+            const logRet = Math.max(0, Number(document.getElementById("uRet").value) || 0);
+            const storage = Math.max(0, Number(document.getElementById("uStorage").value) || 0);
+            const taxMode = document.getElementById("uTax").value;
+
+            const commRub = price * commPct;
+            const adsRub = price * adsPct;
+            const effLog = (logTo + logRet * (1 - buyout)) / buyout;
+            const baseCost = cogs + ff + storage;
+
+            let taxRub = 0;
+            if (taxMode === "usn6") taxRub = price * 0.06;
+            else if (taxMode === "usn6_vat5") taxRub = price * 0.11;
+            else if (taxMode === "ausn8") taxRub = price * 0.08;
+            else {
+                const preTax = Math.max(0, price - baseCost - commRub - adsRub - effLog);
+                taxRub = Math.max(price * 0.01, preTax * 0.15);
+            }
+
+            const totalCost = baseCost + commRub + adsRub + effLog + taxRub;
+            const profit = price - totalCost;
+            const margin = (profit / price) * 100;
+            const invested = cogs + ff;
+            const roi = invested > 0 ? (profit / invested) * 100 : 0;
+
+            // Approx break-even price (for revenue-based tax)
+            const taxPctApprox = taxMode === "usn6" ? 0.06 : taxMode === "usn6_vat5" ? 0.11 : taxMode === "ausn8" ? 0.08 : 0.03;
+            const denom = Math.max(0.05, 1 - commPct - adsPct - taxPctApprox);
+            const breakEven = (baseCost + effLog) / denom;
+
+            const profEl = document.getElementById("rProfit");
+            profEl.textContent = (profit >= 0 ? "+" : "") + fmt(profit);
+            profEl.className = "kpi-profit" + (profit < 0 ? " neg" : "");
+
+            let verdict = "Убыточный товар — пересмотрите цену или закупку";
+            if (margin >= 25) verdict = "Отличная маржа (масштабируйте!)";
+            else if (margin >= 15) verdict = "Рабочая маржа (следите за ДРР)";
+            else if (margin > 0) verdict = "Тонкая маржа (риск уйти в минус на акциях)";
+            document.getElementById("rVerdict").textContent = verdict;
+            document.getElementById("rBreakEven").textContent = `Точка безубыточности (минимальная цена): ${fmt(breakEven)}`;
+            document.getElementById("rMargin").textContent = `${margin.toFixed(1)}%`;
+            document.getElementById("rRoi").textContent = `${roi.toFixed(0)}%`;
+            document.getElementById("rEffLog").textContent = fmt(effLog);
+
+            document.getElementById("b100").textContent = fmt(profit * 100);
+            document.getElementById("b500").textContent = fmt(profit * 500);
+            document.getElementById("b1000").textContent = fmt(profit * 1000);
+
+            const rows = [
+                { name: "Закупка + фулфилмент + хранение", val: baseCost, color: "#0F5BFF" },
+                { name: `Комиссия маркетплейса (${(commPct*100).toFixed(1)}%)`, val: commRub, color: "#6366F1" },
+                { name: `Логистика с учётом выкупа (${Math.round(buyout*100)}%)`, val: effLog, color: "#F59E0B" },
+                { name: `Реклама / ДРР (${(adsPct*100).toFixed(1)}%)`, val: adsRub, color: "#EC4899" },
+                { name: "Налоги (УСН / АУСН / НДС)", val: taxRub, color: "#64748B" },
+                { name: "Чистая прибыль селлера", val: Math.max(0, profit), color: "#10B981" }
+            ];
+
+            document.getElementById("stackBar").innerHTML = rows.map(r => {
+                const w = Math.max(0, (r.val / price) * 100);
+                return `<div class="sb-seg" style="width:${w.toFixed(1)}%;background:${r.color};" title="${r.name}: ${fmt(r.val)}"></div>`;
+            }).join("");
+
+            document.getElementById("costTbl").innerHTML = rows.map(r => {
+                const p = ((r.val / price) * 100).toFixed(1);
+                return `<tr><td><span class="dot" style="background:${r.color};"></span>${r.name}</td><td>${fmt(r.val)} (${p}%)</td></tr>`;
+            }).join("");
+        }
+
+        ["uPrice","uCogs","uFf","uBuyout","uComm","uAds","uLog","uRet","uStorage","uTax"].forEach(id => {
+            document.getElementById(id).addEventListener("input", calc);
+            document.getElementById(id).addEventListener("change", calc);
+        });
+        document.querySelectorAll(".p-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".p-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                document.getElementById("uPrice").value = btn.dataset.price;
+                document.getElementById("uCogs").value = btn.dataset.cogs;
+                document.getElementById("uFf").value = btn.dataset.ff;
+                document.getElementById("uComm").value = btn.dataset.comm;
+                document.getElementById("uLog").value = btn.dataset.log;
+                document.getElementById("uRet").value = btn.dataset.ret;
+                document.getElementById("uBuyout").value = btn.dataset.buy;
+                document.getElementById("uAds").value = btn.dataset.ads;
+                calc();
+                if (typeof ym === "function") ym(114728691, "reachGoal", "tool_unit_econ_preset");
+            });
+        });
+        calc();
+    })();
+    </script>
+</body>
+</html>
