@@ -264,6 +264,7 @@ function initCobaltCalculator(initialPreset) {
     const slCash = document.getElementById("slCash");
     const slPay = document.getElementById("slPay");
     const slAcq = document.getElementById("slAcq");
+    const slBalance = document.getElementById("slBalance");
     const chkNewbie = document.getElementById("chkNewbie");
     const chkNpd = document.getElementById("chkNpd");
     const selRegion = document.getElementById("selRegion");
@@ -271,25 +272,25 @@ function initCobaltCalculator(initialPreset) {
     if (!slCash) return;
 
     const MODELS = [
-        { key: "ozon", short: "Озон Банк", logo: "images/banks/ozon.png", monthly: 0, freeCash: 150000, overPct: 0.015, freePay: 5, payCost: 49, sbp: 0.004, card: 0.022, newbie: true, npd: true, regions: null, freeTariff: true },
-        { key: "alfa", short: "Альфа-Банк", logo: "images/banks/alfa.png", monthly: 0, freeCash: 100000, overPct: 0.019, freePay: 3, payCost: 99, sbp: 0.004, card: 0.01, newbie: true, npd: true, regions: null, freeTariff: true },
-        { key: "vtb", short: "ВТБ Бизнес", logo: "images/banks/vtb.png", monthly: 0, freeCash: 5000000, overPct: 0, freePay: 5, payCost: 49, sbp: 0.004, card: 0.013, newbie: true, npd: true, regions: null, freeTariff: true },
-        { key: "sber", short: "СберБизнес", logo: "images/banks/sber.png", monthly: 0, freeCash: 300000, overPct: 0.015, freePay: 3, payCost: 100, sbp: 0.004, card: 0.02, newbie: false, npd: false, regions: null, freeTariff: true },
-        { key: "tochka", short: "Точка Банк", logo: "images/banks/tochka.svg", monthly: 700, freeCash: 1000000, overPct: 0.015, freePay: 10, payCost: 60, sbp: 0.004, card: 0.0114, newbie: true, npd: true, regions: null, freeTariff: false },
-        { key: "ubrir", short: "УБРиР", logo: "images/banks/ubrir.png", monthly: 0, freeCash: 400000, overPct: 0.015, freePay: 5, payCost: 50, sbp: 0.004, card: 0.018, newbie: true, npd: true, regions: null, freeTariff: true },
-        { key: "uralsib", short: "Уралсиб", logo: "images/banks/uralsib.png", monthly: 0, freeCash: 150000, overPct: 0.015, freePay: 3, payCost: 19, sbp: 0.004, card: 0.019, newbie: true, npd: true, regions: null, freeTariff: true },
-        { key: "psb", short: "ПСБ", logo: "images/banks/psb.png", monthly: 0, freeCash: 1000000, overPct: 0.01, freePay: 5, payCost: 45, sbp: 0.004, card: 0.009, newbie: true, npd: true, regions: null, freeTariff: true },
-        { key: "bspb", short: "БСПБ", logo: "images/banks/bspb.png", monthly: 0, freeCash: 300000, overPct: 0.012, freePay: 5, payCost: 40, sbp: 0.004, card: 0.018, newbie: true, npd: true, regions: ["spb", "msk", "klg", "nsk"], freeTariff: true },
-        { key: "wb", short: "WB Банк", logo: "images/banks/wb.svg", monthly: 0, freeCash: 350000, overPct: 0.012, freePay: 5, payCost: 49, sbp: 0.004, card: 0.02, newbie: true, npd: false, regions: null, freeTariff: true }
+        { key: "ozon", short: "Озон Банк", logo: "images/banks/ozon.png", monthly: 0, freeCash: 150000, overPct: 0.015, freePay: 5, payCost: 49, sbp: 0.004, card: 0.022, balanceRate: 0.13, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "alfa", short: "Альфа-Банк", logo: "images/banks/alfa.png", monthly: 0, freeCash: 100000, overPct: 0.019, freePay: 3, payCost: 99, sbp: 0.004, card: 0.01, balanceRate: 0, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "vtb", short: "ВТБ Бизнес", logo: "images/banks/vtb.png", monthly: 0, freeCash: 5000000, overPct: 0, freePay: 5, payCost: 49, sbp: 0.004, card: 0.013, balanceRate: 0, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "sber", short: "СберБизнес", logo: "images/banks/sber.png", monthly: 0, freeCash: 300000, overPct: 0.015, freePay: 3, payCost: 100, sbp: 0.004, card: 0.02, balanceRate: 0, newbie: false, npd: false, regions: null, freeTariff: true },
+        { key: "tochka", short: "Точка Банк", logo: "images/banks/tochka.svg", monthly: 700, freeCash: 1000000, overPct: 0.015, freePay: 10, payCost: 60, sbp: 0.004, card: 0.0114, balanceRate: 0, newbie: true, npd: true, regions: null, freeTariff: false },
+        { key: "ubrir", short: "УБРиР", logo: "images/banks/ubrir.png", monthly: 0, freeCash: 400000, overPct: 0.015, freePay: 5, payCost: 50, sbp: 0.004, card: 0.018, balanceRate: 0, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "uralsib", short: "Уралсиб", logo: "images/banks/uralsib.png", monthly: 0, freeCash: 150000, overPct: 0.015, freePay: 3, payCost: 19, sbp: 0.004, card: 0.019, balanceRate: 0, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "psb", short: "ПСБ", logo: "images/banks/psb.png", monthly: 0, freeCash: 1000000, overPct: 0.01, freePay: 5, payCost: 45, sbp: 0.004, card: 0.009, balanceRate: 0, newbie: true, npd: true, regions: null, freeTariff: true },
+        { key: "bspb", short: "БСПБ", logo: "images/banks/bspb.png", monthly: 0, freeCash: 300000, overPct: 0.012, freePay: 5, payCost: 40, sbp: 0.004, card: 0.018, balanceRate: 0, newbie: true, npd: true, regions: ["spb", "msk", "klg", "nsk"], freeTariff: true },
+        { key: "wb", short: "WB Банк", logo: "images/banks/wb.svg", monthly: 0, freeCash: 350000, overPct: 0.012, freePay: 5, payCost: 49, sbp: 0.004, card: 0.02, balanceRate: 0.1411, newbie: true, npd: false, regions: null, freeTariff: true }
     ];
 
     const PRESETS = {
-        start:     { cash: 100000, pay: 3,  acq: 50000,  newbie: true,  npd: false, reg: "all" },
-        sellers:   { cash: 300000, pay: 5,  acq: 0,      newbie: false, npd: false, reg: "all" },
-        cashout:   { cash: 700000, pay: 8,  acq: 0,      newbie: false, npd: false, reg: "all" },
-        retail:    { cash: 200000, pay: 10, acq: 600000, newbie: false, npd: false, reg: "all" },
-        china:     { cash: 300000, pay: 15, acq: 0,      newbie: false, npd: false, reg: "spb" },
-        yaroslavl: { cash: 400000, pay: 8,  acq: 150000, newbie: false, npd: false, reg: "yar" }
+        start:     { cash: 100000, pay: 3,  acq: 50000,  bal: 50000,  newbie: true,  npd: false, reg: "all" },
+        sellers:   { cash: 300000, pay: 5,  acq: 0,      bal: 300000, newbie: false, npd: false, reg: "all" },
+        cashout:   { cash: 700000, pay: 8,  acq: 0,      bal: 150000, newbie: false, npd: false, reg: "all" },
+        retail:    { cash: 200000, pay: 10, acq: 600000, bal: 200000, newbie: false, npd: false, reg: "all" },
+        china:     { cash: 300000, pay: 15, acq: 0,      bal: 400000, newbie: false, npd: false, reg: "spb" },
+        yaroslavl: { cash: 400000, pay: 8,  acq: 150000, bal: 200000, newbie: false, npd: false, reg: "yar" }
     };
 
     const fmt = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
@@ -318,6 +319,7 @@ function initCobaltCalculator(initialPreset) {
         const cash = Number(slCash.value);
         const pay = Number(slPay.value);
         const acq = Number(slAcq.value);
+        const bal = slBalance ? Number(slBalance.value) : 0;
         const isNew = chkNewbie.checked;
         const isNpd = chkNpd.checked;
         const reg = selRegion.value;
@@ -325,13 +327,18 @@ function initCobaltCalculator(initialPreset) {
         document.getElementById("outCash").textContent = fmt(cash);
         document.getElementById("outPay").textContent = pay + " шт.";
         document.getElementById("outAcq").textContent = fmt(acq);
+        const outBalEl = document.getElementById("outBalance");
+        if (outBalEl) outBalEl.textContent = fmt(bal);
 
         const scored = MODELS.map(m => {
             const extraCash = Math.max(0, cash - m.freeCash);
             const extraPay = Math.max(0, pay - m.freePay);
             const monthly = Math.round(m.monthly + extraCash * m.overPct + extraPay * m.payCost + acq * (0.45 * m.sbp + 0.55 * m.card));
+            const yearly = monthly * 12;
+            const yearlyIncome = Math.round(bal * (m.balanceRate || 0));
+            const netYearly = yearly - yearlyIncome;
             const ok = (!isNew || m.newbie) && (!isNpd || m.npd) && (!m.regions || reg === "all" || m.regions.includes(reg));
-            return { ...m, yearly: monthly * 12, ok };
+            return { ...m, yearly, yearlyIncome, netYearly, ok };
         });
 
         scored.sort((a, b) => {
@@ -340,7 +347,7 @@ function initCobaltCalculator(initialPreset) {
                 if (a.key === "psb") return -1;
                 if (b.key === "psb") return 1;
             }
-            return a.yearly - b.yearly;
+            return a.netYearly - b.netYearly;
         });
         lastScored = scored;
 
@@ -357,7 +364,14 @@ function initCobaltCalculator(initialPreset) {
 
         document.getElementById("resLogo").src = best.logo;
         document.getElementById("resName").textContent = best.short;
-        document.getElementById("resYearly").textContent = fmt(best.yearly);
+        const resYearlyEl = document.getElementById("resYearly");
+        if (best.netYearly < 0) {
+            resYearlyEl.textContent = "+" + fmt(Math.abs(best.netYearly));
+            resYearlyEl.style.color = "#5EEAD4";
+        } else {
+            resYearlyEl.textContent = fmt(best.netYearly);
+            resYearlyEl.style.color = "";
+        }
         document.getElementById("resSave").textContent = "до " + fmt(save);
 
         const cta = document.getElementById("resCta");
@@ -407,6 +421,7 @@ function initCobaltCalculator(initialPreset) {
         slCash.value = p.cash;
         slPay.value = p.pay;
         slAcq.value = p.acq;
+        if (slBalance && p.bal !== undefined) slBalance.value = p.bal;
         chkNewbie.checked = p.newbie;
         chkNpd.checked = p.npd;
         selRegion.value = p.reg;
@@ -426,7 +441,7 @@ function initCobaltCalculator(initialPreset) {
         });
     }
 
-    [slCash, slPay, slAcq, chkNewbie, chkNpd, selRegion].forEach(el => {
+    [slCash, slPay, slAcq, slBalance, chkNewbie, chkNpd, selRegion].filter(Boolean).forEach(el => {
         el.addEventListener("input", () => {
             document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
             recalc(true);
