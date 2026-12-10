@@ -20,7 +20,7 @@ const RKO_CONFIG = {
     // 3. Контакты и Telegram
     telegramChannelUrl: "https://t.me/fin_konsult_2026",
     telegramBotUrl: "https://t.me/rko_nav1gator_bot",
-    leadEmail: "y.sevelev@mail.ru",
+    leadEmail: "",
 
     // 4. ПАРТНЕРСКИЕ ССЫЛКИ И АКТУАЛЬНЫЕ УСЛОВИЯ БАНКОВ (в порядке рейтинга 1–9)
     banks: {
@@ -137,8 +137,8 @@ const RKO_CONFIG = {
 
     // 5. Настройки приема заявок с формы консультации (Email + опционально Telegram)
     leadNotification: {
-        email: "y.sevelev@mail.ru",
-        formSubmitUrl: "https://formsubmit.co/ajax/y.sevelev@mail.ru",
+        email: "",
+        formSubmitUrl: "https://formsubmit.co/ajax/01e41ebab78bacc9957d217778c29cce",
         enabledTelegram: false, // Поставьте true, если хотите дублировать заявки с формы себе в Telegram
         botToken: "ВАШ_ТОКЕН_БОТА",
         adminChatId: "ВАШ_CHAT_ID"

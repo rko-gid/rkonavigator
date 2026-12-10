@@ -1162,7 +1162,7 @@ function initLeadForm() {
 
         const config = window.RKO_CONFIG || {};
         const notification = config.leadNotification || {};
-        const targetEmail = notification.email || config.leadEmail || "y.sevelev@mail.ru";
+        const targetEmail = notification.email || config.leadEmail || "";
         const formSubmitEndpoint = notification.formSubmitUrl || `https://formsubmit.co/ajax/${targetEmail}`;
 
         const name = (document.getElementById("lead-name")?.value || "").trim();
@@ -1212,7 +1212,7 @@ function initLeadForm() {
 
         const postPromises = [];
 
-        // 1. Отправка на почту y.sevelev@mail.ru через FormSubmit AJAX
+        // 1. Отправка заявки через FormSubmit AJAX (по токену)
         const emailPromise = fetch(formSubmitEndpoint, {
             method: "POST",
             headers: {
