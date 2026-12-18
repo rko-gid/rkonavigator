@@ -75,10 +75,10 @@ const RKO_CONFIG = {
         // 5 место: Точка Банк (РКО + Регистрация бизнеса 0 ₽)
         tochka: {
             name: "Точка Банк",
-            partnerUrl: "https://trk.ppdu.ru/click/7wsSpvP0?erid=2SDnjdABGBD&siteId=30797",
-            partnerRegUrl: "https://advt.pro/product/ProductId~01HARSRZSCSJ7QHQD26PHCMS6Y!ExecutorId~01M750WVVR023R62VK9PX20ACM!UserId~01M750WV6XVECP36VCF2VWFBS1!LegacyUserId~6160171?w_source=menu",
+            partnerUrl: "https://rko-group.ru/s/6wwc7cXX",
+            partnerRegUrl: "https://rko-group.ru/s/hmxBlW4q",
             bonusText: "Скидка 80% на 3 мес. + онлайн-бухгалтерия (УСН) 0 ₽, эквайринг от 1,14% и бонусы до 360 000 ₽",
-            monthlyFee: "0 ₽ на старте / скидка 80%",
+            monthlyFee: "Скидка 80% на 3 мес. (пакеты от 700 ₽)",
             limitFreeCash: "До 1 000 000 ₽ / мес 0%",
             rating: "4.9 / 5.0"
         },
