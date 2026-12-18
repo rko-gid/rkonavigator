@@ -87,7 +87,7 @@ const RKO_CONFIG = {
         ubrir: {
             name: "УБРиР (Уральский банк)",
             partnerUrl: "https://t.fincpanetwork.ru/click/61172/631?erid=2W5zFHvrcYQ",
-            bonusText: "3 месяца за 0 ₽ на тарифе «Взлетай» + до 20% кэшбэк на АЗС (временно трафикбэк на аналог 0 ₽)",
+            bonusText: "3 месяца за 0 ₽ на тарифе «Взлетай» + до 20% кэшбэк на АЗС",
             monthlyFee: "0 ₽ (3 мес за 0 ₽ на «Взлетай»)",
             limitFreeCash: "До 400 000 ₽ / мес 0%",
             rating: "4.8 / 5.0"
