@@ -19,7 +19,7 @@ const RKO_CONFIG = {
 
     // 3. Контакты и Telegram
     telegramChannelUrl: "https://t.me/fin_konsult_2026",
-    telegramBotUrl: "https://t.me/rko_nav1gator_bot",
+    telegramBotUrl: "",
     leadEmail: "",
 
     // 4. ПАРТНЕРСКИЕ ССЫЛКИ И АКТУАЛЬНЫЕ УСЛОВИЯ БАНКОВ (в порядке рейтинга 1–9)
