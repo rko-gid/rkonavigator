@@ -143,6 +143,17 @@ const RKO_CONFIG = {
             monthlyFee: "От 0 ₽ (3 мес. по акции) / «Комфорт»",
             limitFreeCash: "Бесплатные переводы физлицам в рамках лимитов тарифа",
             rating: "4.8 / 5.0"
+        },
+
+        // Т-Банк (Торговый эквайринг + РКО: от 1,2% карты, от 0,2% QR; строго > 30 дней, не НПД)
+        tbank: {
+            name: "Т-Банк (Т-Бизнес)",
+            partnerUrl: "https://rko-group.ru/s/JBKJTwRP",
+            partnerAcquiringUrl: "https://rko-group.ru/s/JBKJTwRP",
+            bonusText: "Торговый эквайринг от 1,2% (QR от 0,2%), бесплатная аренда и доставка терминала, до 4 мес. РКО 0 ₽",
+            monthlyFee: "До 4 мес. 0 ₽",
+            limitFreeCash: "До 1 000 000 ₽ / мес на тарифе «Профессиональный»",
+            rating: "4.9 / 5.0"
         }
     },
 
