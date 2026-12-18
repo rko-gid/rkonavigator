@@ -118,8 +118,9 @@ const RKO_CONFIG = {
         bspb: {
             name: "Банк «Санкт-Петербург» (БСПБ)",
             partnerUrl: "https://t.fincpanetwork.ru/click/61172/591?erid=2W5zFH4SETs",
-            bonusText: "Выездной сервис 0 ₽ + бизнес-карта 0 ₽ и вывод на карту БСПБ до 300 000 ₽/мес под 0%",
-            monthlyFee: "0 ₽ первые месяцы",
+            partnerRegUrl: "https://t.fincpanetwork.ru/click/61172/869?erid=2W5zFHHmT37",
+            bonusText: "Регистрация ИП/ООО 0 ₽ (без госпошлины 4 000 ₽, до 12 мес. обслуживания 0 ₽, подарок на выбор) + выездной сервис 0 ₽ и вывод до 300 000 ₽/мес 0%",
+            monthlyFee: "0 ₽ первые месяцы (до 12 мес. при рег.)",
             limitFreeCash: "До 300 000 ₽ / мес 0% на карту БСПБ",
             rating: "4.8 / 5.0"
         },
