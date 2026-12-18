@@ -1285,3 +1285,48 @@ function initLeadForm() {
         });
     });
 }
+
+
+// =========================================================================
+// COOKIE BANNER (152-ФЗ + Яндекс.Метрика)
+// =========================================================================
+(function initCookieBanner() {
+    try {
+        if (localStorage.getItem("rko_cookie_ok") === "1") return;
+    } catch (e) {}
+
+    function render() {
+        if (document.getElementById("rkoCookieBar")) return;
+        const bar = document.createElement("div");
+        bar.id = "rkoCookieBar";
+        bar.setAttribute("role", "dialog");
+        bar.setAttribute("aria-label", "Уведомление о cookie");
+        bar.style.cssText = [
+            "position:fixed", "left:16px", "right:16px", "bottom:16px", "z-index:9999",
+            "max-width:720px", "margin:0 auto", "background:rgba(13,22,40,0.95)",
+            "color:#E2E8F0", "border:1px solid rgba(255,255,255,0.16)", "border-radius:14px",
+            "padding:12px 16px", "display:flex", "align-items:center", "justify-content:space-between",
+            "gap:14px", "flex-wrap:wrap", "font-size:13.5px", "line-height:1.45",
+            "box-shadow:0 12px 32px rgba(0,0,0,0.35)", "backdrop-filter:blur(8px)"
+        ].join(";");
+
+        bar.innerHTML =
+            '<span style="flex:1 1 260px;">Мы используем файлы cookie и Яндекс.Метрику для корректной работы сайта. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="/privacy.html" style="color:#60A5FA;text-decoration:underline;font-weight:600;">Политикой конфиденциальности</a>.</span>' +
+            '<button type="button" id="rkoCookieAccept" style="background:#1062FE;color:#FFFFFF;border:none;border-radius:10px;padding:9px 18px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Понятно</button>';
+
+        document.body.appendChild(bar);
+        const btn = document.getElementById("rkoCookieAccept");
+        if (btn) {
+            btn.addEventListener("click", function () {
+                try { localStorage.setItem("rko_cookie_ok", "1"); } catch (e) {}
+                bar.remove();
+            });
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", render);
+    } else {
+        render();
+    }
+})();
