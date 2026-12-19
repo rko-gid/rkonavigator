@@ -309,12 +309,13 @@ function initCobaltCalculator(initialPreset) {
             const btn = c.querySelector("[data-bank]");
             if (btn) cardsByKey[btn.getAttribute("data-bank")] = c;
         });
-        orderKeys.forEach((k, idx) => {
+        let rank = 1;
+        orderKeys.forEach((k) => {
             const c = cardsByKey[k];
             if (!c) return;
             list.appendChild(c);
             const num = c.querySelector(".rank-num");
-            if (num) num.textContent = "#" + (idx + 1);
+            if (num) num.textContent = "#" + (rank++);
         });
     }
 
