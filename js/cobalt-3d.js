@@ -283,8 +283,7 @@ function initCobaltCalculator(initialPreset) {
         { key: "bspb", short: "БСПБ", logo: "images/banks/bspb.png", monthly: 0, freeCash: 300000, overPct: 0.012, freePay: 5, payCost: 40, sbp: 0.004, card: 0.018, balanceRate: 0, newbie: true, npd: true, regions: ["spb", "msk", "klg", "nsk"], freeTariff: true },
         { key: "wb", short: "WB Банк", logo: "images/banks/wb.svg", monthly: 0, freeCash: 350000, overPct: 0.012, freePay: 5, payCost: 49, sbp: 0.004, card: 0.02, balanceRate: 0.1411, newbie: true, npd: false, regions: null, freeTariff: true },
         { key: "sovcom", short: "Совкомбанк", logo: "images/banks/sovcom.svg", monthly: 370, freeCash: 300000, overPct: 0.015, freePay: 15, payCost: 39, sbp: 0.004, card: 0.018, balanceRate: 0, newbie: true, npd: true, regions: null, freeTariff: false },
-        { key: "rshb", short: "РСХБ", logo: "images/banks/rshb.svg", monthly: 650, freeCash: 150000, overPct: 0.015, freePay: 20, payCost: 55, sbp: 0.004, card: 0.019, balanceRate: 0, newbie: true, npd: true, regions: null, freeTariff: false },
-        { key: "tbank", short: "Т-Банк (эквайринг)", logo: "images/banks/tbank.svg", monthly: 0, freeCash: 300000, overPct: 0.015, freePay: 5, payCost: 49, sbp: 0.002, card: 0.012, balanceRate: 0, newbie: false, npd: false, regions: null, freeTariff: true }
+        { key: "rshb", short: "РСХБ", logo: "images/banks/rshb.svg", monthly: 650, freeCash: 150000, overPct: 0.015, freePay: 20, payCost: 55, sbp: 0.004, card: 0.019, balanceRate: 0, newbie: true, npd: true, regions: null, freeTariff: false }
     ];
 
     const PRESETS = {
