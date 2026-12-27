@@ -181,28 +181,8 @@ function initHero3DCard(initialBank) {
 
     sw.addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-key]");
-        if (btn) apply(btn.dataset.key, true);
+        if (btn) apply(btn.dataset.key, false);
     });
-
-    const isTouch = window.matchMedia("(pointer: coarse)").matches;
-    if (!isTouch) {
-        rig.style.transform = "rotateY(-8deg) rotateX(6deg)";
-        stage.addEventListener("pointermove", (e) => {
-            const r = stage.getBoundingClientRect();
-            const nx = (e.clientX - r.left) / r.width - 0.5;
-            const ny = (e.clientY - r.top) / r.height - 0.5;
-            rig.style.transform = `rotateY(${nx * 22}deg) rotateX(${-ny * 16}deg)`;
-            if (glare) {
-                glare.style.setProperty("--mx", `${(nx + 0.5) * 100}%`);
-                glare.style.setProperty("--my", `${(ny + 0.5) * 100}%`);
-            }
-        });
-        stage.addEventListener("pointerleave", () => {
-            rig.style.transform = "rotateY(-8deg) rotateX(6deg)";
-        });
-    } else {
-        rig.style.transform = "rotateY(-4deg) rotateX(3deg)";
-    }
 }
 
 function initBankDrawers() {

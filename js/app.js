@@ -48,8 +48,8 @@ function syncCardsWithConfig() {
         if (bankData.rating) {
             const badges = card.querySelectorAll(".badge");
             badges.forEach(b => {
-                if (b.textContent.includes("РЕЙТИНГ") || b.textContent.includes("★")) {
-                    b.textContent = `РЕЙТИНГ ${bankData.rating} ★`;
+                if (b.textContent.toLowerCase().includes("рейтинг") || b.textContent.includes("★")) {
+                    b.textContent = `Рейтинг ${bankData.rating}`;
                 }
             });
         }
@@ -1183,7 +1183,7 @@ function initLeadForm() {
         // Блокируем кнопку на время отправки
         if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.innerHTML = "Отправка заявки... ⏳";
+            submitBtn.textContent = "Отправка заявки...";
         }
 
         sendMetrikaGoal("lead_form_submitted", {
@@ -1263,7 +1263,7 @@ function initLeadForm() {
         Promise.allSettled(postPromises).then(() => {
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = "Получить бесплатную консультацию →";
+                submitBtn.textContent = "Получить расчёт бесплатно";
             }
             if (successAlert) {
                 successAlert.style.display = "flex";

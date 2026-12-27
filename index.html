@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>ТОП-12 банков для РКО 2026–2027: ИП, ООО и калькулятор</title>
     <meta name="description" content="Сравнение тарифов РКО для ИП и ООО в 12 банках РФ (2026–2027): открытие 0 ₽, вывод без комиссии, эквайринг от 0,2% и калькулятор выгоды.">
     <link rel="canonical" href="https://rkonavigator.ru/">
@@ -125,7 +126,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/cobalt-3d.css?v=20261206c">
+    <link rel="stylesheet" href="css/cobalt-3d.css?v=20261227a">
 </head>
 <body>
     <!-- ПЛАВАЮЩАЯ НАВИГАЦИЯ -->
@@ -176,14 +177,12 @@
         </div>
     </div>
 
-    <!-- HERO: КОБАЛЬТ 3D -->
+    <!-- HERO: КОБАЛЬТ -->
     <header class="hero" id="top">
-        <div class="hero-grid-bg" aria-hidden="true"></div>
         <div class="hero-inner">
             <div>
                 <div class="hero-tag">
-                    <span class="hero-dot"></span>
-                    <span>Актуальные тарифы 12 банков РФ · 2026–2027</span>
+                    <span>Актуальные тарифы 12 банков РФ на 2026–2027 год</span>
                 </div>
                 <h1 id="heroTitle">Счёт для ИП и ООО с честным расчётом комиссий</h1>
                 <p class="hero-lead" id="heroLead">Задайте оборот, вывод на личную карту и эквайринг. Калькулятор покажет реальную цену каждого банка в рублях за год и сразу отфильтрует скрытые ограничения по регионам и НПД.</p>
@@ -196,25 +195,17 @@
                     <div><strong class="tnum">от 0,4%</strong>приём оплат по СБП</div>
                     <div><strong class="tnum">до 14,8%</strong>доход на остаток</div>
                 </div>
-                <p style="margin-top:16px;font-size:15px;line-height:1.45;color:#FFFFFF;font-weight:500;background:rgba(13,22,40,0.28);border:1px solid rgba(255,255,255,0.28);padding:10px 14px;border-radius:10px;">Независимый сервис сравнения тарифов: не является официальным сайтом банков (в т.ч. ПАО «Совкомбанк»).</p>
+                <p class="hero-disclaimer">Независимый сервис сравнения тарифов: не является официальным сайтом банков (в т.ч. ПАО «Совкомбанк»).</p>
             </div>
 
             <div class="stage-3d-wrap" id="stage3d">
-                <div class="orbit-ring" aria-hidden="true"></div>
-                <div class="float-tag t1" id="floatTag1"><span class="tnum" style="color:#0D9488">0 ₽</span> регистрация ИП онлайн</div>
-                <div class="float-tag t2" id="floatTag2">СБП от 0,4% · карта до 3 млн ₽</div>
-
                 <div class="card-3d-rig" id="cardRig">
-                    <div class="card-3d-back"></div>
-                    <div class="card-3d-mid"></div>
                     <div class="card-3d-front" id="cardFront">
-                        <div class="card-glare" id="cardGlare"></div>
                         <div class="card-top">
                             <div class="card-bank-badge">
                                 <img id="cardLogo" src="images/banks/ozon.png" alt="Озон Банк" width="32" height="32">
                                 <span id="cardName">Озон Банк</span>
                             </div>
-                            <div class="card-chip" aria-hidden="true"></div>
                         </div>
                         <div class="card-center">
                             <div class="card-metric-lbl" id="cardSub">Счёт ежедневных выплат</div>
@@ -227,13 +218,13 @@
                     </div>
                 </div>
 
-                <div class="card-switcher" id="cardSwitcher" role="tablist" aria-label="Превью банков в 3D">
+                <div class="card-switcher" id="cardSwitcher" role="tablist" aria-label="Превью банков">
                     <button type="button" class="card-sw-btn active" data-key="ozon">Озон Банк</button>
                     <button type="button" class="card-sw-btn" data-key="alfa">Альфа-Банк</button>
                     <button type="button" class="card-sw-btn" data-key="vtb">ВТБ Бизнес</button>
                     <button type="button" class="card-sw-btn" data-key="wb">WB Банк</button>
                 </div>
-                <a href="#" class="card-direct-cta" id="cardDirectCta" data-bank="ozon" target="_blank" rel="sponsored nofollow">Открыть счёт в Озон Банке</a>
+                <a href="#" class="card-direct-cta" id="cardDirectCta" data-bank="ozon" target="_blank" rel="sponsored nofollow noopener">Открыть счёт в Озон Банке</a>
             </div>
         </div>
     </header>
@@ -330,14 +321,14 @@
                             </div>
                         </div>
                         <div class="res-bars" id="resBars"></div>
-                        <a class="btn-res-cta" id="resCta" data-bank="vtb" href="#" target="_blank" rel="sponsored nofollow">Открыть счёт в ВТБ Бизнес</a>
+                        <a class="btn-res-cta" id="resCta" data-bank="vtb" href="#" target="_blank" rel="sponsored nofollow noopener">Открыть счёт в ВТБ Бизнес</a>
                         <div class="res-hint">Нужны только паспорт и ИНН — реквизиты приходят за 15 минут</div>
                         <div class="res-reserve-box">
                             <div class="res-reserve-info">
                                 <small>+ Бесплатный резервный счёт 0 ₽ под 115-ФЗ</small>
                                 <strong id="resReserveName">Озон Банк (0 ₽ навсегда)</strong>
                             </div>
-                            <a href="#" class="btn-res-reserve" id="resReserveCta" data-bank="ozon" target="_blank" rel="sponsored nofollow">Открыть резерв</a>
+                            <a href="#" class="btn-res-reserve" id="resReserveCta" data-bank="ozon" target="_blank" rel="sponsored nofollow noopener">Открыть резерв</a>
                         </div>
                     </div>
                 </div>
@@ -413,11 +404,11 @@
                                     <strong class="tnum" data-calc-cost="ozon">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.9 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.9 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="ozon" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
-                                <a href="#" class="btn-reg-business" data-bank="ozon" data-action="reg" target="_blank" rel="sponsored nofollow">Регистрация ИП/ООО 0 ₽</a>
+                                <a href="#" class="btn-open-account" data-bank="ozon" target="_blank" rel="sponsored nofollow noopener">Открыть счёт 0 ₽</a>
+                                <a href="#" class="btn-reg-business" data-bank="ozon" data-action="reg" target="_blank" rel="sponsored nofollow noopener">Регистрация ИП/ООО 0 ₽</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -453,11 +444,11 @@
                                     <strong class="tnum" data-calc-cost="alfa">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.8 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.8 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="alfa" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
-                                <a href="#" class="btn-reg-business" data-bank="alfa" data-action="reg" target="_blank" rel="sponsored nofollow">Регистрация ИП/ООО 0 ₽</a>
+                                <a href="#" class="btn-open-account" data-bank="alfa" target="_blank" rel="sponsored nofollow noopener">Открыть счёт 0 ₽</a>
+                                <a href="#" class="btn-reg-business" data-bank="alfa" data-action="reg" target="_blank" rel="sponsored nofollow noopener">Регистрация ИП/ООО 0 ₽</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -493,11 +484,11 @@
                                     <strong class="tnum" data-calc-cost="vtb">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.8 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.8 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="vtb" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
-                                <a href="#" class="btn-reg-business" data-bank="vtb" data-action="reg" target="_blank" rel="sponsored nofollow">Регистрация ИП/ООО 0 ₽</a>
+                                <a href="#" class="btn-open-account" data-bank="vtb" target="_blank" rel="sponsored nofollow noopener">Открыть счёт 0 ₽</a>
+                                <a href="#" class="btn-reg-business" data-bank="vtb" data-action="reg" target="_blank" rel="sponsored nofollow noopener">Регистрация ИП/ООО 0 ₽</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -534,10 +525,10 @@
                                     <strong class="tnum" data-calc-cost="sber">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.8 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.8 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="sber" target="_blank" rel="sponsored nofollow">Подобрать аналог 0 ₽</a>
+                                <a href="#" class="btn-open-account" data-bank="sber" target="_blank" rel="sponsored nofollow noopener">Подобрать аналог 0 ₽</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -573,11 +564,11 @@
                                     <strong class="tnum" data-calc-cost="tochka">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.9 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.9 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="tochka" target="_blank" rel="sponsored nofollow">Открыть счёт</a>
-                                <a href="#" class="btn-reg-business" data-bank="tochka" data-action="reg" target="_blank" rel="sponsored nofollow">Регистрация ИП/ООО 0 ₽</a>
+                                <a href="#" class="btn-open-account" data-bank="tochka" target="_blank" rel="sponsored nofollow noopener">Открыть счёт</a>
+                                <a href="#" class="btn-reg-business" data-bank="tochka" data-action="reg" target="_blank" rel="sponsored nofollow noopener">Регистрация ИП/ООО 0 ₽</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -614,10 +605,10 @@
                                     <strong class="tnum" data-calc-cost="ubrir">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.8 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.8 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="ubrir" target="_blank" rel="sponsored nofollow">Подобрать аналог 0 ₽</a>
+                                <a href="#" class="btn-open-account" data-bank="ubrir" target="_blank" rel="sponsored nofollow noopener">Подобрать аналог 0 ₽</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -653,10 +644,10 @@
                                     <strong class="tnum" data-calc-cost="uralsib">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.8 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.8 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="uralsib" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
+                                <a href="#" class="btn-open-account" data-bank="uralsib" target="_blank" rel="sponsored nofollow noopener">Открыть счёт 0 ₽</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -692,10 +683,10 @@
                                     <strong class="tnum" data-calc-cost="psb">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.8 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.8 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="psb" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
+                                <a href="#" class="btn-open-account" data-bank="psb" target="_blank" rel="sponsored nofollow noopener">Открыть счёт 0 ₽</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -732,11 +723,11 @@
                                     <strong class="tnum" data-calc-cost="bspb">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.8 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.8 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="bspb" target="_blank" rel="sponsored nofollow">Открыть счёт</a>
-                                <a href="#" class="btn-reg-business" data-bank="bspb" data-action="reg" target="_blank" rel="sponsored nofollow">Регистрация ИП/ООО 0 ₽</a>
+                                <a href="#" class="btn-open-account" data-bank="bspb" target="_blank" rel="sponsored nofollow noopener">Открыть счёт</a>
+                                <a href="#" class="btn-reg-business" data-bank="bspb" data-action="reg" target="_blank" rel="sponsored nofollow noopener">Регистрация ИП/ООО 0 ₽</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -773,10 +764,10 @@
                                     <strong class="tnum" data-calc-cost="wb">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.9 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.9 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="wb" target="_blank" rel="sponsored nofollow">Открыть счёт 0 ₽</a>
+                                <a href="#" class="btn-open-account" data-bank="wb" target="_blank" rel="sponsored nofollow noopener">Открыть счёт 0 ₽</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -814,10 +805,10 @@
                                     <strong class="tnum" data-calc-cost="sovcom">0 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.8 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.8 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="sovcom" target="_blank" rel="sponsored nofollow">Открыть счёт</a>
+                                <a href="#" class="btn-open-account" data-bank="sovcom" target="_blank" rel="sponsored nofollow noopener">Открыть счёт</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -854,10 +845,10 @@
                                     <strong class="tnum" data-calc-cost="rshb">7 800 ₽ / год</strong>
                                     <span>расчёт по калькулятору</span>
                                 </div>
-                                <span class="badge badge-rating">РЕЙТИНГ 4.7 / 5.0 ★</span>
+                                <span class="badge badge-rating">Рейтинг 4.7 / 5.0</span>
                             </div>
                             <div class="bank-actions">
-                                <a href="#" class="btn-open-account" data-bank="rshb" target="_blank" rel="sponsored nofollow">Открыть счёт</a>
+                                <a href="#" class="btn-open-account" data-bank="rshb" target="_blank" rel="sponsored nofollow noopener">Открыть счёт</a>
                             </div>
                         </div>
                         <div class="bank-drawer"><div class="bank-drawer-clip"><div class="bank-drawer-inner">
@@ -887,84 +878,84 @@
                                 <td>0 ₽ навсегда</td>
                                 <td>До 150 000 ₽ СБП (до 3 млн карта)</td>
                                 <td>До 13% на остаток, СБП от 0,4%, бухгалтерия 0 ₽</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="ozon" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="ozon" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all free reg">
                                 <td><strong>Альфа-Банк</strong></td>
                                 <td>0 ₽ навсегда</td>
                                 <td>До 100 000 ₽ / мес</td>
                                 <td>5 000 баллов «Альфа-Выгодно», эквайринг 1%</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="alfa" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="alfa" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all mp cashout reg">
                                 <td><strong>ВТБ Бизнес</strong></td>
                                 <td>0 ₽ (3 мес.)</td>
                                 <td>Без лимита на карту ВТБ</td>
                                 <td>Регистрация ИП/ООО 0 ₽, ЭДО на 1 год</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="vtb" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="vtb" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all free cashout">
                                 <td><strong>СберБизнес</strong></td>
                                 <td>0 ₽ навсегда</td>
                                 <td>До 300 000 ₽ / мес</td>
                                 <td>Строго действующим ИП/ООО старше 30 дней</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="sber" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="sber" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all mp cashout reg">
                                 <td><strong>Точка Банк</strong></td>
                                 <td>Скидка 80% (3 мес.)</td>
                                 <td>До 1 000 000 ₽ / мес</td>
                                 <td>Комплаенс 115-ФЗ, бухгалтерия УСН 0 ₽</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="tochka" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="tochka" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all cashout">
                                 <td><strong>УБРиР</strong></td>
                                 <td>0 ₽ (3 мес. «Взлетай»)</td>
                                 <td>До 400 000 ₽ / мес</td>
                                 <td>Кэшбэк до 20% на АЗС</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="ubrir" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="ubrir" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all free">
                                 <td><strong>Банк Уралсиб</strong></td>
                                 <td>0 ₽ («Стартовый»)</td>
                                 <td>До 150 000 ₽ / мес</td>
                                 <td>Платёжки от 19 ₽, кэшбэк до 7%</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="uralsib" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="uralsib" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all cashout">
                                 <td><strong>Промсвязьбанк (ПСБ)</strong></td>
                                 <td>От 0 ₽ (6 тарифов)</td>
                                 <td>До 1 млн ₽ (6 мес. безлимит)</td>
                                 <td>Эквайринг от 0,9%, спецсчета 44/223-ФЗ</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="psb" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="psb" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all ved">
                                 <td><strong>БСПБ</strong></td>
                                 <td>0 ₽ старт</td>
                                 <td>До 300 000 ₽ / мес</td>
                                 <td>ВЭД от 0,12% · строго СПб/ЛО, МСК, КЛГ, НСК</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="bspb" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="bspb" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all mp free ved">
                                 <td><strong>WB Банк</strong></td>
                                 <td>0 ₽ («Бизнес Лайт»)</td>
                                 <td>До 350 000 ₽ / мес</td>
                                 <td>Депозиты до 14,8%, Китай от 0,29% · не для НПД</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="wb" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="wb" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all free cashout">
                                 <td><strong>Совкомбанк</strong></td>
                                 <td>От 0 ₽ (тарифы «Комфорт»+)</td>
                                 <td>По лимитам тарифа</td>
                                 <td>Реквизиты за 3 мин, кредиты до 10 млн ₽, 2 300 отделений</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="sovcom" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="sovcom" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                             <tr data-category="all">
                                 <td><strong>Россельхозбанк (РСХБ)</strong></td>
                                 <td>От 650 ₽ («Базовый комфорт»)</td>
                                 <td>По лимитам тарифа</td>
                                 <td>Госбанк, 5–40 платежей в пакете, выездной сервис</td>
-                                <td><a href="#" class="btn-table-cta" data-bank="rshb" target="_blank" rel="sponsored nofollow">Открыть</a></td>
+                                <td><a href="#" class="btn-table-cta" data-bank="rshb" target="_blank" rel="sponsored nofollow noopener">Открыть</a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -991,8 +982,8 @@
                             <p class="acq-desc">Приём карт под 2,2%, QR СБП от 0,4%, интернет-эквайринг для сайтов и платёжных ссылок при бесплатном счёте 0 ₽.</p>
                         </div>
                         <div class="acq-btns">
-                            <a href="#" class="btn-acquiring" data-bank="ozon" data-action="acquiring" target="_blank" rel="sponsored nofollow">Подключить торговый эквайринг</a>
-                            <a href="#" class="btn-acq-secondary" data-bank="ozon" data-action="internet_acquiring" target="_blank" rel="sponsored nofollow">Интернет-эквайринг для сайта</a>
+                            <a href="#" class="btn-acquiring" data-bank="ozon" data-action="acquiring" target="_blank" rel="sponsored nofollow noopener">Подключить торговый эквайринг</a>
+                            <a href="#" class="btn-acq-secondary" data-bank="ozon" data-action="internet_acquiring" target="_blank" rel="sponsored nofollow noopener">Интернет-эквайринг для сайта</a>
                         </div>
                     </div>
 
@@ -1006,8 +997,8 @@
                             <p class="acq-desc">Бесплатная аренда терминалов (0 ₽), промо-ставка 1% для розницы и готовые модули интернет-эквайринга под Tilda, Bitrix и InSales.</p>
                         </div>
                         <div class="acq-btns">
-                            <a href="#" class="btn-acquiring" data-bank="alfa" data-action="acquiring" target="_blank" rel="sponsored nofollow">Подключить торговый эквайринг</a>
-                            <a href="#" class="btn-acq-secondary" data-bank="alfa" data-action="internet_acquiring" target="_blank" rel="sponsored nofollow">Интернет-эквайринг для сайта</a>
+                            <a href="#" class="btn-acquiring" data-bank="alfa" data-action="acquiring" target="_blank" rel="sponsored nofollow noopener">Подключить торговый эквайринг</a>
+                            <a href="#" class="btn-acq-secondary" data-bank="alfa" data-action="internet_acquiring" target="_blank" rel="sponsored nofollow noopener">Интернет-эквайринг для сайта</a>
                         </div>
                     </div>
 
@@ -1021,7 +1012,7 @@
                             <p class="acq-desc">Быстрое зачисление выручки, терминалы с бесплатной связью и вывод выручки на личную карту ВТБ без лимита под 0%.</p>
                         </div>
                         <div class="acq-btns">
-                            <a href="#" class="btn-acquiring" data-bank="vtb" data-action="acquiring" target="_blank" rel="sponsored nofollow">Подключить эквайринг ВТБ</a>
+                            <a href="#" class="btn-acquiring" data-bank="vtb" data-action="acquiring" target="_blank" rel="sponsored nofollow noopener">Подключить эквайринг ВТБ</a>
                         </div>
                     </div>
 
@@ -1035,7 +1026,7 @@
                             <p class="acq-desc">Бесплатная аренда, доставка и настройка терминала, зачисление по QR мгновенно + до 4 мес. РКО за 0 ₽ (для ИП и ООО старше 30 дней, кроме НПД).</p>
                         </div>
                         <div class="acq-btns">
-                            <a href="#" class="btn-acquiring" data-bank="tbank" data-action="acquiring" target="_blank" rel="sponsored nofollow">Подключить эквайринг Т-Банк</a>
+                            <a href="#" class="btn-acquiring" data-bank="tbank" data-action="acquiring" target="_blank" rel="sponsored nofollow noopener">Подключить эквайринг Т-Банк</a>
                         </div>
                     </div>
                 </div>
@@ -1350,7 +1341,7 @@
 
     <!-- СКРИПТЫ -->
     <script src="js/config.js?v=20261209a"></script>
-    <script src="js/app.js?v=20261206"></script>
-    <script src="js/cobalt-3d.js?v=20261219a"></script>
+    <script src="js/app.js?v=20261227a"></script>
+    <script src="js/cobalt-3d.js?v=20261227a"></script>
 </body>
 </html>

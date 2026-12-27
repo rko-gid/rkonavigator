@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /leads.json
-Disallow: /server.py
 
 # AI Search & Citability crawlers (explicitly allowed)
 User-agent: GPTBot
@@ -27,5 +25,6 @@ Allow: /
 
 User-agent: Yandex
 Allow: /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&bank&yclid&gclid&fbclid /
 
 Sitemap: https://rkonavigator.ru/sitemap.xml
